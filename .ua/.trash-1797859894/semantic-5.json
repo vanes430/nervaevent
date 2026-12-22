@@ -1,0 +1,69 @@
+{
+  "nodes": [
+    {
+      "id": "config:WATCHDOG.yml",
+      "summary": "Konfigurasi watchdog yang mendefinisikan satu advisor default bernama 'default' dengan model devin/swe-2-flash:max dan mode tinjauan agent-end.",
+      "tags": [
+        "configuration",
+        "watchdog",
+        "ai-advisor"
+      ],
+      "complexity": "simple",
+      "type": "config",
+      "name": "WATCHDOG.yml",
+      "filePath": "WATCHDOG.yml"
+    },
+    {
+      "id": "config:gradle.properties",
+      "summary": "Properti Gradle global yang menetapkan opsi JVM daemon (-Xmx2g, encoding UTF-8) serta mengaktifkan caching dan eksekusi paralel untuk seluruh build.",
+      "tags": [
+        "configuration",
+        "gradle",
+        "build-system"
+      ],
+      "complexity": "simple",
+      "type": "config",
+      "name": "gradle.properties",
+      "filePath": "gradle.properties"
+    },
+    {
+      "id": "file:gradlew.bat",
+      "summary": "Skrip startup Gradle Wrapper untuk Windows yang menyiapkan variabel lingkungan, mencari java.exe melalui JAVA_HOME atau PATH, lalu menjalankan gradle-wrapper.jar dengan opsi JVM default.",
+      "tags": [
+        "script",
+        "gradle",
+        "build-system",
+        "windows",
+        "wrapper"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Skrip batch Windows dengan label lompatan (:afterSafetyNet, :findJavaFromJavaHome, :execute, :exitWithErrorLevel) dan trik endlocal untuk membersihkan lingkungan sebelum menjalankan Java.",
+      "type": "file",
+      "name": "gradlew.bat",
+      "filePath": "gradlew.bat"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:gradle.properties",
+      "target": "file:build.gradle.kts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:gradle.properties",
+      "target": "file:settings.gradle.kts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:gradle.properties",
+      "target": "file:gradlew.bat",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

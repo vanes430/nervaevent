@@ -1,0 +1,25 @@
+[versions]
+java = "21"
+paper = "1.21.11-R0.1-SNAPSHOT"
+shadow = "9.6.1"
+worlds = "3.12.4"
+fawe = "2.16.3"
+intellectualsites-bom = "1.56"
+placeholderapi = "2.11.6"
+chunky = "1.4.40"
+tab-api = "6.3.0"
+floodgate-api = "2.2.5-SNAPSHOT"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+worlds-api = { module = "net.thenextlvl:worlds", version.ref = "worlds" }
+fawe-core = { module = "com.fastasyncworldedit:FastAsyncWorldEdit-Core", version.ref = "fawe" }
+fawe-bukkit = { module = "com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit", version.ref = "fawe" }
+intellectualsites-bom = { module = "com.intellectualsites.bom:bom-newest", version.ref = "intellectualsites-bom" }
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
+chunky-common = { module = "org.popcraft:chunky-common", version.ref = "chunky" }
+tab-api = { module = "com.github.NEZNAMY:TAB-API", version.ref = "tab-api" }
+floodgate-api = { module = "org.geysermc.floodgate:api", version.ref = "floodgate-api" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

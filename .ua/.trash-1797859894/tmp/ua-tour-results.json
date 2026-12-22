@@ -1,0 +1,1107 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "file:serverctl.py",
+      "score": 2,
+      "name": "serverctl.py",
+      "type": "file",
+      "summary": "Skrip CLI Python untuk mengontrol server Pterodactyl melalui Client API memakai curl, mendukung aksi power, status resource, dan pengiriman command konsol."
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "score": 1,
+      "name": "PvPBattleGroundPlugin.java",
+      "type": "file",
+      "summary": "Plugin utama minigame PvPBattleground yang memuat konfigurasi dan pesan, mendaftarkan hook EventCore serta perintah tim/penonton, dan menyiapkan dunia arena PvP secara asinkron dengan penjagaan generasi."
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "score": 1,
+      "name": "RisingLavaSession.java",
+      "type": "file",
+      "summary": "Koordinator sesi RisingLava dengan state machine PHASE1 → TRANSITION → PHASE2, perhitungan peringkat, penanganan kematian/respawn/portal, dan delegasi ke layanan domain (fase, bahaya, papan skor, TAB, audiens)."
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "score": 1,
+      "name": "EventCorePlugin.java",
+      "type": "file",
+      "summary": "Plugin bootstrap EventCore: merangkai seluruh layanan (pesan, dunia, perintah, registrasi, boss bar, chunk generation, antrean lokasi), mendaftarkan subcommand /event, dan memasang datapack preset dunia."
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+      "score": 1,
+      "name": "RisingLavaPhaseController.java",
+      "type": "file",
+      "summary": "Pengendali fase RisingLava yang menjalankan timer Fase 1, transisi, penjadwal langkah lava/border bergantian di Fase 2, bossbar fase, dan sudden death."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "fanIn": 32,
+      "name": "EventCore.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+      "fanIn": 12,
+      "name": "BossBarColor.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "fanIn": 7,
+      "name": "EventCorePlugin.java",
+      "type": "file"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "fanIn": 6,
+      "name": "PvPBattleGroundPlugin.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+      "fanIn": 5,
+      "name": "EventBossBar.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java",
+      "fanIn": 5,
+      "name": "EventCommandContext.java",
+      "type": "file"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java",
+      "fanIn": 5,
+      "name": "PvPBattlegroundTeam.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "fanIn": 5,
+      "name": "RegistrationManager.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java",
+      "fanIn": 4,
+      "name": "CommandArguments.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+      "fanIn": 4,
+      "name": "EventMinigame.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "fanIn": 4,
+      "name": "MessageManager.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "fanIn": 4,
+      "name": "RisingLavaPlugin.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "fanIn": 4,
+      "name": "RisingLavaSession.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java",
+      "fanIn": 4,
+      "name": "RisingLavaTABService.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "fanIn": 3,
+      "name": "CommandManager.java",
+      "type": "file"
+    },
+    {
+      "id": "config:eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/world_preset/flat_forest.json",
+      "fanIn": 3,
+      "name": "flat_forest.json",
+      "type": "config"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "fanIn": 3,
+      "name": "InternalPlaceholderService.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "fanIn": 3,
+      "name": "MessageFile.java",
+      "type": "file"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "fanIn": 3,
+      "name": "PvPBattlegroundSession.java",
+      "type": "file"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java",
+      "fanIn": 3,
+      "name": "PvPBattlegroundSettings.java",
+      "type": "file"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "fanOut": 14,
+      "name": "PvPBattleGroundPlugin.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "fanOut": 13,
+      "name": "RisingLavaSession.java",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "fanOut": 12,
+      "name": "EventCorePlugin.java",
+      "type": "file"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "fanOut": 10,
+      "name": "PvPBattlegroundSession.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+      "fanOut": 10,
+      "name": "RisingLavaPhaseController.java",
+      "type": "file"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java",
+      "fanOut": 9,
+      "name": "PvPBattlegroundTeamCommandService.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "fanOut": 9,
+      "name": "RisingLavaPlugin.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java",
+      "fanOut": 8,
+      "name": "RisingLavaPhase2BossBars.java",
+      "type": "file"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java",
+      "fanOut": 7,
+      "name": "PvPBattlegroundTABBossBar.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java",
+      "fanOut": 7,
+      "name": "RisingLavaTABBossBar.java",
+      "type": "file"
+    },
+    {
+      "id": "document:com/github/vanes430/AGENTS.md",
+      "fanOut": 6,
+      "name": "AGENTS.md",
+      "type": "document"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java",
+      "fanOut": 6,
+      "name": "PvPBattlegroundSpectatorCommandService.java",
+      "type": "file"
+    },
+    {
+      "id": "config:risinglava/src/main/resources/config.yml",
+      "fanOut": 4,
+      "name": "config.yml",
+      "type": "config"
+    },
+    {
+      "id": "config:gradle.properties",
+      "fanOut": 3,
+      "name": "gradle.properties",
+      "type": "config"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+      "fanOut": 3,
+      "name": "PvPBattlegroundScoreboardService.java",
+      "type": "file"
+    },
+    {
+      "id": "file:risinglava/build.gradle.kts",
+      "fanOut": 2,
+      "name": "build.gradle.kts",
+      "type": "file"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "fanOut": 2,
+      "name": "ChunkGenerationService.java",
+      "type": "file"
+    },
+    {
+      "id": "config:eventcore/src/main/resources/config.yml",
+      "fanOut": 2,
+      "name": "config.yml",
+      "type": "config"
+    },
+    {
+      "id": "config:pvpbattleground/src/main/resources/config.yml",
+      "fanOut": 2,
+      "name": "config.yml",
+      "type": "config"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java",
+      "fanOut": 2,
+      "name": "EventCommandContext.java",
+      "type": "file"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+    "order": [
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java"
+    ],
+    "depthMap": {
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java": 0,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java": 1,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java": 1,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java": 1,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java": 1,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java": 1,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java": 1,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java": 2,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java": 2,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java": 2,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java": 2,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java": 2,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java": 2,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java": 2,
+      "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java": 2,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java": 2,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java": 2,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java": 2,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java": 2,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java": 3,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java": 3,
+      "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java": 4
+    },
+    "byDepth": {
+      "0": [
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java"
+      ],
+      "1": [
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java"
+      ],
+      "2": [
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java"
+      ],
+      "3": [
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java"
+      ],
+      "4": [
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:com/github/vanes430/AGENTS.md",
+        "name": "AGENTS.md",
+        "type": "document",
+        "summary": "Dokumentasi arsitektur dan konvensi suite plugin: tata letak proyek, daftar modul, toolchain, arsitektur EventCore (facade dan layanan), referensi API EventCore, plugin.yml, serta alur build."
+      }
+    ],
+    "infrastructure": [],
+    "data": [],
+    "config": [
+      {
+        "id": "config:WATCHDOG.yml",
+        "name": "WATCHDOG.yml",
+        "type": "config",
+        "summary": "Konfigurasi watchdog yang mendefinisikan satu advisor default bernama 'default' dengan model devin/swe-2-flash:max dan mode tinjauan agent-end."
+      },
+      {
+        "id": "config:gradle.properties",
+        "name": "gradle.properties",
+        "type": "config",
+        "summary": "Properti Gradle global yang menetapkan opsi JVM daemon (-Xmx2g, encoding UTF-8) serta mengaktifkan caching dan eksekusi paralel untuk seluruh build."
+      },
+      {
+        "id": "config:eventcore/src/main/resources/command-messages.yml",
+        "name": "command-messages.yml",
+        "type": "config",
+        "summary": "Pesan bawaan kerangka perintah (command framework) EventCore dalam format MiniMessage, berisi teks kesalahan seperti izin tidak cukup, pemain saja, penggunaan, subcommand tidak dikenal, dan cooldown."
+      },
+      {
+        "id": "config:eventcore/src/main/resources/config.yml",
+        "name": "config.yml",
+        "type": "config",
+        "summary": "Konfigurasi utama EventCore yang mengatur zona waktu/format/locale untuk placeholder %eventcore_time_wib% serta pemeriksaan dunia spawn saat pemain login (dunia, delay tick, dan fallback Essentials)."
+      },
+      {
+        "id": "config:eventcore/src/main/resources/messages.yml",
+        "name": "messages.yml",
+        "type": "config",
+        "summary": "Pesan inti EventCore dalam format MiniMessage yang mencakup status aktif/nonaktif, world preset, alur registrasi event, bantuan perintah /event, dan daftar pemenang."
+      },
+      {
+        "id": "config:eventcore/src/main/resources/plugin.yml",
+        "name": "plugin.yml",
+        "type": "config",
+        "summary": "Deskriptor plugin Paper untuk EventCore yang mendefinisikan nama, versi, kelas utama EventCorePlugin, api-version 1.21, penulis, deskripsi, dan dependensi (Worlds, FastAsyncWorldEdit, PlaceholderAPI, Chunky)."
+      },
+      {
+        "id": "config:pvpbattleground/src/main/resources/config.yml",
+        "name": "config.yml",
+        "type": "config",
+        "summary": "Konfigurasi utama plugin PvPBattleGround yang mengatur dunia arena, ukuran tim, starter kit, bossbar, scoreboard, siklus respawn/revive, spectator, penyusutan border, efek suara, kembang api, dan integrasi TAB."
+      },
+      {
+        "id": "config:pvpbattleground/src/main/resources/messages.yml",
+        "name": "messages.yml",
+        "type": "config",
+        "summary": "Berkas pesan MiniMessage untuk seluruh teks PvPBattleGround, mencakup pendaftaran, perintah tim, permainan, border, respawn/revive, spectator, killfeed, eliminasi, dan kemenangan."
+      },
+      {
+        "id": "config:pvpbattleground/src/main/resources/plugin.yml",
+        "name": "plugin.yml",
+        "type": "config",
+        "summary": "Deskripsi plugin Bukkit PvPBattleGround yang menetapkan nama, versi, kelas utama, api-version 1.21, dependensi EventCore, dan soft-dependensi Floodgate serta TAB."
+      },
+      {
+        "id": "config:risinglava/src/main/resources/config.yml",
+        "name": "config.yml",
+        "type": "config",
+        "summary": "Konfigurasi utama plugin RisingLava yang mengatur dunia arena, jumlah pemain minimum, starter kit, bossbar, scoreboard, durasi fase permainan, penyusutan border, kenaikan lava, sudden death, buff, kecepatan furnace, kembang api, tampilan juara, suara, efek visual, serta integrasi TAB."
+      },
+      {
+        "id": "config:risinglava/src/main/resources/messages.yml",
+        "name": "messages.yml",
+        "type": "config",
+        "summary": "Kumpulan teks pesan berformat MiniMessage untuk RisingLava, mencakup pesan aktif/nonaktif, pembuatan dunia, pendaftaran, bossbar dan scoreboard fase permainan, respawn, eliminasi, kill feed, kemenangan, kegagalan, dan label tablist."
+      },
+      {
+        "id": "config:risinglava/src/main/resources/plugin.yml",
+        "name": "plugin.yml",
+        "type": "config",
+        "summary": "Deskriptor plugin Bukkit/Paper untuk RisingLava yang mendefinisikan nama plugin, versi, kelas utama RisingLavaPlugin, api-version 1.21, penulis, dependensi wajib EventCore, dan softdepend TAB."
+      },
+      {
+        "id": "config:eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/noise_settings/flat_forest.json",
+        "name": "flat_forest.json",
+        "type": "config",
+        "summary": "Pengaturan noise worldgen kustom untuk dunia flat forest: permukaan datar bergelombang, bioma hutan, tanpa air, dan surface rule khusus."
+      },
+      {
+        "id": "config:eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/world_preset/flat_forest.json",
+        "name": "flat_forest.json",
+        "type": "config",
+        "summary": "Preset dunia kustom yang mendefinisikan dimensi overworld bergenerator noise dengan bioma tetap minecraft:forest dan pengaturan eventcore:flat_forest, plus nether dan end standar."
+      },
+      {
+        "id": "config:eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/minecraft/tags/worldgen/biome/has_structure/village_plains.json",
+        "name": "village_plains.json",
+        "type": "config",
+        "summary": "Tag bioma yang memetakan struktur village_plains ke bioma minecraft:forest pada datapack."
+      },
+      {
+        "id": "config:gradle/libs.versions.toml",
+        "name": "libs.versions.toml",
+        "type": "config",
+        "summary": "Katalog versi Gradle yang memusatkan versi dan koordinat library (Paper, Worlds, FAWE, PlaceholderAPI, Chunky, TAB, Floodgate) serta plugin Shadow."
+      },
+      {
+        "id": "config:gradle/wrapper/gradle-wrapper.properties",
+        "name": "gradle-wrapper.properties",
+        "type": "config",
+        "summary": "Konfigurasi Gradle Wrapper yang mengarahkan unduhan distribusi ke Gradle 9.9.4 dan mengatur timeout serta retry jaringan."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "nodes": [
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java",
+        "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+      ],
+      "edgeCount": 11
+    },
+    {
+      "nodes": [
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java"
+      ],
+      "edgeCount": 11
+    },
+    {
+      "nodes": [
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+        "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java"
+      ],
+      "edgeCount": 11
+    },
+    {
+      "nodes": [
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+        "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java"
+      ],
+      "edgeCount": 2
+    }
+  ],
+  "layers": {
+    "count": 7,
+    "list": [
+      {
+        "id": "layer:eventcore-api",
+        "name": "Permukaan API & Kontrak EventCore",
+        "description": "Fasad statis EventCore beserta antarmuka hook, antarmuka fungsional perintah, enum, dan record data model yang menjadi kontrak API bersama bagi plugin minigame."
+      },
+      {
+        "id": "layer:eventcore-service",
+        "name": "Layanan Inti EventCore",
+        "description": "Implementasi layanan internal EventCore untuk konfigurasi YAML, pesan MiniMessage, manajemen dunia dan WorldEdit, kerangka perintah Brigadier, registrasi event, bossbar, scoreboard, serta pencatatan pemenang."
+      },
+      {
+        "id": "layer:risinglava",
+        "name": "Modul Minigame RisingLava",
+        "description": "Plugin minigame RisingLava yang mengoordinasikan sesi permainan, kendali fase, kenaikan lava, bahaya lingkungan, efek visual, integrasi TAB, dan perintah peserta."
+      },
+      {
+        "id": "layer:pvpbattleground",
+        "name": "Modul Minigame PvPBattleGround",
+        "description": "Plugin minigame PvPBattleGround yang menangani arena PvP, pertempuran dan respawn, manajemen tim, penonton, sesi permainan, integrasi TAB, dan perintah tim."
+      },
+      {
+        "id": "layer:plugin-resources",
+        "name": "Sumber Daya & Konfigurasi Plugin",
+        "description": "Deskriptor plugin.yml, berkas config.yml dan messages.yml, serta datapack worldgen flat_forest milik ketiga modul plugin."
+      },
+      {
+        "id": "layer:build-system",
+        "name": "Sistem Build Gradle",
+        "description": "Skrip build Gradle multi-modul, katalog versi, properti build, dan Gradle Wrapper untuk mengompilasi serta mengemas seluruh modul plugin menjadi berkas JAR."
+      },
+      {
+        "id": "layer:operations-docs",
+        "name": "Operasional & Dokumentasi",
+        "description": "Panduan arsitektur AGENTS.md, skrip CLI serverctl.py untuk mengendalikan server Pterodactyl, dan konfigurasi WATCHDOG.yml untuk advisor otomatis."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java": {
+      "name": "EventCore.java",
+      "type": "file",
+      "summary": "Fasad statis utama yang menjadi satu-satunya permukaan API untuk plugin game: mendelegasikan parsing MiniMessage, konfigurasi, pesan, manajemen dunia, WorldEdit, boss bar, placeholder, scoreboard, judul, waktu, perintah, registrasi event, chunk generation, antrean lokasi, dan pencatatan pemenang ke layanan internal eventcore."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java": {
+      "name": "EventPlaceholderExpansion.java",
+      "type": "file",
+      "summary": "Antarmuka ekspansi PlaceholderAPI kustom yang diimplementasikan plugin game agar tidak berinteraksi langsung dengan PlaceholderAPI; EventCore membungkusnya menjadi PlaceholderExpansion nyata."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java": {
+      "name": "PvPBattlegroundArenaService.java",
+      "type": "file",
+      "summary": "Menyiapkan dunia arena PvPBattleground: pengaturan difficulty, PvP, gamerule, border yang menyusut bertahap, lokasi lobi, serta pencarian lokasi spawn/respawn aman dan penyebaran spawn tim."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java": {
+      "name": "PvPBattlegroundCombatService.java",
+      "type": "file",
+      "summary": "Menangani pertempuran dan siklus hidup pemain PvPBattleground: mematikan friendly fire, damage border, kematian, gelombang respawn, auto-revive, eliminasi tim, dan mode spectate."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java": {
+      "name": "PvPBattlegroundScoreboardService.java",
+      "type": "file",
+      "summary": "Mengelola scoreboard sidebar dan tab PvPBattleground di atas EventCore, termasuk ekspansi placeholder baris tim, penghitung kill, pembaruan placeholder, dan refresh berkala."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java": {
+      "name": "RisingLavaArenaService.java",
+      "type": "file",
+      "summary": "Menyiapkan dunia arena RisingLava: difficulty, PvP, gamerule, border awal dan penyusutan bertahap, serta lokasi lobi dari spawn Essentials."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java": {
+      "name": "RisingLavaEffectsService.java",
+      "type": "file",
+      "summary": "Menyediakan efek visual kosmetik RisingLava: partikel ambien dan border Fase 2, efek eliminasi, angka damage TextDisplay, badai, dan kabut, semuanya dibatasi radius pandang peserta."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java": {
+      "name": "RisingLavaLavaRiser.java",
+      "type": "file",
+      "summary": "Mengatur kenaikan lava bertahap per lapisan melalui FAWE //set dengan antrean langkah, watchdog timeout fill, dan mode sudden death hingga batas ketinggian dunia."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java": {
+      "name": "RisingLavaRespawnService.java",
+      "type": "file",
+      "summary": "Menangani kematian, respawn dengan countdown, revive, eliminasi, penyebab kematian, dan masa kebal damage pemain RisingLava."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java": {
+      "name": "RisingLavaScoreboardService.java",
+      "type": "file",
+      "summary": "Mengelola scoreboard game RisingLava melalui EventCore: placeholder tim dan kill, estimasi waktu lava dan border, serta refresh berkala."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java": {
+      "name": "BossBarColor.java",
+      "type": "file",
+      "summary": "Enum warna boss bar EventCore yang memetakan nilai konfigurasi ke `BarColor` milik Bukkit."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java": {
+      "name": "EventBossBar.java",
+      "type": "file",
+      "summary": "Handle boss bar dengan progress hitung mundur dan kumpulan penonton tertentu, dibuat melalui `EventCore#showCountdownBossBar`."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java": {
+      "name": "PvPBattlegroundSettings.java",
+      "type": "file",
+      "summary": "Nilai `config.yml` PvPBattleground yang sudah di-parse di satu tempat, mencakup starter kit, revive, spectator, border, killfeed, suara, kembang api, dan integrasi TAB."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java": {
+      "name": "PvPBattlegroundTABBossBar.java",
+      "type": "file",
+      "summary": "Bossbar berbasis TAB-API opsional untuk hitung mundur penyusutan border PvPBattleground, dengan handle yang dipakai ulang per peran dan fallback Bukkit bila TAB tidak aktif."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java": {
+      "name": "RisingLavaPhase2BossBars.java",
+      "type": "file",
+      "summary": "Pengelola boss bar Fase 2 RisingLava: bar status statis, hitung mundur kenaikan lava (RED), dan hitung mundur penyusutan border (YELLOW), memakai TAB-API bila aktif dengan fallback Bukkit."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java": {
+      "name": "RisingLavaPhaseController.java",
+      "type": "file",
+      "summary": "Pengendali fase RisingLava yang menjalankan timer Fase 1, transisi, penjadwal langkah lava/border bergantian di Fase 2, bossbar fase, dan sudden death."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java": {
+      "name": "RisingLavaSettings.java",
+      "type": "file",
+      "summary": "Kumpulan nilai `config.yml` RisingLava yang sudah di-parse, mencakup timer fase, border, lava, damage, haste, suara, kembang api, tampilan pemenang, efek, dan integrasi TAB."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java": {
+      "name": "RisingLavaTABBossBar.java",
+      "type": "file",
+      "summary": "Bossbar berbasis TAB-API opsional untuk RisingLava dengan handle bersama per peran (phase1, phase2-running, phase2-countdown) dan fallback Bukkit bila TAB tidak aktif."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java": {
+      "name": "EventMinigame.java",
+      "type": "file",
+      "summary": "Enum yang mendefinisikan empat minigame EventCore (RisingLava, Pacman, CaptureTheFlag, PvPBattleGround) beserta nama perintah dan nama tampilan, serta lookup case-insensitive dari argumen perintah."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java": {
+      "name": "EventSubcommand.java",
+      "type": "file",
+      "summary": "Objek nilai immutable yang membungkus definisi satu subcommand (izin, executor, provider saran tab, dan predikat ketersediaan) untuk router CommandManager di EventCore."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java": {
+      "name": "MessageFile.java",
+      "type": "file",
+      "summary": "Pengelola file pesan YAML per plugin (default messages.yml) yang memuat teks MiniMessage, meresolusi placeholder internal EventCore, serta menyediakan pengiriman pesan, broadcast, action bar, dan log."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java": {
+      "name": "WorldKind.java",
+      "type": "file",
+      "summary": "Enum jenis dunia yang dapat dibuat EventCore: VOID (dunia kosong datar) dan NORMAL (terrain biasa dengan biome plains)."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java": {
+      "name": "PvPBattleGroundPlugin.java",
+      "type": "file",
+      "summary": "Plugin utama minigame PvPBattleground yang memuat konfigurasi dan pesan, mendaftarkan hook EventCore serta perintah tim/penonton, dan menyiapkan dunia arena PvP secara asinkron dengan penjagaan generasi."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java": {
+      "name": "PvPBattlegroundSession.java",
+      "type": "file",
+      "summary": "Koordinator sesi PvPBattleground yang menjalankan pertarungan tanpa fase, menyusutkan border ke ukuran final, mengelola gelombang respawn, menerima penonton (termasuk Floodgate), dan menentukan tim terakhir yang berdiri."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java": {
+      "name": "RisingLavaPlugin.java",
+      "type": "file",
+      "summary": "Plugin utama minigame RisingLava yang memuat konfigurasi dan pesan, mendaftarkan hook EventCore, serta menyiapkan dunia arena secara asinkron dengan penjagaan generasi persiapan."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java": {
+      "name": "RisingLavaSession.java",
+      "type": "file",
+      "summary": "Koordinator sesi RisingLava dengan state machine PHASE1 → TRANSITION → PHASE2, perhitungan peringkat, penanganan kematian/respawn/portal, dan delegasi ke layanan domain (fase, bahaya, papan skor, TAB, audiens)."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java": {
+      "name": "CommandArguments.java",
+      "type": "file",
+      "summary": "Pembaca argumen perintah bertipe yang membungkus argumen mentah, menyediakan parsing angka dan lookup pemain online, serta mengirim pesan kesalahan lewat EventCommandContext saat input tidak valid."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java": {
+      "name": "EventCommandContext.java",
+      "type": "file",
+      "summary": "Konteks perintah yang diteruskan ke setiap executor command EventCore, membungkus CommandSourceStack beserta MessageFile milik plugin dan command-messages, helper permission, cooldown per pemain, dan penjadwalan sinkron/asinkron."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java": {
+      "name": "PvPBattlegroundSpectatorCommandService.java",
+      "type": "file",
+      "summary": "Layanan subperintah /event spectator [leave|join] yang mengelola pemain non-peserta menjadi spectator saat event berjalan, termasuk validasi Floodgate dan saran tab completion."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java": {
+      "name": "PvPBattlegroundTeamCommandService.java",
+      "type": "file",
+      "summary": "Layanan subperintah /event team open|join|leave|list yang mengelola pembuatan, penggabungan, pengeluaran, dan penampilan daftar tim peserta event PvPBattleGround beserta tab completion-nya."
+    },
+    "config:WATCHDOG.yml": {
+      "name": "WATCHDOG.yml",
+      "type": "config",
+      "summary": "Konfigurasi watchdog yang mendefinisikan satu advisor default bernama 'default' dengan model devin/swe-2-flash:max dan mode tinjauan agent-end."
+    },
+    "config:gradle.properties": {
+      "name": "gradle.properties",
+      "type": "config",
+      "summary": "Properti Gradle global yang menetapkan opsi JVM daemon (-Xmx2g, encoding UTF-8) serta mengaktifkan caching dan eksekusi paralel untuk seluruh build."
+    },
+    "file:gradlew.bat": {
+      "name": "gradlew.bat",
+      "type": "file",
+      "summary": "Skrip startup Gradle Wrapper untuk Windows yang menyiapkan variabel lingkungan, mencari java.exe melalui JAVA_HOME atau PATH, lalu menjalankan gradle-wrapper.jar dengan opsi JVM default."
+    },
+    "config:eventcore/src/main/resources/command-messages.yml": {
+      "name": "command-messages.yml",
+      "type": "config",
+      "summary": "Pesan bawaan kerangka perintah (command framework) EventCore dalam format MiniMessage, berisi teks kesalahan seperti izin tidak cukup, pemain saja, penggunaan, subcommand tidak dikenal, dan cooldown."
+    },
+    "config:eventcore/src/main/resources/config.yml": {
+      "name": "config.yml",
+      "type": "config",
+      "summary": "Konfigurasi utama EventCore yang mengatur zona waktu/format/locale untuk placeholder %eventcore_time_wib% serta pemeriksaan dunia spawn saat pemain login (dunia, delay tick, dan fallback Essentials)."
+    },
+    "config:eventcore/src/main/resources/messages.yml": {
+      "name": "messages.yml",
+      "type": "config",
+      "summary": "Pesan inti EventCore dalam format MiniMessage yang mencakup status aktif/nonaktif, world preset, alur registrasi event, bantuan perintah /event, dan daftar pemenang."
+    },
+    "config:eventcore/src/main/resources/plugin.yml": {
+      "name": "plugin.yml",
+      "type": "config",
+      "summary": "Deskriptor plugin Paper untuk EventCore yang mendefinisikan nama, versi, kelas utama EventCorePlugin, api-version 1.21, penulis, deskripsi, dan dependensi (Worlds, FastAsyncWorldEdit, PlaceholderAPI, Chunky)."
+    },
+    "config:pvpbattleground/src/main/resources/config.yml": {
+      "name": "config.yml",
+      "type": "config",
+      "summary": "Konfigurasi utama plugin PvPBattleGround yang mengatur dunia arena, ukuran tim, starter kit, bossbar, scoreboard, siklus respawn/revive, spectator, penyusutan border, efek suara, kembang api, dan integrasi TAB."
+    },
+    "config:pvpbattleground/src/main/resources/messages.yml": {
+      "name": "messages.yml",
+      "type": "config",
+      "summary": "Berkas pesan MiniMessage untuk seluruh teks PvPBattleGround, mencakup pendaftaran, perintah tim, permainan, border, respawn/revive, spectator, killfeed, eliminasi, dan kemenangan."
+    },
+    "config:pvpbattleground/src/main/resources/plugin.yml": {
+      "name": "plugin.yml",
+      "type": "config",
+      "summary": "Deskripsi plugin Bukkit PvPBattleGround yang menetapkan nama, versi, kelas utama, api-version 1.21, dependensi EventCore, dan soft-dependensi Floodgate serta TAB."
+    },
+    "config:risinglava/src/main/resources/config.yml": {
+      "name": "config.yml",
+      "type": "config",
+      "summary": "Konfigurasi utama plugin RisingLava yang mengatur dunia arena, jumlah pemain minimum, starter kit, bossbar, scoreboard, durasi fase permainan, penyusutan border, kenaikan lava, sudden death, buff, kecepatan furnace, kembang api, tampilan juara, suara, efek visual, serta integrasi TAB."
+    },
+    "config:risinglava/src/main/resources/messages.yml": {
+      "name": "messages.yml",
+      "type": "config",
+      "summary": "Kumpulan teks pesan berformat MiniMessage untuk RisingLava, mencakup pesan aktif/nonaktif, pembuatan dunia, pendaftaran, bossbar dan scoreboard fase permainan, respawn, eliminasi, kill feed, kemenangan, kegagalan, dan label tablist."
+    },
+    "config:risinglava/src/main/resources/plugin.yml": {
+      "name": "plugin.yml",
+      "type": "config",
+      "summary": "Deskriptor plugin Bukkit/Paper untuk RisingLava yang mendefinisikan nama plugin, versi, kelas utama RisingLavaPlugin, api-version 1.21, penulis, dependensi wajib EventCore, dan softdepend TAB."
+    },
+    "file:build.gradle.kts": {
+      "name": "build.gradle.kts",
+      "type": "file",
+      "summary": "Konfigurasi Gradle root untuk suite multi-modul vanes430-events: mendefinisikan repositori, Java toolchain 21, plugin Shadow, dan task collectJars yang mengumpulkan semua jar plugin ke folder dist/."
+    },
+    "document:com/github/vanes430/AGENTS.md": {
+      "name": "AGENTS.md",
+      "type": "document",
+      "summary": "Dokumentasi arsitektur dan konvensi suite plugin: tata letak proyek, daftar modul, toolchain, arsitektur EventCore (facade dan layanan), referensi API EventCore, plugin.yml, serta alur build."
+    },
+    "file:eventcore/build.gradle.kts": {
+      "name": "build.gradle.kts",
+      "type": "file",
+      "summary": "Konfigurasi dependensi modul eventcore: compileOnly untuk Worlds API, FastAsyncWorldEdit, PlaceholderAPI, Chunky API, dan TAB API."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java": {
+      "name": "BossBarManager.java",
+      "type": "file",
+      "summary": "Mengelola BossBar Bukkit untuk pengumuman global maupun khusus pemain, termasuk bar permanen, hitung mundur dengan judul yang diperbarui tiap detik, dan pembersihan bar aktif."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java": {
+      "name": "ChunkGenerationProgress.java",
+      "type": "file",
+      "summary": "Record snapshot progres pembuatan chunk (dunia, jumlah chunk, persentase, waktu tempuh, laju, koordinat) agar plugin game tidak bergantung pada tipe API Chunky."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java": {
+      "name": "ChunkGenerationService.java",
+      "type": "file",
+      "summary": "Layanan pra-pembuatan chunk melalui API Chunky: mendaftarkan callback progres/complete, memulai dan membatalkan tugas, serta meneruskan event ke listener internal."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java": {
+      "name": "CommandManager.java",
+      "type": "file",
+      "summary": "Pendaftar perintah Paper Brigadier melalui event lifecycle COMMANDS, mendukung perintah sederhana dengan tab completion, router subcommand, dan cooldown per pemain."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java": {
+      "name": "ConfigService.java",
+      "type": "file",
+      "summary": "Gateway konfigurasi Paper untuk plugin game: membaca, menyimpan, memuat ulang config utama, menyalin resource, serta memuat/menyimpan file YAML di folder data plugin."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java": {
+      "name": "EssentialsSpawnService.java",
+      "type": "file",
+      "summary": "Membaca lokasi spawn lobi dari plugins/Essentials/spawn.yml (spawns.default) dan menyelesaikan dunia berdasarkan nama atau UUID, dengan null bila tidak tersedia."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java": {
+      "name": "EventChunkGenerationListener.java",
+      "type": "file",
+      "summary": "Antarmuka listener untuk event progres dan penyelesaian pembuatan chunk yang diteruskan oleh ChunkGenerationService."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java": {
+      "name": "EventCommandExecutor.java",
+      "type": "file",
+      "summary": "Antarmuka fungsional executor perintah yang menerima EventCommandContext dan CommandArguments."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java": {
+      "name": "EventCommandSuggestionProvider.java",
+      "type": "file",
+      "summary": "Antarmuka fungsional penyedia saran tab completion untuk perintah yang didaftarkan lewat EventCore."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java": {
+      "name": "EventCorePlayerListener.java",
+      "type": "file",
+      "summary": "Listener Bukkit yang menghapus status pendaftaran pemain ketika ia keluar saat event sedang bersiap atau hitung mundur."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java": {
+      "name": "EventCorePlugin.java",
+      "type": "file",
+      "summary": "Plugin bootstrap EventCore: merangkai seluruh layanan (pesan, dunia, perintah, registrasi, boss bar, chunk generation, antrean lokasi), mendaftarkan subcommand /event, dan memasang datapack preset dunia."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java": {
+      "name": "EventCountdownReadyCheck.java",
+      "type": "file",
+      "summary": "Antarmuka fungsional hook minigame yang menentukan apakah hitung mundur boleh berlanjut dari 3 detik; countdown membeku selama isReady() false."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java": {
+      "name": "EventHelpCommandService.java",
+      "type": "file",
+      "summary": "Handler subcommand /event help yang menampilkan status pendaftaran event dan pemain beserta daftar perintah bantuan berbahasa Indonesia."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java": {
+      "name": "EventResetHandler.java",
+      "type": "file",
+      "summary": "Antarmuka fungsional hook minigame yang dipanggil saat pendaftaran direset untuk membatalkan sesi dan membersihkan dunia."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java": {
+      "name": "EventStartHandler.java",
+      "type": "file",
+      "summary": "Antarmuka fungsional hook minigame yang dijalankan sebelum hitung mundur 10 detik dimulai, mengembalikan CompletableFuture sebagai gerbang kesiapan."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java": {
+      "name": "EventStartedHandler.java",
+      "type": "file",
+      "summary": "Antarmuka fungsional hook minigame yang dipanggil saat hitung mundur mencapai nol, tepat sebelum pengumuman mulai."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java": {
+      "name": "InternalPlaceholderService.java",
+      "type": "file",
+      "summary": "Menyelesaikan placeholder internal EventCore tanpa PlaceholderAPI: waktu WIB, nama pemain, nama event aktif, dan jumlah pendaftar."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java": {
+      "name": "LocationQueueService.java",
+      "type": "file",
+      "summary": "Mengelola antrean lokasi acak siap pakai per kunci: mengisi antrean di latar belakang dengan chunk async, menyediakan poll instan, pencarian Y terendah, dan antrean cadangan."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java": {
+      "name": "MessageManager.java",
+      "type": "file",
+      "summary": "Memuat dan meng-cache file pesan per plugin (default messages.yml) dengan operasi muat ulang per file maupun seluruh file milik plugin."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java": {
+      "name": "MiniMessageService.java",
+      "type": "file",
+      "summary": "Layanan parsing teks MiniMessage menjadi Component Adventure dengan dukungan placeholder dan TagResolver."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java": {
+      "name": "PlaceholderService.java",
+      "type": "file",
+      "summary": "Integrasi PlaceholderAPI: penggantian placeholder biasa dan kurung kurawal, serta pendaftaran ekspansi kustom melalui adaptor PlaceholderExpansion."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java": {
+      "name": "RegistrationManager.java",
+      "type": "file",
+      "summary": "Mengelola status pendaftaran event di memori: buka/tutup pendaftaran, daftar pemain, hitung mundur 10 detik dengan pembekuan di 3 detik, hook start/reset/started, pengumuman, dan reset."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/ScoreboardManager.java": {
+      "name": "ScoreboardManager.java",
+      "type": "file",
+      "summary": "Menyediakan papan skor sidebar per pemain dengan judul dan baris dari messages.yml, placeholder internal/PAPI, MiniMessage, serta refresh otomatis setiap detik."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/SpawnCheckListener.java": {
+      "name": "SpawnCheckListener.java",
+      "type": "file",
+      "summary": "Listener login yang memindahkan pemain ke dunia spawn setelah jeda bila pemain masih berada di dunia yang salah."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/TimeService.java": {
+      "name": "TimeService.java",
+      "type": "file",
+      "summary": "Layanan waktu nyata berbasis java.time yang memformat waktu sesuai zona, pola, dan locale dari config.yml."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/TitleManager.java": {
+      "name": "TitleManager.java",
+      "type": "file",
+      "summary": "Menyediakan helper judul dan subjudul pemain dengan teks dari messages.yml, placeholder, MiniMessage, dan timing vanilla."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/WinnerRecord.java": {
+      "name": "WinnerRecord.java",
+      "type": "file",
+      "summary": "Record data pemenang event yang menyimpan nama, UUID, minigame, peringkat, dan waktu kemenangan beserta formatter peringkat."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/WinnerService.java": {
+      "name": "WinnerService.java",
+      "type": "file",
+      "summary": "Layanan pencatatan pemenang event yang memuat, menambah, dan menyimpan data secara permanen di winners.yml."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/WorldEditManager.java": {
+      "name": "WorldEditManager.java",
+      "type": "file",
+      "summary": "Menyediakan operasi pengisian region kubus programatik melalui FastAsyncWorldEdit (setara //set)."
+    },
+    "file:eventcore/src/main/java/com/github/vanes430/eventcore/WorldManager.java": {
+      "name": "WorldManager.java",
+      "type": "file",
+      "summary": "Mengelola pembuatan, pembongkaran, penghapusan dunia, dan penguncian pagi/cuaca cerah melalui plugin Worlds."
+    },
+    "config:eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/noise_settings/flat_forest.json": {
+      "name": "flat_forest.json",
+      "type": "config",
+      "summary": "Pengaturan noise worldgen kustom untuk dunia flat forest: permukaan datar bergelombang, bioma hutan, tanpa air, dan surface rule khusus."
+    },
+    "config:eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/world_preset/flat_forest.json": {
+      "name": "flat_forest.json",
+      "type": "config",
+      "summary": "Preset dunia kustom yang mendefinisikan dimensi overworld bergenerator noise dengan bioma tetap minecraft:forest dan pengaturan eventcore:flat_forest, plus nether dan end standar."
+    },
+    "config:eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/minecraft/tags/worldgen/biome/has_structure/village_plains.json": {
+      "name": "village_plains.json",
+      "type": "config",
+      "summary": "Tag bioma yang memetakan struktur village_plains ke bioma minecraft:forest pada datapack."
+    },
+    "file:eventcore/src/main/resources/datapacks/eventcore_flat_forest/pack.mcmeta": {
+      "name": "pack.mcmeta",
+      "type": "file",
+      "summary": "Metadata datapack eventcore_flat_forest yang mendeklarasikan deskripsi dan rentang format paket Minecraft."
+    },
+    "config:gradle/libs.versions.toml": {
+      "name": "libs.versions.toml",
+      "type": "config",
+      "summary": "Katalog versi Gradle yang memusatkan versi dan koordinat library (Paper, Worlds, FAWE, PlaceholderAPI, Chunky, TAB, Floodgate) serta plugin Shadow."
+    },
+    "file:gradle/wrapper/gradle-wrapper.jar": {
+      "name": "gradle-wrapper.jar",
+      "type": "file",
+      "summary": "Arsip JAR binary Gradle Wrapper yang menjalankan distribusi Gradle tanpa instalasi global."
+    },
+    "config:gradle/wrapper/gradle-wrapper.properties": {
+      "name": "gradle-wrapper.properties",
+      "type": "config",
+      "summary": "Konfigurasi Gradle Wrapper yang mengarahkan unduhan distribusi ke Gradle 9.9.4 dan mengatur timeout serta retry jaringan."
+    },
+    "file:gradlew": {
+      "name": "gradlew",
+      "type": "file",
+      "summary": "Skrip peluncur POSIX hasil generate Gradle Wrapper untuk menjalankan build melalui gradle-wrapper.jar."
+    },
+    "file:pvpbattleground/build.gradle.kts": {
+      "name": "build.gradle.kts",
+      "type": "file",
+      "summary": "Konfigurasi build modul pvpbattleground yang menerapkan java-library dan dependensi compileOnly ke eventcore, Floodgate API, serta TAB API."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java": {
+      "name": "PvPBattlegroundAudienceService.java",
+      "type": "file",
+      "summary": "Layanan penyiaran peserta PvPBattleground untuk efek suara, kill feed, dan pengumuman tim gugur."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java": {
+      "name": "PvPBattlegroundFireworkService.java",
+      "type": "file",
+      "summary": "Layanan pertunjukan kembang api di lobi setelah pemenang PvPBattleground ditentukan, dijadwalkan sesuai konfigurasi durasi dan interval."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java": {
+      "name": "PvPBattlegroundListener.java",
+      "type": "file",
+      "summary": "Listener event Bukkit PvPBattleground yang meneruskan kejadian pemain dan damage ke sesi aktif serta menangani keluar pemain ke layanan tim."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java": {
+      "name": "PvPBattlegroundParticipantRegistry.java",
+      "type": "file",
+      "summary": "Registri peserta PvPBattleground yang melacak status hidup, menunggu respawn, gugur, tim, spectator, lokasi terakhir, dan pemulihan pemain di lobi."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABScoreboardService.java": {
+      "name": "PvPBattlegroundTABScoreboardService.java",
+      "type": "file",
+      "summary": "Layanan scoreboard sidebar berbasis TAB-API opsional dengan satu scoreboard per pemain dan fallback ke Bukkit bila TAB tidak aktif."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java": {
+      "name": "PvPBattlegroundTABService.java",
+      "type": "file",
+      "summary": "Helper integrasi plugin TAB opsional untuk mengambil TabPlayer yang siap dan API aktif secara aman."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java": {
+      "name": "PvPBattlegroundTeam.java",
+      "type": "file",
+      "summary": "Model satu tim PvPBattleground berisi nama, kapten, anggota, warna identitas, status gugur, dan lokasi spawn."
+    },
+    "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java": {
+      "name": "PvPBattlegroundTeamService.java",
+      "type": "file",
+      "summary": "Manajemen tim PvPBattleground: tim sukarela lewat perintah, pengisian otomatis, pembentukan tim acak, kunci tim, dan penanganan keluar pemain."
+    },
+    "file:risinglava/build.gradle.kts": {
+      "name": "build.gradle.kts",
+      "type": "file",
+      "summary": "Skrip build Gradle modul risinglava yang memakai plugin java-library dan mendeklarasikan dependensi compileOnly ke modul eventcore serta library TAB API."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaAudienceService.java": {
+      "name": "RisingLavaAudienceService.java",
+      "type": "file",
+      "summary": "Layanan audiens RisingLava yang memutar efek suara ke peserta online, menyiarkan kill feed eliminasi sesuai konfigurasi, dan menampilkan Juara 1/2/3 di action bar secara berkala."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaFireworkService.java": {
+      "name": "RisingLavaFireworkService.java",
+      "type": "file",
+      "summary": "Layanan pertunjukan kembang api di lobi setelah pemenang ditentukan, meluncurkan kembang api acak secara berkala dan berhenti otomatis setelah durasi habis."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java": {
+      "name": "RisingLavaHazardService.java",
+      "type": "file",
+      "summary": "Layanan bahaya lingkungan RisingLava yang menjadwalkan damage lava dan border berkala serta menangani event damage, portal, dan percepatan furnace."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaListener.java": {
+      "name": "RisingLavaListener.java",
+      "type": "file",
+      "summary": "Listener Bukkit publik yang meneruskan event pemain (kematian, respawn, join, quit, damage, furnace, portal) ke sesi RisingLava yang sedang aktif."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaParticipantRegistry.java": {
+      "name": "RisingLavaParticipantRegistry.java",
+      "type": "file",
+      "summary": "Registri peserta RisingLava yang menyimpan daftar peserta, urutan eliminasi, lokasi terakhir diketahui, serta menangani join/quit dan pemindahan pemain ke lobi."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABScoreboardService.java": {
+      "name": "RisingLavaTABScoreboardService.java",
+      "type": "file",
+      "summary": "Layanan scoreboard sidebar berbasis TAB-API opsional dengan satu scoreboard per pemain, pembaruan konten yang di-cache, serta fallback bila TAB tidak tersedia."
+    },
+    "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java": {
+      "name": "RisingLavaTABService.java",
+      "type": "file",
+      "summary": "Integrasi TAB opsional untuk header/footer tablist dengan pengecekan plugin dan penanganan error, termasuk placeholder fase dan sisa waktu."
+    },
+    "file:serverctl.py": {
+      "name": "serverctl.py",
+      "type": "file",
+      "summary": "Skrip CLI Python untuk mengontrol server Pterodactyl melalui Client API memakai curl, mendukung aksi power, status resource, dan pengiriman command konsol."
+    },
+    "file:settings.gradle.kts": {
+      "name": "settings.gradle.kts",
+      "type": "file",
+      "summary": "Pengaturan Gradle root yang menamai proyek vanes430-events dan mendaftarkan modul eventcore, risinglava, pacman, capturetheflag, dan pvpbattleground."
+    }
+  },
+  "totalNodes": 103,
+  "totalEdges": 1172
+}

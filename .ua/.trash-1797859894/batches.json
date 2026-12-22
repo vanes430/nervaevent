@@ -1,0 +1,2405 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 103,
+  "totalBatches": 11,
+  "exportsByPath": {
+    "build.gradle.kts": [],
+    "eventcore/build.gradle.kts": [],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java": [
+      "BossBarColor"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java": [
+      "BossBarManager",
+      "showBossBar",
+      "showCountdownBossBar",
+      "removeBossBars",
+      "BossBarManager"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java": [
+      "ChunkGenerationProgress"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java": [
+      "ChunkGenerationService",
+      "isAvailable",
+      "startChunkGeneration",
+      "cancelChunkGeneration",
+      "isChunkGenerationRunning",
+      "addListener",
+      "removeListener",
+      "ChunkGenerationService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java": [
+      "getRawArguments",
+      "size",
+      "isEmpty",
+      "getString",
+      "getString",
+      "getInt",
+      "getPlayer",
+      "CommandArguments"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java": [
+      "CommandManager",
+      "registerCommand",
+      "registerCommand",
+      "registerCommand",
+      "CommandManager"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java": [
+      "getPluginConfig",
+      "savePluginConfig",
+      "reloadPluginConfig",
+      "savePluginResource",
+      "getPluginDataFolder",
+      "loadYamlFile",
+      "saveYamlFile",
+      "ConfigService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java": [
+      "EssentialsSpawnService",
+      "getSpawnLocation",
+      "EssentialsSpawnService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java": [
+      "addPlayer",
+      "removePlayer",
+      "remove",
+      "isActive",
+      "EventBossBar"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java": [
+      "EventChunkGenerationListener"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java": [
+      "getSource",
+      "getSender",
+      "isPlayer",
+      "getPlayer",
+      "requirePlayer",
+      "sendMessage",
+      "sendMessage",
+      "sendError",
+      "checkCooldown",
+      "checkCooldown",
+      "runAsync",
+      "runSync",
+      "EventCommandContext"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java": [
+      "EventCommandExecutor"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java": [
+      "EventCommandSuggestionProvider"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java": [
+      "getEventCorePlugin",
+      "getMiniMessage",
+      "parseMiniMessage",
+      "parseMiniMessage",
+      "parseMiniMessage",
+      "getMessages",
+      "getMessages",
+      "reloadMessages",
+      "reloadMessages",
+      "reloadAll",
+      "getPluginConfig",
+      "savePluginConfig",
+      "reloadPluginConfig",
+      "savePluginResource",
+      "getPluginDataFolder",
+      "getEssentialsSpawn",
+      "loadYamlFile",
+      "saveYamlFile",
+      "getWorldsProvider",
+      "getLoadedWorld",
+      "createWorld",
+      "createWorld",
+      "unloadWorld",
+      "unloadWorld",
+      "deleteWorld",
+      "deleteWorld",
+      "fillRegion",
+      "showBossBar",
+      "showCountdownBossBar",
+      "removeBossBars",
+      "setPlaceholders",
+      "setPlaceholders",
+      "setBracketPlaceholders",
+      "setBracketPlaceholders",
+      "registerPlaceholderExpansion",
+      "showScoreboard",
+      "showScoreboard",
+      "updateScoreboardPlaceholders",
+      "setScoreboardPlaceholders",
+      "removeScoreboard",
+      "startChunkGeneration",
+      "cancelChunkGeneration",
+      "isChunkGenerationRunning",
+      "addChunkGenerationListener",
+      "removeChunkGenerationListener",
+      "startLocationQueue",
+      "pollNextQueuedLocation",
+      "getLocationQueueSize",
+      "stopLocationQueue",
+      "getLowestQueuedLocationY",
+      "setStartHandler",
+      "getOnlineRegisteredPlayerCount",
+      "setCountdownReadyCheck",
+      "setStartedHandler",
+      "isPlayerRegistered",
+      "setResetHandler",
+      "resetRegistration",
+      "setMinimumPlayers",
+      "recordWinner",
+      "getWinners",
+      "showTitle",
+      "showTitle",
+      "getCurrentTime",
+      "resolvePlaceholders",
+      "registerCommand",
+      "registerCommand",
+      "registerCommand",
+      "registerEventSubcommand",
+      "EventCore"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java": [
+      "EventCorePlayerListener",
+      "onPlayerQuit",
+      "EventCorePlayerListener"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java": [
+      "onEnable",
+      "onDisable",
+      "registerEventSubcommand",
+      "getInstance",
+      "EventCorePlugin"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java": [
+      "EventCountdownReadyCheck"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java": [
+      "EventHelpCommandService",
+      "execute",
+      "EventHelpCommandService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java": [
+      "getCommandName",
+      "getDisplayName",
+      "fromCommandName",
+      "commandNames",
+      "EventMinigame"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java": [
+      "EventPlaceholderExpansion"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java": [
+      "EventResetHandler"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java": [
+      "EventStartHandler"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java": [
+      "EventStartedHandler"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java": [
+      "of",
+      "of",
+      "of",
+      "of",
+      "isAvailable",
+      "getPermission",
+      "getExecutor",
+      "getSuggestionProvider",
+      "getAvailability",
+      "EventSubcommand"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java": [
+      "TIME_WIB_PLACEHOLDER",
+      "PLAYER_NAME_PLACEHOLDER",
+      "ACTIVE_EVENT_PLACEHOLDER",
+      "REGISTERED_COUNT_PLACEHOLDER",
+      "InternalPlaceholderService",
+      "resolve",
+      "InternalPlaceholderService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java": [
+      "LocationQueueService",
+      "startQueue",
+      "pollNextLocation",
+      "getQueueSize",
+      "getLowestQueuedY",
+      "stopQueue",
+      "stopAll",
+      "LocationQueueService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java": [
+      "reload",
+      "getRawMessage",
+      "getMessage",
+      "sendMessage",
+      "sendMessage",
+      "sendMessage",
+      "sendMessage",
+      "sendMessage",
+      "broadcast",
+      "broadcast",
+      "broadcast",
+      "sendActionBar",
+      "sendActionBar",
+      "logInfo",
+      "logWarning",
+      "getFile",
+      "getFileName",
+      "getPluginName",
+      "MessageFile"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java": [
+      "MessageManager",
+      "getMessages",
+      "getMessages",
+      "reloadMessages",
+      "reloadMessages",
+      "reloadAll",
+      "MessageManager"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java": [
+      "getMiniMessage",
+      "parse",
+      "parse",
+      "parse",
+      "MiniMessageService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java": [
+      "setPlaceholders",
+      "setPlaceholders",
+      "setBracketPlaceholders",
+      "setBracketPlaceholders",
+      "registerExpansion",
+      "PlaceholderService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java": [
+      "RegistrationManager",
+      "isOpen",
+      "isStarting",
+      "getActiveMinigame",
+      "getRegisteredCount",
+      "getOnlineRegisteredPlayerCount",
+      "isRegistered",
+      "getRegisteredPlayers",
+      "isMinigameInstalled",
+      "setStartHandler",
+      "setCountdownReadyCheck",
+      "setMinimumPlayers",
+      "getMinimumPlayers",
+      "setResetHandler",
+      "setStartedHandler",
+      "openRegistration",
+      "closeRegistration",
+      "registerPlayer",
+      "startEvent",
+      "resetRegistration",
+      "handlePlayerQuit",
+      "shutdown",
+      "RegistrationManager"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/ScoreboardManager.java": [
+      "ScoreboardManager",
+      "showScoreboard",
+      "showScoreboard",
+      "updateScoreboardPlaceholders",
+      "setScoreboardPlaceholders",
+      "removeScoreboard",
+      "shutdown",
+      "ScoreboardManager"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/SpawnCheckListener.java": [
+      "SpawnCheckListener",
+      "onPlayerJoin",
+      "SpawnCheckListener"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/TimeService.java": [
+      "TimeService",
+      "getCurrentTime",
+      "TimeService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/TitleManager.java": [
+      "TitleManager",
+      "showTitle",
+      "showTitle",
+      "TitleManager"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerRecord.java": [
+      "formatPlacement",
+      "WinnerRecord"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerService.java": [
+      "WinnerService",
+      "recordWinner",
+      "getWinners",
+      "WinnerService"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/WorldEditManager.java": [
+      "fillRegion",
+      "WorldEditManager"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java": [
+      "WorldKind"
+    ],
+    "eventcore/src/main/java/com/github/vanes430/eventcore/WorldManager.java": [
+      "WorldManager",
+      "hasWorldsProvider",
+      "getWorldsProvider",
+      "getLoadedWorld",
+      "createWorld",
+      "createWorld",
+      "unloadWorld",
+      "unloadWorld",
+      "deleteWorld",
+      "deleteWorld",
+      "WorldManager"
+    ],
+    "eventcore/src/main/resources/datapacks/eventcore_flat_forest/pack.mcmeta": [],
+    "gradle/wrapper/gradle-wrapper.jar": [],
+    "gradlew": [],
+    "pvpbattleground/build.gradle.kts": [],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java": [
+      "onEnable",
+      "onDisable",
+      "getInstance",
+      "getMessages",
+      "getConfiguration",
+      "getSettings",
+      "getArenaService",
+      "getTeamService",
+      "getSession",
+      "PvPBattleGroundPlugin"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java": [
+      "PvPBattlegroundArenaService",
+      "configureArenaWorld",
+      "stepBorderShrink",
+      "applyFinalBorderSize",
+      "getLobbyLocation",
+      "findSafeLocation",
+      "spreadTeamSpawnLocation",
+      "isInsideBorder",
+      "PvPBattlegroundArenaService"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java": [],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java": [
+      "handleEntityDamage",
+      "handleFriendlyFire",
+      "handlePlayerDeath",
+      "handlePlayerRespawn",
+      "handlePlayerQuit",
+      "handlePlayerJoin"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java": [
+      "PvPBattlegroundFireworkService",
+      "start",
+      "stop",
+      "PvPBattlegroundFireworkService"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java": [
+      "PvPBattlegroundListener",
+      "onPlayerDeath",
+      "onPlayerRespawn",
+      "onPlayerQuit",
+      "onPlayerJoin",
+      "onEntityDamage",
+      "onEntityDamageByEntity",
+      "onPlayerPortal",
+      "PvPBattlegroundListener"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java": [],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java": [],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java": [
+      "PvPBattlegroundSession",
+      "getState",
+      "isRunning",
+      "checkSpectatorJoin",
+      "joinSpectator",
+      "leaveSpectator",
+      "isFloodgateAvailable",
+      "isFloodgatePlayer",
+      "isSpectator",
+      "start",
+      "handlePlayerDeath",
+      "handlePlayerRespawn",
+      "handlePlayerQuit",
+      "handlePlayerJoin",
+      "handleEntityDamage",
+      "handleFriendlyFire",
+      "handlePlayerPortal",
+      "abort",
+      "PvPBattlegroundSession"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java": [
+      "fromConfiguration",
+      "getWorldName",
+      "getMinimumPlayers",
+      "getTeamSize",
+      "getTeamMaxNameLength",
+      "getStarterKit",
+      "getRespawnWaveSeconds",
+      "getRespawnInvulnerabilitySeconds",
+      "isReviveEnabled",
+      "isReviveAuto",
+      "isReviveSpawnNearTeammate",
+      "getReviveSpawnRadius",
+      "isSpectateEnabled",
+      "isSpectatorEnabled",
+      "getSpectatorMaxCount",
+      "isSpectatorAllowFloodgate",
+      "isSpectatorRequireFloodgate",
+      "getCenterMin",
+      "getCenterMax",
+      "getArenaRadius",
+      "getBorderInitialSize",
+      "getBorderFinalSize",
+      "getBorderShrinkSeconds",
+      "getBorderSteps",
+      "getBorderWarningDistance",
+      "getBorderWarningTimeSeconds",
+      "getBorderDamage",
+      "getBorderDamageIntervalTicks",
+      "getBossBarBorderColor",
+      "isKillfeedEnabled",
+      "getSounds",
+      "getFireworks",
+      "getTab",
+      "PvPBattlegroundSettings"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java": [
+      "PvPBattlegroundSpectatorCommandService",
+      "execute",
+      "suggest",
+      "PvPBattlegroundSpectatorCommandService"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java": [],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABScoreboardService.java": [],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java": [],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java": [
+      "PvPBattlegroundTeam",
+      "getId",
+      "getName",
+      "getLeader",
+      "setLeader",
+      "getMembers",
+      "addMember",
+      "removeMember",
+      "hasMember",
+      "size",
+      "isEmpty",
+      "getColor",
+      "isEliminated",
+      "setEliminated",
+      "getSpawnLocation",
+      "setSpawnLocation",
+      "PvPBattlegroundTeam"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java": [
+      "PvPBattlegroundTeamCommandService",
+      "execute",
+      "suggest",
+      "PvPBattlegroundTeamCommandService"
+    ],
+    "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java": [
+      "PvPBattlegroundTeamService",
+      "reset",
+      "isLocked",
+      "lock",
+      "unlock",
+      "getTeamOf",
+      "getTeamOf",
+      "findTeamByName",
+      "allTeams",
+      "teamsSnapshot",
+      "sameTeam",
+      "createTeam",
+      "joinTeam",
+      "leaveTeam",
+      "formTeams",
+      "handlePlayerQuit",
+      "unassignedRegisteredCount",
+      "PvPBattlegroundTeamService"
+    ],
+    "risinglava/build.gradle.kts": [],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java": [
+      "RisingLavaArenaService",
+      "configureArenaWorld",
+      "stepBorderShrink",
+      "getLobbyLocation",
+      "RisingLavaArenaService"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaAudienceService.java": [],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java": [
+      "RisingLavaEffectsService",
+      "startPhase2Effects",
+      "stop",
+      "playEliminationEffects",
+      "applyEliminationNausea",
+      "showDamageNumber",
+      "RisingLavaEffectsService"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaFireworkService.java": [
+      "RisingLavaFireworkService",
+      "start",
+      "stop",
+      "RisingLavaFireworkService"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java": [
+      "handleEntityDamage",
+      "handlePlayerPortal",
+      "handleFurnaceSmelt"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java": [
+      "RisingLavaLavaRiser",
+      "stepLava",
+      "stepLavaSuddenDeath",
+      "canStepSuddenDeath",
+      "stop",
+      "isComplete",
+      "whenIdle",
+      "getStartY",
+      "getMaxY",
+      "RisingLavaLavaRiser"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaListener.java": [
+      "RisingLavaListener",
+      "onPlayerDeath",
+      "onPlayerRespawn",
+      "onPlayerQuit",
+      "onPlayerJoin",
+      "onEntityDamage",
+      "onFurnaceStartSmelt",
+      "onPlayerPortal",
+      "RisingLavaListener"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaParticipantRegistry.java": [],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java": [
+      "RisingLavaPhase2BossBars",
+      "showLavaCountdown",
+      "showBorderCountdown",
+      "hideCountdown",
+      "addPlayer",
+      "removePlayer",
+      "stop",
+      "RisingLavaPhase2BossBars"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java": [],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java": [
+      "onEnable",
+      "onDisable",
+      "getInstance",
+      "getMessages",
+      "getConfiguration",
+      "getSettings",
+      "getArenaService",
+      "getSession",
+      "getRisingWorldName",
+      "getArenaCenterX",
+      "getArenaCenterZ",
+      "getArenaRadius",
+      "RisingLavaPlugin"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java": [
+      "handlePlayerDeath",
+      "handlePlayerRespawn"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java": [],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java": [
+      "RisingLavaSession",
+      "getState",
+      "isRunning",
+      "start",
+      "handlePlayerDeath",
+      "handlePlayerRespawn",
+      "handlePlayerQuit",
+      "handlePlayerJoin",
+      "handleEntityDamage",
+      "handlePlayerPortal",
+      "handleFurnaceSmelt",
+      "abort",
+      "RisingLavaSession"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java": [
+      "fromConfiguration",
+      "getWorldName",
+      "getMinimumPlayers",
+      "getStarterKit",
+      "getCenterMin",
+      "getCenterMax",
+      "getArenaRadius",
+      "getPhase1Seconds",
+      "getTransitionSeconds",
+      "getRespawnCountdownSeconds",
+      "getRespawnInvulnerabilitySeconds",
+      "getBorderInitialSize",
+      "getBorderFinalSize",
+      "getBorderShrinkSeconds",
+      "getBorderWarningDistance",
+      "getBorderWarningTimeSeconds",
+      "getLavaRiseSeconds",
+      "getLavaMaxY",
+      "isLavaSuddenDeathEnabled",
+      "getLavaSuddenDeathGraceSeconds",
+      "getLavaStartOffsetBelowPool",
+      "getStageSeconds",
+      "getLavaDamage",
+      "getLavaDamageIntervalTicks",
+      "getBorderDamage",
+      "getBorderDamageIntervalTicks",
+      "getHasteAmplifier",
+      "getHasteDurationTicks",
+      "getHasteRenewTicks",
+      "getFurnaceTotalCookTimeTicks",
+      "getBossBarPhase1Color",
+      "getBossBarPhase2Color",
+      "getSounds",
+      "getFireworks",
+      "getWinnerDisplay",
+      "getEffects",
+      "getTab",
+      "RisingLavaSettings"
+    ],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java": [],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABScoreboardService.java": [],
+    "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java": [],
+    "serverctl.py": [
+      "call",
+      "power",
+      "status",
+      "cmd",
+      "main"
+    ],
+    "settings.gradle.kts": []
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+          "language": "java",
+          "sizeLines": 682,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+          "language": "java",
+          "sizeLines": 38,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+          "language": "java",
+          "sizeLines": 137,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+          "language": "java",
+          "sizeLines": 806,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+          "language": "java",
+          "sizeLines": 350,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+          "language": "java",
+          "sizeLines": 63,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+          "language": "java",
+          "sizeLines": 391,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+          "language": "java",
+          "sizeLines": 223,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+          "language": "java",
+          "sizeLines": 385,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java",
+          "language": "java",
+          "sizeLines": 288,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ]
+      },
+      "neighborMap": {
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java": [
+          {
+            "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+            "batchIndex": 3,
+            "symbols": [
+              "onEnable",
+              "onDisable",
+              "getInstance",
+              "getMessages",
+              "getConfiguration",
+              "getSettings",
+              "getArenaService",
+              "getTeamService",
+              "getSession",
+              "PvPBattleGroundPlugin"
+            ]
+          },
+          {
+            "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+            "batchIndex": 3,
+            "symbols": [
+              "PvPBattlegroundSession",
+              "getState",
+              "isRunning",
+              "checkSpectatorJoin",
+              "joinSpectator",
+              "leaveSpectator",
+              "isFloodgateAvailable",
+              "isFloodgatePlayer",
+              "isSpectator",
+              "start",
+              "handlePlayerDeath",
+              "handlePlayerRespawn",
+              "handlePlayerQuit",
+              "handlePlayerJoin",
+              "handleEntityDamage",
+              "handleFriendlyFire",
+              "handlePlayerPortal",
+              "abort",
+              "PvPBattlegroundSession"
+            ]
+          },
+          {
+            "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java",
+            "batchIndex": 2,
+            "symbols": []
+          },
+          {
+            "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java",
+            "batchIndex": 4,
+            "symbols": [
+              "PvPBattlegroundTeamCommandService",
+              "execute",
+              "suggest",
+              "PvPBattlegroundTeamCommandService"
+            ]
+          },
+          {
+            "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java",
+            "batchIndex": 2,
+            "symbols": [
+              "RisingLavaPhase2BossBars",
+              "showLavaCountdown",
+              "showBorderCountdown",
+              "hideCountdown",
+              "addPlayer",
+              "removePlayer",
+              "stop",
+              "RisingLavaPhase2BossBars"
+            ]
+          },
+          {
+            "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+            "batchIndex": 2,
+            "symbols": []
+          },
+          {
+            "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+            "batchIndex": 3,
+            "symbols": [
+              "onEnable",
+              "onDisable",
+              "getInstance",
+              "getMessages",
+              "getConfiguration",
+              "getSettings",
+              "getArenaService",
+              "getSession",
+              "getRisingWorldName",
+              "getArenaCenterX",
+              "getArenaCenterZ",
+              "getArenaRadius",
+              "RisingLavaPlugin"
+            ]
+          },
+          {
+            "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+            "batchIndex": 3,
+            "symbols": [
+              "RisingLavaSession",
+              "getState",
+              "isRunning",
+              "start",
+              "handlePlayerDeath",
+              "handlePlayerRespawn",
+              "handlePlayerQuit",
+              "handlePlayerJoin",
+              "handleEntityDamage",
+              "handlePlayerPortal",
+              "handleFurnaceSmelt",
+              "abort",
+              "RisingLavaSession"
+            ]
+          },
+          {
+            "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java",
+            "batchIndex": 2,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+          "language": "java",
+          "sizeLines": 25,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+          "language": "java",
+          "sizeLines": 77,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java",
+          "language": "java",
+          "sizeLines": 407,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java",
+          "language": "java",
+          "sizeLines": 292,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java",
+          "language": "java",
+          "sizeLines": 170,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+          "language": "java",
+          "sizeLines": 483,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java",
+          "language": "java",
+          "sizeLines": 476,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java",
+          "language": "java",
+          "sizeLines": 313,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java"
+        ],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ]
+      },
+      "neighborMap": {
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java": [
+          {
+            "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+            "batchIndex": 3,
+            "symbols": [
+              "PvPBattlegroundSession",
+              "getState",
+              "isRunning",
+              "checkSpectatorJoin",
+              "joinSpectator",
+              "leaveSpectator",
+              "isFloodgateAvailable",
+              "isFloodgatePlayer",
+              "isSpectator",
+              "start",
+              "handlePlayerDeath",
+              "handlePlayerRespawn",
+              "handlePlayerQuit",
+              "handlePlayerJoin",
+              "handleEntityDamage",
+              "handleFriendlyFire",
+              "handlePlayerPortal",
+              "abort",
+              "PvPBattlegroundSession"
+            ]
+          }
+        ],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+          "language": "java",
+          "sizeLines": 54,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java",
+          "language": "java",
+          "sizeLines": 69,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+          "language": "java",
+          "sizeLines": 218,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java",
+          "language": "java",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+          "language": "java",
+          "sizeLines": 361,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+          "language": "java",
+          "sizeLines": 660,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+          "language": "java",
+          "sizeLines": 247,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+          "language": "java",
+          "sizeLines": 433,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java"
+        ],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java"
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java"
+        ]
+      },
+      "neighborMap": {
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+            "batchIndex": 2,
+            "symbols": [
+              "addPlayer",
+              "removePlayer",
+              "remove",
+              "isActive",
+              "EventBossBar"
+            ]
+          },
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java",
+          "language": "java",
+          "sizeLines": 80,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java",
+          "language": "java",
+          "sizeLines": 143,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java",
+          "language": "java",
+          "sizeLines": 135,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java",
+          "language": "java",
+          "sizeLines": 229,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java"
+        ],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java": [
+          "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java",
+          "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+        ]
+      },
+      "neighborMap": {
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java": [
+          {
+            "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+            "batchIndex": 1,
+            "symbols": [
+              "getEventCorePlugin",
+              "getMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "parseMiniMessage",
+              "getMessages",
+              "getMessages",
+              "reloadMessages",
+              "reloadMessages",
+              "reloadAll",
+              "getPluginConfig",
+              "savePluginConfig",
+              "reloadPluginConfig",
+              "savePluginResource",
+              "getPluginDataFolder",
+              "getEssentialsSpawn",
+              "loadYamlFile",
+              "saveYamlFile",
+              "getWorldsProvider",
+              "getLoadedWorld",
+              "createWorld",
+              "createWorld",
+              "unloadWorld",
+              "unloadWorld",
+              "deleteWorld",
+              "deleteWorld",
+              "fillRegion",
+              "showBossBar",
+              "showCountdownBossBar",
+              "removeBossBars",
+              "setPlaceholders",
+              "setPlaceholders",
+              "setBracketPlaceholders",
+              "setBracketPlaceholders",
+              "registerPlaceholderExpansion",
+              "showScoreboard",
+              "showScoreboard",
+              "updateScoreboardPlaceholders",
+              "setScoreboardPlaceholders",
+              "removeScoreboard",
+              "startChunkGeneration",
+              "cancelChunkGeneration",
+              "isChunkGenerationRunning",
+              "addChunkGenerationListener",
+              "removeChunkGenerationListener",
+              "startLocationQueue",
+              "pollNextQueuedLocation",
+              "getLocationQueueSize",
+              "stopLocationQueue",
+              "getLowestQueuedLocationY",
+              "setStartHandler",
+              "getOnlineRegisteredPlayerCount",
+              "setCountdownReadyCheck",
+              "setStartedHandler",
+              "isPlayerRegistered",
+              "setResetHandler",
+              "resetRegistration",
+              "setMinimumPlayers",
+              "recordWinner",
+              "getWinners",
+              "showTitle",
+              "showTitle",
+              "getCurrentTime",
+              "resolvePlaceholders",
+              "registerCommand",
+              "registerCommand",
+              "registerCommand",
+              "registerEventSubcommand",
+              "EventCore"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": "WATCHDOG.yml",
+          "language": "yaml",
+          "sizeLines": 4,
+          "fileCategory": "config"
+        },
+        {
+          "path": "gradle.properties",
+          "language": "properties",
+          "sizeLines": 3,
+          "fileCategory": "config"
+        },
+        {
+          "path": "gradlew.bat",
+          "language": "batch",
+          "sizeLines": 112,
+          "fileCategory": "script"
+        }
+      ],
+      "batchImportData": {
+        "WATCHDOG.yml": [],
+        "gradle.properties": [],
+        "gradlew.bat": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": "eventcore/src/main/resources/command-messages.yml",
+          "language": "yaml",
+          "sizeLines": 11,
+          "fileCategory": "config"
+        },
+        {
+          "path": "eventcore/src/main/resources/config.yml",
+          "language": "yaml",
+          "sizeLines": 25,
+          "fileCategory": "config"
+        },
+        {
+          "path": "eventcore/src/main/resources/messages.yml",
+          "language": "yaml",
+          "sizeLines": 53,
+          "fileCategory": "config"
+        },
+        {
+          "path": "eventcore/src/main/resources/plugin.yml",
+          "language": "yaml",
+          "sizeLines": 7,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "eventcore/src/main/resources/command-messages.yml": [],
+        "eventcore/src/main/resources/config.yml": [],
+        "eventcore/src/main/resources/messages.yml": [],
+        "eventcore/src/main/resources/plugin.yml": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": "pvpbattleground/src/main/resources/config.yml",
+          "language": "yaml",
+          "sizeLines": 166,
+          "fileCategory": "config"
+        },
+        {
+          "path": "pvpbattleground/src/main/resources/messages.yml",
+          "language": "yaml",
+          "sizeLines": 128,
+          "fileCategory": "config"
+        },
+        {
+          "path": "pvpbattleground/src/main/resources/plugin.yml",
+          "language": "yaml",
+          "sizeLines": 8,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "pvpbattleground/src/main/resources/config.yml": [],
+        "pvpbattleground/src/main/resources/messages.yml": [],
+        "pvpbattleground/src/main/resources/plugin.yml": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "risinglava/src/main/resources/config.yml",
+          "language": "yaml",
+          "sizeLines": 191,
+          "fileCategory": "config"
+        },
+        {
+          "path": "risinglava/src/main/resources/messages.yml",
+          "language": "yaml",
+          "sizeLines": 98,
+          "fileCategory": "config"
+        },
+        {
+          "path": "risinglava/src/main/resources/plugin.yml",
+          "language": "yaml",
+          "sizeLines": 8,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "risinglava/src/main/resources/config.yml": [],
+        "risinglava/src/main/resources/messages.yml": [],
+        "risinglava/src/main/resources/plugin.yml": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 9,
+      "files": [
+        {
+          "path": "build.gradle.kts",
+          "language": "kotlin",
+          "sizeLines": 81,
+          "fileCategory": "code"
+        },
+        {
+          "path": "com/github/vanes430/AGENTS.md",
+          "language": "markdown",
+          "sizeLines": 747,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "eventcore/build.gradle.kts",
+          "language": "kotlin",
+          "sizeLines": 23,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+          "language": "java",
+          "sizeLines": 225,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+          "language": "java",
+          "sizeLines": 29,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+          "language": "java",
+          "sizeLines": 125,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+          "language": "java",
+          "sizeLines": 296,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+          "language": "java",
+          "sizeLines": 64,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+          "language": "java",
+          "sizeLines": 74,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+          "language": "java",
+          "sizeLines": 12,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java",
+          "language": "java",
+          "sizeLines": 12,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java",
+          "language": "java",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+          "language": "java",
+          "sizeLines": 24,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+          "language": "java",
+          "sizeLines": 416,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java",
+          "language": "java",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+          "language": "java",
+          "sizeLines": 67,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java",
+          "language": "java",
+          "sizeLines": 16,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java",
+          "language": "java",
+          "sizeLines": 17,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java",
+          "language": "java",
+          "sizeLines": 14,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+          "language": "java",
+          "sizeLines": 65,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+          "language": "java",
+          "sizeLines": 233,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+          "language": "java",
+          "sizeLines": 58,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+          "language": "java",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+          "language": "java",
+          "sizeLines": 94,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+          "language": "java",
+          "sizeLines": 457,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "build.gradle.kts": [],
+        "com/github/vanes430/AGENTS.md": [],
+        "eventcore/build.gradle.kts": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 10,
+      "files": [
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ScoreboardManager.java",
+          "language": "java",
+          "sizeLines": 273,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/SpawnCheckListener.java",
+          "language": "java",
+          "sizeLines": 85,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/TimeService.java",
+          "language": "java",
+          "sizeLines": 27,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/TitleManager.java",
+          "language": "java",
+          "sizeLines": 85,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerRecord.java",
+          "language": "java",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerService.java",
+          "language": "java",
+          "sizeLines": 144,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldEditManager.java",
+          "language": "java",
+          "sizeLines": 86,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldManager.java",
+          "language": "java",
+          "sizeLines": 224,
+          "fileCategory": "code"
+        },
+        {
+          "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/noise_settings/flat_forest.json",
+          "language": "json",
+          "sizeLines": 2415,
+          "fileCategory": "config"
+        },
+        {
+          "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/world_preset/flat_forest.json",
+          "language": "json",
+          "sizeLines": 35,
+          "fileCategory": "config"
+        },
+        {
+          "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/minecraft/tags/worldgen/biome/has_structure/village_plains.json",
+          "language": "json",
+          "sizeLines": 5,
+          "fileCategory": "config"
+        },
+        {
+          "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/pack.mcmeta",
+          "language": "mcmeta",
+          "sizeLines": 7,
+          "fileCategory": "code"
+        },
+        {
+          "path": "gradle/libs.versions.toml",
+          "language": "toml",
+          "sizeLines": 25,
+          "fileCategory": "config"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.jar",
+          "language": "jar",
+          "sizeLines": 184,
+          "fileCategory": "code"
+        },
+        {
+          "path": "gradle/wrapper/gradle-wrapper.properties",
+          "language": "properties",
+          "sizeLines": 9,
+          "fileCategory": "config"
+        },
+        {
+          "path": "gradlew",
+          "language": "unknown",
+          "sizeLines": 248,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/build.gradle.kts",
+          "language": "kotlin",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java",
+          "language": "java",
+          "sizeLines": 57,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java",
+          "language": "java",
+          "sizeLines": 108,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java",
+          "language": "java",
+          "sizeLines": 98,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java",
+          "language": "java",
+          "sizeLines": 297,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABScoreboardService.java",
+          "language": "java",
+          "sizeLines": 232,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java",
+          "language": "java",
+          "sizeLines": 55,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java",
+          "language": "java",
+          "sizeLines": 111,
+          "fileCategory": "code"
+        },
+        {
+          "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java",
+          "language": "java",
+          "sizeLines": 289,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "eventcore/src/main/java/com/github/vanes430/eventcore/ScoreboardManager.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/SpawnCheckListener.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/TimeService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/TitleManager.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerRecord.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerService.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/WorldEditManager.java": [],
+        "eventcore/src/main/java/com/github/vanes430/eventcore/WorldManager.java": [],
+        "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/noise_settings/flat_forest.json": [],
+        "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/world_preset/flat_forest.json": [],
+        "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/minecraft/tags/worldgen/biome/has_structure/village_plains.json": [],
+        "eventcore/src/main/resources/datapacks/eventcore_flat_forest/pack.mcmeta": [],
+        "gradle/libs.versions.toml": [],
+        "gradle/wrapper/gradle-wrapper.jar": [],
+        "gradle/wrapper/gradle-wrapper.properties": [],
+        "gradlew": [],
+        "pvpbattleground/build.gradle.kts": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABScoreboardService.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java": [],
+        "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 11,
+      "files": [
+        {
+          "path": "risinglava/build.gradle.kts",
+          "language": "kotlin",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaAudienceService.java",
+          "language": "java",
+          "sizeLines": 108,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaFireworkService.java",
+          "language": "java",
+          "sizeLines": 114,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java",
+          "language": "java",
+          "sizeLines": 214,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaListener.java",
+          "language": "java",
+          "sizeLines": 80,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaParticipantRegistry.java",
+          "language": "java",
+          "sizeLines": 239,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABScoreboardService.java",
+          "language": "java",
+          "sizeLines": 225,
+          "fileCategory": "code"
+        },
+        {
+          "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java",
+          "language": "java",
+          "sizeLines": 198,
+          "fileCategory": "code"
+        },
+        {
+          "path": "serverctl.py",
+          "language": "python",
+          "sizeLines": 75,
+          "fileCategory": "code"
+        },
+        {
+          "path": "settings.gradle.kts",
+          "language": "kotlin",
+          "sizeLines": 7,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "risinglava/build.gradle.kts": [],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaAudienceService.java": [],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaFireworkService.java": [],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java": [],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaListener.java": [],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaParticipantRegistry.java": [],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABScoreboardService.java": [],
+        "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java": [],
+        "serverctl.py": [],
+        "settings.gradle.kts": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

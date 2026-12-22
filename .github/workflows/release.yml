@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      base_version:
+        description: "Base SemVer version (e.g. 0.1.0)"
+        required: false
+        default: "0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Compute next build version
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_VERSION: ${{ inputs.base_version || '0.1.0' }}
+        run: |
+          LAST_BUILD=$(git tag -l "v${BASE_VERSION}-build.*" \
+            | sed -E "s/^v${BASE_VERSION//./\\.}-build\.([0-9]+)$/\1/" \
+            | sort -n \
+            | tail -n 1)
+          if [ -z "$LAST_BUILD" ]; then
+            NEXT_BUILD=1
+          else
+            NEXT_BUILD=$((LAST_BUILD + 1))
+          fi
+          VERSION="${BASE_VERSION}-build.${NEXT_BUILD}"
+          TAG="v${VERSION}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Computed release version: ${VERSION} (tag: ${TAG})"
+
+      - name: Build plugins
+        run: |
+          chmod +x gradlew
+          ./gradlew build -PpluginVersion="${{ steps.version.outputs.version }}" --no-daemon --console=plain
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" dist/*.jar \
+            --title "Release ${{ steps.version.outputs.tag }}" \
+            --generate-notes

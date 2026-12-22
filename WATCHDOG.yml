@@ -1,0 +1,4 @@
+advisors:
+  - name: default
+    model: devin/swe-2-flash:max
+    reviewMode: agent-end

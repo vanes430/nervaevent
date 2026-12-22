@@ -1,0 +1,308 @@
+[
+  {
+    "batchIndex": 0,
+    "files": [
+      {
+        "tourOrder": 1,
+        "filePath": "com/github/vanes430/AGENTS.md"
+      },
+      {
+        "tourOrder": 1,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java"
+      },
+      {
+        "tourOrder": 2,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java"
+      },
+      {
+        "tourOrder": 2,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java"
+      },
+      {
+        "tourOrder": 2,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java"
+      },
+      {
+        "tourOrder": 2,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java"
+      },
+      {
+        "tourOrder": 3,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java"
+      },
+      {
+        "tourOrder": 3,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java"
+      },
+      {
+        "tourOrder": 3,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java"
+      },
+      {
+        "tourOrder": 3,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java"
+      },
+      {
+        "tourOrder": 3,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java"
+      },
+      {
+        "tourOrder": 4,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java"
+      }
+    ]
+  },
+  {
+    "batchIndex": 1,
+    "files": [
+      {
+        "tourOrder": 4,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java"
+      },
+      {
+        "tourOrder": 4,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java"
+      },
+      {
+        "tourOrder": 4,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java"
+      },
+      {
+        "tourOrder": 4,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java"
+      },
+      {
+        "tourOrder": 5,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java"
+      },
+      {
+        "tourOrder": 5,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java"
+      },
+      {
+        "tourOrder": 5,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java"
+      },
+      {
+        "tourOrder": 5,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java"
+      },
+      {
+        "tourOrder": 5,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java"
+      },
+      {
+        "tourOrder": 6,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java"
+      },
+      {
+        "tourOrder": 6,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java"
+      },
+      {
+        "tourOrder": 6,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java"
+      }
+    ]
+  },
+  {
+    "batchIndex": 2,
+    "files": [
+      {
+        "tourOrder": 6,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldEditManager.java"
+      },
+      {
+        "tourOrder": 6,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldManager.java"
+      },
+      {
+        "tourOrder": 7,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java"
+      },
+      {
+        "tourOrder": 7,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ScoreboardManager.java"
+      },
+      {
+        "tourOrder": 7,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/TitleManager.java"
+      },
+      {
+        "tourOrder": 7,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerRecord.java"
+      },
+      {
+        "tourOrder": 7,
+        "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerService.java"
+      },
+      {
+        "tourOrder": 8,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java"
+      },
+      {
+        "tourOrder": 8,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java"
+      },
+      {
+        "tourOrder": 8,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java"
+      },
+      {
+        "tourOrder": 8,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java"
+      },
+      {
+        "tourOrder": 9,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java"
+      }
+    ]
+  },
+  {
+    "batchIndex": 3,
+    "files": [
+      {
+        "tourOrder": 9,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java"
+      },
+      {
+        "tourOrder": 9,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java"
+      },
+      {
+        "tourOrder": 9,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaParticipantRegistry.java"
+      },
+      {
+        "tourOrder": 9,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java"
+      },
+      {
+        "tourOrder": 10,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaAudienceService.java"
+      },
+      {
+        "tourOrder": 10,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java"
+      },
+      {
+        "tourOrder": 10,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java"
+      },
+      {
+        "tourOrder": 10,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java"
+      },
+      {
+        "tourOrder": 10,
+        "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java"
+      },
+      {
+        "tourOrder": 11,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java"
+      },
+      {
+        "tourOrder": 11,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java"
+      },
+      {
+        "tourOrder": 11,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java"
+      }
+    ]
+  },
+  {
+    "batchIndex": 4,
+    "files": [
+      {
+        "tourOrder": 11,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java"
+      },
+      {
+        "tourOrder": 12,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java"
+      },
+      {
+        "tourOrder": 12,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java"
+      },
+      {
+        "tourOrder": 12,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java"
+      },
+      {
+        "tourOrder": 12,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java"
+      },
+      {
+        "tourOrder": 12,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java"
+      },
+      {
+        "tourOrder": 13,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java"
+      },
+      {
+        "tourOrder": 13,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java"
+      },
+      {
+        "tourOrder": 13,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java"
+      },
+      {
+        "tourOrder": 13,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java"
+      },
+      {
+        "tourOrder": 13,
+        "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java"
+      },
+      {
+        "tourOrder": 14,
+        "filePath": "eventcore/src/main/resources/config.yml"
+      }
+    ]
+  },
+  {
+    "batchIndex": 5,
+    "files": [
+      {
+        "tourOrder": 14,
+        "filePath": "eventcore/src/main/resources/messages.yml"
+      },
+      {
+        "tourOrder": 14,
+        "filePath": "eventcore/src/main/resources/plugin.yml"
+      },
+      {
+        "tourOrder": 14,
+        "filePath": "pvpbattleground/src/main/resources/config.yml"
+      },
+      {
+        "tourOrder": 14,
+        "filePath": "risinglava/src/main/resources/config.yml"
+      },
+      {
+        "tourOrder": 15,
+        "filePath": "build.gradle.kts"
+      },
+      {
+        "tourOrder": 15,
+        "filePath": "eventcore/build.gradle.kts"
+      },
+      {
+        "tourOrder": 15,
+        "filePath": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/world_preset/flat_forest.json"
+      },
+      {
+        "tourOrder": 15,
+        "filePath": "gradle/libs.versions.toml"
+      },
+      {
+        "tourOrder": 15,
+        "filePath": "settings.gradle.kts"
+      }
+    ]
+  }
+]

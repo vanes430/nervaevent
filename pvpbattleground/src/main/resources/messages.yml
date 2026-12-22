@@ -1,0 +1,120 @@
+# Pesan PvPBattleground — format MiniMessage.
+# Disalin ke plugins/PvPBattleGround/messages.yml saat pertama kali dijalankan.
+enabled: "<green>PvPBattleGround enabled."
+disabled: "<red>PvPBattleGround disabled."
+world:
+  created: "<green>Dunia <white>%eventcore_active_event%</white> berhasil dibuat!"
+# Teks tampilan pendaftaran (aksen: hijau).
+registration:
+  open:
+    chat: "<green><bold>PENDAFTARAN %eventcore_active_event% DIBUKA!</bold></green> <gray>Ketik <white>/event daftar</white> untuk mendaftar.</gray>\n<gray>Perintah tim: <white>/event team open</white>, <white>/event team join (nomor tim)</white>, <white>/event team list</white></gray>"
+    title: "<green><bold>%eventcore_active_event%"
+    subtitle: "<green>Pendaftaran dibuka — /event daftar"
+    bossbar: "<green>Pendaftaran %eventcore_active_event% dibuka — <white>/event daftar"
+  close:
+    chat: "<red><bold>PENDAFTARAN %eventcore_active_event% DITUTUP!</bold></red>"
+    title: "<green><bold>%eventcore_active_event%"
+    subtitle: "<red>Pendaftaran ditutup"
+  scoreboard:
+    title: "<green><bold>%eventcore_active_event%"
+    line-1: "<white>Terdaftar: <yellow>%eventcore_registered_count%"
+    line-2: "<gray>Pemain: <white>%eventcore_player_name%"
+  start:
+    countdown-title: "<green><bold><seconds>"
+    countdown-subtitle: "<white>%eventcore_active_event% dimulai dalam <yellow><seconds></yellow> detik"
+    started-chat: "<green><bold>EVENT %eventcore_active_event% DIMULAI!</bold></green>"
+    started-title: "<green><bold>GO!"
+    started-subtitle: "<green>%eventcore_active_event%"
+
+# Perintah tim: /event team open|join|leave|list.
+team:
+  usage: "<yellow>Gunakan <white>/event team open</white>, <white>/event team join (nomor tim)</white>, <white>/event team leave</white>, atau <white>/event team list</white>."
+  unknown-subcommand: "<red>Subcommand tim tidak dikenal: <white><input>"
+  not-registered: "<red>Kamu belum terdaftar di event ini — ketik <white>/event daftar</white> dulu."
+  locked: "<red>Tim terkunci karena event sudah dimulai."
+  already-in-team: "<red>Kamu sudah tergabung di sebuah tim. Keluar dulu dengan <white>/event team leave</white>."
+  not-in-team: "<red>Kamu belum tergabung di tim mana pun."
+  team-not-found: "<red>Tim <white><team></white> tidak ditemukan."
+  team-full: "<red>Tim <white><team></white> sudah penuh (maksimal <white><max></white> anggota)."
+  created: "<green>Tim <white><team></white> berhasil dibuat! Ajak anggota dengan <white>/event team join <team></white>."
+  joined: "<green>Kamu bergabung ke tim <white><team></white>."
+  left: "<yellow>Kamu keluar dari tim."
+  leader-changed: "<yellow>Kamu sekarang menjadi kapten tim <white><team></white>."
+  list:
+    header: "<green><bold>Daftar Tim PvPBattleground"
+    empty: "<gray>Belum ada tim yang dibuat. Buat dengan <white>/event team open</white>."
+    entry: "<gray>• <green><team></green> <dark_gray>(<size>/<max>)</dark_gray> <white><members></white>"
+    unassigned: "<gray>Pemain terdaftar tanpa tim: <yellow><count></yellow>"
+
+# Teks permainan.
+game:
+  started:
+    chat: "<green><bold>PERTARUNGAN DIMULAI!</bold></green> <gray><teams> tim langsung bertarung — border menyusut ke <white><border></white> dalam <white><seconds></white> detik. Kumpulkan resource sambil bertarung!"
+    title: "<green><bold>PERTARUNGAN DIMULAI!"
+    subtitle: "<white>Tim terakhir berdiri menang — border ke <green><border></green>"
+  bossbar:
+    border: "<green><bold>Border Menyusut</bold></green> <gray>— <white><time></white>"
+  scoreboard:
+    title: "<green><bold>PvPBattleGround"
+    line-1: "<white>Jam: <yellow>%eventcore_time_wib%"
+    line-2: "<white>Tim: <green><team>"
+    line-3: "<white>Hidup: <green><alive>"
+    line-4: "<white>Tim Tersisa: <yellow><teams_left>"
+    line-5: "<white>Kill: <gold><kills>"
+    line-6: "<white>Revive: <yellow><revive>"
+    line-7: "<white>Border: <yellow><border>"
+    no-team: "Tidak ada"
+    team-line: "<team_color><team_name> <gray>(<alive>/<total> hidup)</gray>"
+    team-line-eliminated: "<team_color><team_name> <red>(gugur)</red>"
+    team-line-1: "%pvpbattleground_team_line_1%"
+    team-line-2: "%pvpbattleground_team_line_2%"
+    team-line-3: "%pvpbattleground_team_line_3%"
+    team-line-4: "%pvpbattleground_team_line_4%"
+    team-line-5: "%pvpbattleground_team_line_5%"
+    team-line-6: "%pvpbattleground_team_line_6%"
+    team-line-7: "%pvpbattleground_team_line_7%"
+    team-line-8: "%pvpbattleground_team_line_8%"
+  border:
+    outside: "<red>Kamu di luar border! Segera kembali ke arena!"
+    final: "<green><bold>Border mencapai ukuran final <white><size></white>!</bold></green>"
+  revive:
+    countdown-title: "<yellow><bold>REVIVING...</bold></yellow>"
+    countdown-subtitle: "<white>Kembali bertarung dalam <yellow><seconds></yellow> detik"
+    available: "Tersedia (1x)"
+    unavailable: "Habis"
+    used: "<green><bold>REVIVE OTOMATIS!</bold></green> <gray>Kamu respawn di dekat rekan tim yang hidup."
+    used-title: "<green><bold>REVIVE!"
+    used-subtitle: "<white>Kembali ke pertarungan!"
+  spectate:
+    target: "<gray>Menonton <yellow><player></yellow> <dark_gray>·</dark_gray> <white>Lokasi: <x>, <y>, <z>"
+    self: "<gray>Tidak ada rekan tim yang hidup <dark_gray>·</dark_gray> <white>Lokasi: <x>, <y>, <z>"
+  # Perintah /event spectator untuk penonton luar event.
+  spectator:
+    joined: "<green>Kamu sekarang menonton event sebagai spectator."
+    target: "<gray>Menonton: <yellow><player></yellow>"
+    no-target: "<red>Tidak ada pemain hidup untuk ditonton."
+    already-in-event: "<red>Kamu sedang berada di dalam event — spectator tidak bisa dipakai peserta."
+    event-not-running: "<red>Event tidak sedang berjalan."
+    left: "<yellow>Kamu keluar dari mode spectator."
+    disabled: "<red>Mode spectator sedang dinonaktifkan."
+    full: "<red>Jumlah spectator sudah penuh (maksimal <white><max></white>)."
+    not-spectating: "<red>Kamu tidak sedang menjadi spectator."
+    floodgate-denied: "<red>Pemain Bedrock (Geyser/Floodgate) tidak bisa menggunakan spectate."
+    floodgate-required: "<red>Fitur spectator memerlukan plugin Floodgate."
+    teleport-failed: "<red>Gagal teleport ke lokasi pemain — spectator dibatalkan."
+    usage: "<yellow>Gunakan <white>/event spectator</white> atau <white>/event spectator leave</white>."
+  eliminated:
+    chat: "<red><bold>KAMU TERELIMINASI!</bold></red>"
+    team-broadcast: "<red>Tim <white><team></white> <red>gugur!</red> <gray>Tim tersisa: <yellow><teams_left></yellow>"
+  winner:
+    chat: |-
+      <green><bold>=== EVENT SELESAI! ===</bold></green>
+      <yellow><bold>Juara 1:</bold></yellow> <white><first></white>
+      <gray><bold>Juara 2:</bold></gray> <white><second></white>
+      <gold><bold>Juara 3:</bold></gold> <white><third></white>
+    title: "<green><bold>JUARA!</bold></green>"
+    subtitle: "<white>Tim <green><team></green> menang!"
+  failed:
+    chat: "<red><bold>EVENT GAGAL!</bold></red> <gray>Tidak ada tim yang tersisa — pendaftaran di-reset."
+    title: "<red><bold>EVENT GAGAL</bold></red>"
+    subtitle: "<white>Tidak ada tim yang tersisa"

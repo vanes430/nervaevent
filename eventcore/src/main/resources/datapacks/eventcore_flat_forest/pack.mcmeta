@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "EventCore custom world preset: flat forest terrain (fixed forest biome, no oceans, no mountains)",
+    "min_format": [94, 1],
+    "max_format": [94, 1]
+  }
+}

@@ -1,0 +1,1804 @@
+{
+  "nodes": [
+    {
+      "id": "file:build.gradle.kts",
+      "type": "file",
+      "name": "build.gradle.kts",
+      "filePath": "build.gradle.kts",
+      "summary": "Konfigurasi Gradle root untuk suite multi-modul vanes430-events: mendefinisikan repositori, Java toolchain 21, plugin Shadow, dan task collectJars yang mengumpulkan semua jar plugin ke folder dist/.",
+      "tags": [
+        "build-system",
+        "gradle-kts",
+        "configuration",
+        "multi-module"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:com/github/vanes430/AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "com/github/vanes430/AGENTS.md",
+      "summary": "Dokumentasi arsitektur dan konvensi suite plugin: tata letak proyek, daftar modul, toolchain, arsitektur EventCore (facade dan layanan), referensi API EventCore, plugin.yml, serta alur build.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "development",
+        "reference"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:eventcore/build.gradle.kts",
+      "type": "file",
+      "name": "build.gradle.kts",
+      "filePath": "eventcore/build.gradle.kts",
+      "summary": "Konfigurasi dependensi modul eventcore: compileOnly untuk Worlds API, FastAsyncWorldEdit, PlaceholderAPI, Chunky API, dan TAB API.",
+      "tags": [
+        "build-system",
+        "gradle-kts",
+        "dependencies",
+        "eventcore"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "type": "file",
+      "name": "BossBarManager.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "summary": "Mengelola BossBar Bukkit untuk pengumuman global maupun khusus pemain, termasuk bar permanen, hitung mundur dengan judul yang diperbarui tiap detik, dan pembersihan bar aktif.",
+      "tags": [
+        "service",
+        "bossbar",
+        "countdown",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:BossBarManager",
+      "type": "class",
+      "name": "BossBarManager",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "lineRange": [
+        19,
+        225
+      ],
+      "summary": "Manajer BossBar yang melacak bar aktif dan bar event serta menjadwalkan pembaruan judul hitung mundur.",
+      "tags": [
+        "service",
+        "bossbar",
+        "countdown",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:showBossBar",
+      "type": "function",
+      "name": "showBossBar",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "lineRange": [
+        46,
+        88
+      ],
+      "summary": "Menampilkan BossBar ke semua pemain online; durasi -1 membuat bar permanen, sedangkan durasi positif menurunkan progres tiap tick hingga habis.",
+      "tags": [
+        "bossbar",
+        "countdown",
+        "display"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:showCountdownBossBar",
+      "type": "function",
+      "name": "showCountdownBossBar",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "lineRange": [
+        102,
+        165
+      ],
+      "summary": "Menampilkan BossBar hitung mundur ke daftar pemain tertentu dengan judul yang diperbarui dari file pesan dan dihapus saat waktu habis.",
+      "tags": [
+        "bossbar",
+        "countdown",
+        "scheduler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:removeBossBars",
+      "type": "function",
+      "name": "removeBossBars",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "lineRange": [
+        168,
+        177
+      ],
+      "summary": "Menghapus dan membersihkan seluruh BossBar aktif yang dikelola manajer.",
+      "tags": [
+        "bossbar",
+        "cleanup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:hideAndRemoveBossBar",
+      "type": "function",
+      "name": "hideAndRemoveBossBar",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "lineRange": [
+        192,
+        203
+      ],
+      "summary": "Menyembunyikan dan menghapus satu BossBar aktif beserta task terjadwalnya.",
+      "tags": [
+        "bossbar",
+        "cleanup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+      "type": "file",
+      "name": "ChunkGenerationProgress.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+      "summary": "Record snapshot progres pembuatan chunk (dunia, jumlah chunk, persentase, waktu tempuh, laju, koordinat) agar plugin game tidak bergantung pada tipe API Chunky.",
+      "tags": [
+        "data-model",
+        "record",
+        "chunk-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java:ChunkGenerationProgress",
+      "type": "class",
+      "name": "ChunkGenerationProgress",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+      "lineRange": [
+        18,
+        29
+      ],
+      "summary": "Record immutable yang membungkus progres tugas pembuatan chunk untuk konsumsi plugin game.",
+      "tags": [
+        "data-model",
+        "record",
+        "chunk-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "type": "file",
+      "name": "ChunkGenerationService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "summary": "Layanan pra-pembuatan chunk melalui API Chunky: mendaftarkan callback progres/complete, memulai dan membatalkan tugas, serta meneruskan event ke listener internal.",
+      "tags": [
+        "service",
+        "chunk-generation",
+        "chunky",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java:ChunkGenerationService",
+      "type": "class",
+      "name": "ChunkGenerationService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "lineRange": [
+        17,
+        125
+      ],
+      "summary": "Pembungkus API Chunky yang mendaftarkan callback event dan mengelola daftar listener progres pembuatan chunk.",
+      "tags": [
+        "service",
+        "chunk-generation",
+        "chunky"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java:startChunkGeneration",
+      "type": "function",
+      "name": "startChunkGeneration",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "lineRange": [
+        56,
+        73
+      ],
+      "summary": "Memvalidasi parameter lalu memulai tugas pembuatan chunk Chunky pada dunia, bentuk, pusat, radius, dan pola yang diberikan.",
+      "tags": [
+        "chunk-generation",
+        "validation",
+        "chunky"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "type": "file",
+      "name": "CommandManager.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "summary": "Pendaftar perintah Paper Brigadier melalui event lifecycle COMMANDS, mendukung perintah sederhana dengan tab completion, router subcommand, dan cooldown per pemain.",
+      "tags": [
+        "service",
+        "command",
+        "brigadier",
+        "cooldown"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:CommandManager",
+      "type": "class",
+      "name": "CommandManager",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "lineRange": [
+        32,
+        296
+      ],
+      "summary": "Manajer registrasi perintah Paper Brigadier yang menyimpan status cooldown per pemain dan membangun router subcommand.",
+      "tags": [
+        "service",
+        "command",
+        "brigadier",
+        "cooldown"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:registerCommand",
+      "type": "function",
+      "name": "registerCommand",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "lineRange": [
+        135,
+        222
+      ],
+      "summary": "Mendaftarkan perintah Brigadier sebagai router subcommand dengan tab completion otomatis, feedback penggunaan, dan pemeriksaan izin per subcommand.",
+      "tags": [
+        "command",
+        "brigadier",
+        "subcommand"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:findSubcommand",
+      "type": "function",
+      "name": "findSubcommand",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "lineRange": [
+        225,
+        244
+      ],
+      "summary": "Mencari subcommand yang cocok berdasarkan nama atau alias dari input pengguna secara case-insensitive.",
+      "tags": [
+        "command",
+        "subcommand",
+        "lookup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:checkCooldown",
+      "type": "function",
+      "name": "checkCooldown",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "lineRange": [
+        251,
+        271
+      ],
+      "summary": "Memeriksa dan mencatat cooldown per pemain untuk kunci tertentu, mengirim pesan bila masih dalam masa tunggu.",
+      "tags": [
+        "command",
+        "cooldown",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:registerBasicCommand",
+      "type": "function",
+      "name": "registerBasicCommand",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "lineRange": [
+        273,
+        286
+      ],
+      "summary": "Membungkus BasicCommand sederhana dan mendaftarkannya melalui event lifecycle COMMANDS milik plugin.",
+      "tags": [
+        "command",
+        "brigadier",
+        "lifecycle"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "type": "file",
+      "name": "ConfigService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "summary": "Gateway konfigurasi Paper untuk plugin game: membaca, menyimpan, memuat ulang config utama, menyalin resource, serta memuat/menyimpan file YAML di folder data plugin.",
+      "tags": [
+        "service",
+        "configuration",
+        "yaml",
+        "io"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java:ConfigService",
+      "type": "class",
+      "name": "ConfigService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "lineRange": [
+        15,
+        64
+      ],
+      "summary": "Layanan util tanpa state untuk operasi config dan file YAML plugin Paper.",
+      "tags": [
+        "service",
+        "configuration",
+        "yaml"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java:saveYamlFile",
+      "type": "function",
+      "name": "saveYamlFile",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "lineRange": [
+        50,
+        63
+      ],
+      "summary": "Menyimpan FileConfiguration ke file YAML di folder data plugin, membuat direktori induk bila perlu dan mencatat peringatan saat gagal.",
+      "tags": [
+        "configuration",
+        "yaml",
+        "io"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "type": "file",
+      "name": "EssentialsSpawnService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "summary": "Membaca lokasi spawn lobi dari plugins/Essentials/spawn.yml (spawns.default) dan menyelesaikan dunia berdasarkan nama atau UUID, dengan null bila tidak tersedia.",
+      "tags": [
+        "service",
+        "essentials",
+        "spawn",
+        "yaml"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:EssentialsSpawnService",
+      "type": "class",
+      "name": "EssentialsSpawnService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "lineRange": [
+        16,
+        74
+      ],
+      "summary": "Pembaca file spawn Essentials yang mengubah konfigurasi spawns.default menjadi Location Bukkit.",
+      "tags": [
+        "service",
+        "essentials",
+        "spawn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:getSpawnLocation",
+      "type": "function",
+      "name": "getSpawnLocation",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "lineRange": [
+        28,
+        53
+      ],
+      "summary": "Membaca spawns.default dari spawn.yml Essentials dan mengembalikan Location lobi atau null bila file atau dunia tidak tersedia.",
+      "tags": [
+        "essentials",
+        "spawn",
+        "location"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:resolveWorld",
+      "type": "function",
+      "name": "resolveWorld",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "lineRange": [
+        55,
+        73
+      ],
+      "summary": "Menentukan dunia Bukkit berdasarkan nama lebih dulu, lalu fallback ke UUID bila nama tidak ditemukan.",
+      "tags": [
+        "world",
+        "lookup",
+        "uuid"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+      "type": "file",
+      "name": "EventChunkGenerationListener.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+      "summary": "Antarmuka listener untuk event progres dan penyelesaian pembuatan chunk yang diteruskan oleh ChunkGenerationService.",
+      "tags": [
+        "interface",
+        "listener",
+        "chunk-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java:EventChunkGenerationListener",
+      "type": "class",
+      "name": "EventChunkGenerationListener",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+      "lineRange": [
+        4,
+        12
+      ],
+      "summary": "Kontrak listener dengan callback onProgress dan default onComplete untuk konsumen progres chunk.",
+      "tags": [
+        "interface",
+        "listener",
+        "chunk-generation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java",
+      "type": "file",
+      "name": "EventCommandExecutor.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java",
+      "summary": "Antarmuka fungsional executor perintah yang menerima EventCommandContext dan CommandArguments.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "command"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java:EventCommandExecutor",
+      "type": "class",
+      "name": "EventCommandExecutor",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java",
+      "lineRange": [
+        4,
+        12
+      ],
+      "summary": "Kontrak fungsional untuk menjalankan perintah dengan konteks dan argumen bertipe.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "command"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java",
+      "type": "file",
+      "name": "EventCommandSuggestionProvider.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java",
+      "summary": "Antarmuka fungsional penyedia saran tab completion untuk perintah yang didaftarkan lewat EventCore.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "command",
+        "completion"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java:EventCommandSuggestionProvider",
+      "type": "class",
+      "name": "EventCommandSuggestionProvider",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java",
+      "lineRange": [
+        6,
+        15
+      ],
+      "summary": "Kontrak fungsional yang mengembalikan daftar saran tab completion berdasarkan konteks dan argumen mentah.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "command",
+        "completion"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "type": "file",
+      "name": "EventCorePlayerListener.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "summary": "Listener Bukkit yang menghapus status pendaftaran pemain ketika ia keluar saat event sedang bersiap atau hitung mundur.",
+      "tags": [
+        "listener",
+        "player-quit",
+        "registration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java:EventCorePlayerListener",
+      "type": "class",
+      "name": "EventCorePlayerListener",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "lineRange": [
+        12,
+        24
+      ],
+      "summary": "Listener PlayerQuitEvent yang meneruskan pemain keluar ke RegistrationManager untuk pemangkasan pendaftaran.",
+      "tags": [
+        "listener",
+        "player-quit",
+        "registration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "type": "file",
+      "name": "EventCorePlugin.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "summary": "Plugin bootstrap EventCore: merangkai seluruh layanan (pesan, dunia, perintah, registrasi, boss bar, chunk generation, antrean lokasi), mendaftarkan subcommand /event, dan memasang datapack preset dunia.",
+      "tags": [
+        "entry-point",
+        "plugin",
+        "bootstrap",
+        "service-wiring"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:EventCorePlugin",
+      "type": "class",
+      "name": "EventCorePlugin",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "lineRange": [
+        33,
+        416
+      ],
+      "summary": "Kelas utama JavaPlugin EventCore yang memegang singleton dan seluruh layanan yang di-wire saat onEnable.",
+      "tags": [
+        "entry-point",
+        "plugin",
+        "bootstrap",
+        "service-wiring"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:onEnable",
+      "type": "function",
+      "name": "onEnable",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "lineRange": [
+        57,
+        111
+      ],
+      "summary": "Inisialisasi layanan inti, mendaftarkan listener dan perintah, memuat file pesan, serta menyiapkan integrasi Chunky dan Worlds.",
+      "tags": [
+        "lifecycle",
+        "bootstrap",
+        "service-wiring"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:installWorldPresetDatapack",
+      "type": "function",
+      "name": "installWorldPresetDatapack",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "lineRange": [
+        119,
+        154
+      ],
+      "summary": "Menyalin datapack preset dunia eventcore_flat_forest dari resource plugin ke folder datapacks dunia utama bila belum ada atau berubah.",
+      "tags": [
+        "world-preset",
+        "datapack",
+        "resource"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:onDisable",
+      "type": "function",
+      "name": "onDisable",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "lineRange": [
+        156,
+        190
+      ],
+      "summary": "Menghentikan layanan latar belakang seperti antrean lokasi dan registrasi, lalu membersihkan state plugin.",
+      "tags": [
+        "lifecycle",
+        "cleanup",
+        "shutdown"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:registerRegistrationCommands",
+      "type": "function",
+      "name": "registerRegistrationCommands",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "lineRange": [
+        201,
+        291
+      ],
+      "summary": "Mendaftarkan seluruh subcommand /event (daftar, team, spectator, help, admin eventcore) beserta izin dan handler-nya.",
+      "tags": [
+        "command",
+        "registration",
+        "wiring"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:sendWinnerList",
+      "type": "function",
+      "name": "sendWinnerList",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "lineRange": [
+        294,
+        305
+      ],
+      "summary": "Menampilkan daftar pemenang terakhir kepada pengirim perintah dengan format pesan dari konfigurasi.",
+      "tags": [
+        "winner",
+        "command",
+        "feedback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:sendWinnerEntry",
+      "type": "function",
+      "name": "sendWinnerEntry",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "lineRange": [
+        308,
+        325
+      ],
+      "summary": "Mengirim satu baris entri pemenang beserta statistiknya ke penerima perintah.",
+      "tags": [
+        "winner",
+        "command",
+        "feedback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java",
+      "type": "file",
+      "name": "EventCountdownReadyCheck.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java",
+      "summary": "Antarmuka fungsional hook minigame yang menentukan apakah hitung mundur boleh berlanjut dari 3 detik; countdown membeku selama isReady() false.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "countdown",
+        "hook"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java:EventCountdownReadyCheck",
+      "type": "class",
+      "name": "EventCountdownReadyCheck",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java",
+      "lineRange": [
+        10,
+        15
+      ],
+      "summary": "Kontrak hook kesiapan minigame yang dipanggil countdown di ambang 3 detik.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "countdown",
+        "hook"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "type": "file",
+      "name": "EventHelpCommandService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "summary": "Handler subcommand /event help yang menampilkan status pendaftaran event dan pemain beserta daftar perintah bantuan berbahasa Indonesia.",
+      "tags": [
+        "service",
+        "command",
+        "help",
+        "localization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:EventHelpCommandService",
+      "type": "class",
+      "name": "EventHelpCommandService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "lineRange": [
+        9,
+        67
+      ],
+      "summary": "Layanan handler /event help yang menyusun pesan bantuan dari kunci-kunci di messages.yml.",
+      "tags": [
+        "service",
+        "command",
+        "help"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:execute",
+      "type": "function",
+      "name": "execute",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "lineRange": [
+        18,
+        40
+      ],
+      "summary": "Menjalankan /event help: mengirim header, status event dan pemain, lalu seluruh bagian daftar perintah dan footer.",
+      "tags": [
+        "command",
+        "help",
+        "feedback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:sendEventStatus",
+      "type": "function",
+      "name": "sendEventStatus",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "lineRange": [
+        43,
+        52
+      ],
+      "summary": "Mengirim status pendaftaran event, yaitu terbuka dengan nama minigame aktif atau tertutup.",
+      "tags": [
+        "help",
+        "status",
+        "feedback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:sendPlayerStatus",
+      "type": "function",
+      "name": "sendPlayerStatus",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "lineRange": [
+        55,
+        66
+      ],
+      "summary": "Mengirim status pendaftaran pemain yang menjalankan perintah bila pengirim adalah pemain.",
+      "tags": [
+        "help",
+        "status",
+        "player"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java",
+      "type": "file",
+      "name": "EventResetHandler.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java",
+      "summary": "Antarmuka fungsional hook minigame yang dipanggil saat pendaftaran direset untuk membatalkan sesi dan membersihkan dunia.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "hook",
+        "reset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java:EventResetHandler",
+      "type": "class",
+      "name": "EventResetHandler",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java",
+      "lineRange": [
+        11,
+        16
+      ],
+      "summary": "Kontrak hook reset dengan satu metode onEventReset.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "hook",
+        "reset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java",
+      "type": "file",
+      "name": "EventStartHandler.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java",
+      "summary": "Antarmuka fungsional hook minigame yang dijalankan sebelum hitung mundur 10 detik dimulai, mengembalikan CompletableFuture sebagai gerbang kesiapan.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "hook",
+        "start"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java:EventStartHandler",
+      "type": "class",
+      "name": "EventStartHandler",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java",
+      "lineRange": [
+        12,
+        17
+      ],
+      "summary": "Kontrak hook persiapan mulai yang mengembalikan future penyelesaian persiapan minigame.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "hook",
+        "start"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java",
+      "type": "file",
+      "name": "EventStartedHandler.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java",
+      "summary": "Antarmuka fungsional hook minigame yang dipanggil saat hitung mundur mencapai nol, tepat sebelum pengumuman mulai.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "hook",
+        "started"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java:EventStartedHandler",
+      "type": "class",
+      "name": "EventStartedHandler",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java",
+      "lineRange": [
+        9,
+        14
+      ],
+      "summary": "Kontrak hook event dimulai dengan satu metode onEventStarted.",
+      "tags": [
+        "interface",
+        "functional-interface",
+        "hook",
+        "started"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "type": "file",
+      "name": "InternalPlaceholderService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "summary": "Menyelesaikan placeholder internal EventCore tanpa PlaceholderAPI: waktu WIB, nama pemain, nama event aktif, dan jumlah pendaftar.",
+      "tags": [
+        "service",
+        "placeholder",
+        "text-processing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java:InternalPlaceholderService",
+      "type": "class",
+      "name": "InternalPlaceholderService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "lineRange": [
+        17,
+        65
+      ],
+      "summary": "Layanan placeholder mandiri yang bergantung pada TimeService dan RegistrationManager.",
+      "tags": [
+        "service",
+        "placeholder",
+        "text-processing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java:resolve",
+      "type": "function",
+      "name": "resolve",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "lineRange": [
+        41,
+        53
+      ],
+      "summary": "Mengganti placeholder internal EventCore pada teks, termasuk placeholder pemain bila konteks pemain tersedia.",
+      "tags": [
+        "placeholder",
+        "text-processing",
+        "player"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "type": "file",
+      "name": "LocationQueueService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "summary": "Mengelola antrean lokasi acak siap pakai per kunci: mengisi antrean di latar belakang dengan chunk async, menyediakan poll instan, pencarian Y terendah, dan antrean cadangan.",
+      "tags": [
+        "service",
+        "queue",
+        "location",
+        "scheduler"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:BossBarManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:showBossBar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:showCountdownBossBar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:removeBossBars",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java:ChunkGenerationProgress",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java:ChunkGenerationService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java:startChunkGeneration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:CommandManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:registerCommand",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:registerBasicCommand",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java:ConfigService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java:saveYamlFile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:EssentialsSpawnService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:getSpawnLocation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java:EventChunkGenerationListener",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java:EventCommandExecutor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java:EventCommandSuggestionProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java:EventCorePlayerListener",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:EventCorePlugin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:onEnable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:onDisable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java:EventCountdownReadyCheck",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:EventHelpCommandService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:execute",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java:EventResetHandler",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java:EventStartHandler",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java:EventStartedHandler",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java:InternalPlaceholderService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java:resolve",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:LocationQueueService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:startQueue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:pollNextLocation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:getLowestQueuedY",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java:MessageManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java:MiniMessageService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java:PlaceholderService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java:registerExpansion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:RegistrationManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:openRegistration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:registerPlayer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:startEvent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:resetRegistration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:shutdown",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "build.gradle.kts",
+      "target": "eventcore/build.gradle.kts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "eventcore/build.gradle.kts",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:com/github/vanes430/AGENTS.md",
+      "target": "file:build.gradle.kts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:com/github/vanes430/AGENTS.md",
+      "target": "file:eventcore/build.gradle.kts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:com/github/vanes430/AGENTS.md",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:com/github/vanes430/AGENTS.md",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:com/github/vanes430/AGENTS.md",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:com/github/vanes430/AGENTS.md",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:BossBarManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:showBossBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:showCountdownBossBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:removeBossBars",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java:hideAndRemoveBossBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java:ChunkGenerationProgress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java:ChunkGenerationService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java:startChunkGeneration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:CommandManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:registerCommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:findSubcommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:checkCooldown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java:registerBasicCommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java:ConfigService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java:saveYamlFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:EssentialsSpawnService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:getSpawnLocation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java:resolveWorld",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java:EventChunkGenerationListener",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java:EventCommandExecutor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java:EventCommandSuggestionProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java:EventCorePlayerListener",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:EventCorePlugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:onEnable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:installWorldPresetDatapack",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:onDisable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:registerRegistrationCommands",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:sendWinnerList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java:sendWinnerEntry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java:EventCountdownReadyCheck",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:EventHelpCommandService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:execute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:sendEventStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java:sendPlayerStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java:EventResetHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java:EventStartHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java:EventStartedHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java:InternalPlaceholderService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java:resolve",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:LocationQueueService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:startQueue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:pollNextLocation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:getLowestQueuedY",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:scheduleStep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:generateOne",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java:MessageManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java:MiniMessageService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+# Konfigurasi PvPBattleground.
+# Disalin ke plugins/PvPBattleGround/config.yml saat pertama kali dijalankan.
+
+# Dunia arena (dibuat ulang segar setiap event dimulai).
+world:
+  name: "pvpbattleground"
+
+# Minimum pemain terdaftar yang online untuk memulai event.
+minimum-players: 9
+
+# Pengaturan tim.
+team:
+  # Ukuran tim (pemain per tim). Tim yang belum penuh otomatis diisi pemain
+  # tanpa tim saat persiapan dimulai; sisa pemain dibuatkan tim acak.
+  size: 3
+  # Nama tim berupa nomor (1, 2, 3, ...) yang dipakai ulang saat tim bubar.
+  # Kunci ini dipertahankan untuk kompatibilitas konfigurasi lama.
+  max-name-length: 16
+
+# Starter kit yang diberikan saat spawn/revive (inventory dikosongkan dulu).
+starter-kit:
+  # Cobblestone starter kit (stone tier) + chainmail armor + logistics.
+  items:
+    # Peralatan cobblestone (tier batu).
+    - material: "STONE_SWORD"
+      amount: 1
+    - material: "STONE_PICKAXE"
+      amount: 1
+    - material: "STONE_AXE"
+      amount: 1
+    - material: "STONE_SHOVEL"
+      amount: 1
+    # Full chainmail armor.
+    - material: "CHAINMAIL_HELMET"
+      amount: 1
+    - material: "CHAINMAIL_CHESTPLATE"
+      amount: 1
+    - material: "CHAINMAIL_LEGGINGS"
+      amount: 1
+    - material: "CHAINMAIL_BOOTS"
+      amount: 1
+    # Logistik bertahan hidup.
+    - material: "BREAD"
+      amount: 16
+    - material: "OAK_PLANKS"
+      amount: 64
+    - material: "COBBLESTONE"
+      amount: 64
+    - material: "TORCH"
+      amount: 16
+
+# Warna boss bar pendaftaran (BossBarColor: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE).
+registration:
+  bossbar-color: "GREEN"
+
+# Warna boss bar hitung mundur penyusutan border.
+bossbar:
+  border-color: "GREEN"
+
+# Sidebar scoreboard (sisi kanan).
+# Placeholder EventCore tanpa PlaceholderAPI:
+#   %eventcore_time_wib%    → jam Asia/Jakarta, mis. "Sabtu, 14:05:09"
+#   %eventcore_player_name% → nama pemain
+scoreboard:
+  title: "<green><bold>PvPBattleGround"
+  lines:
+    - "<green>PvPBattleGround"
+    - "<white>%eventcore_time_wib%"
+  # Tampilkan nama tim dan jumlah anggota hidup di scoreboard.
+  show-teams: true
+  # Batas jumlah baris tim yang ditampilkan (1-8, menyesuaikan 15 baris sidebar).
+  max-teams-shown: 8
+
+# Siklus hidup permainan.
+game:
+  # Masa kebal damage setelah spawn/revive (detik).
+  respawn-invulnerability-seconds: 3
+
+# Sistem revive otomatis: setiap pemain mendapat 1x revive instan saat mati.
+revive:
+  enabled: true
+  # Spawn di dekat rekan tim yang masih hidup (radius acak di bawah).
+  spawn-near-teammate: true
+  spawn-radius: 3
+
+# Pemain yang menunggu revive atau sudah tereliminasi menonton rekan tim
+# hidup secara acak dan melihat lokasi terkininya di action bar.
+spectate:
+  enabled: true
+
+# Penonton luar event lewat /event spectator.
+spectator:
+  # Izinkan pemain non-peserta menonton event yang sedang berjalan.
+  enabled: true
+  # Batas maksimal spectator yang bisa masuk ke arena.
+  max-count: 10
+  # Izinkan pemain Bedrock (Geyser/Floodgate) menjadi spectator.
+  allow-floodgate: false
+  # Wajibkan plugin Floodgate. Bila true dan Floodgate tidak terpasang atau
+  # API-nya gagal, perintah /event spectator dinonaktifkan sepenuhnya.
+  require-floodgate: true
+
+# Arena: pusat acak, radius pre-generasi/pool lokasi, dan world border.
+# Border menyusut dari border-initial-size (500) ke border-final-size (50)
+# selama border-shrink-seconds (300 detik) dalam border-steps (30) langkah
+# langsung, satu langkah tiap 10 detik (ukuran turun 15 tiap langkah).
+# Catatan: nilai border adalah ukuran WorldBorder (diameter/lebar), bukan
+# radius; radius efektif = ukuran / 2 (250 → 25).
+arena:
+  center-min: 2000
+  center-max: 3000
+  radius: 250
+  border-initial-size: 500
+  border-final-size: 50
+  border-shrink-seconds: 300
+  border-steps: 30
+  border-warning-distance: 5
+  border-warning-time-seconds: 15
+
+# Damage di luar border (diterapkan berkala oleh plugin; damage border vanilla
+# dinonaktifkan agar angkanya sesuai konfigurasi).
+border:
+  damage: 4.0
+  damage-interval-ticks: 20
+
+# Efek kosmetik/informasional.
+effects:
+  # Pesan kill feed saat pemain mati (pemain/border/lainnya).
+  killfeed: true
+  # Efek petir kosmetik di lokasi kematian pemain (tanpa damage/api).
+  lightning-on-kill: true
+
+# Efek suara (nama enum Sound Bukkit).
+sounds:
+  start: "ENTITY_PLAYER_LEVELUP"
+  kill: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  eliminated: "ENTITY_ENDER_DRAGON_GROWL"
+  respawned: "ITEM_TOTEM_USE"
+  border-countdown: "BLOCK_NOTE_BLOCK_HAT"
+  border-shrink: "BLOCK_BEACON_DEACTIVATE"
+  border-final: "BLOCK_ANVIL_LAND"
+  win: "UI_TOAST_CHALLENGE_COMPLETE"
+  lose: "ENTITY_WITHER_DEATH"
+
+# Pesta kembang api di lobi saat pemenang ditentukan.
+fireworks:
+  enabled: true
+  duration-seconds: 30
+  interval-ticks: 15
+  count-per-spawn: 2
+  radius: 6.0
+  min-power: 1
+  max-power: 2
+
+# Integrasi plugin TAB (opsional). Bila plugin TAB tidak terpasang, semua
+# pengaturan di bawah dilewati otomatis dan papan skor/bossbar Bukkit tetap
+# dipakai. Untuk memakai TAB scoreboard/bossbar, aktifkan juga
+# plugins/TAB/config.yml → scoreboard.enabled dan bossbar.enabled.
+tab:
+  enabled: true
+  # Pakai TAB-API untuk sidebar scoreboard bila fitur scoreboard TAB aktif.
+  # Bila tidak tersedia, otomatis fallback ke scoreboard Bukkit (EventCore).
+  scoreboard-enabled: true
+  # Pakai TAB-API untuk bossbar bila fitur bossbar TAB aktif.
+  # Bila tidak tersedia, otomatis fallback ke bossbar Bukkit (EventCore).
+  bossbar-enabled: true

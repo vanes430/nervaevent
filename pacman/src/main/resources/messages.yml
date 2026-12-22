@@ -1,0 +1,25 @@
+# Pacman messages — MiniMessage format.
+# Copied to plugins/Pacman/messages.yml on first run.
+enabled: "<green>Pacman enabled."
+disabled: "<red>Pacman disabled."
+# Registration display texts (accent: yellow).
+registration:
+  open:
+    chat: "<green><bold>PENDAFTARAN %eventcore_active_event% DIBUKA!</bold></green> <gray>Ketik <white>/event daftar</white> untuk mendaftar."
+    title: "<yellow><bold>%eventcore_active_event%"
+    subtitle: "<green>Pendaftaran dibuka — /event daftar"
+    bossbar: "<yellow>Pendaftaran %eventcore_active_event% dibuka — <white>/event daftar"
+  close:
+    chat: "<red><bold>PENDAFTARAN %eventcore_active_event% DITUTUP!</bold></red>"
+    title: "<yellow><bold>%eventcore_active_event%"
+    subtitle: "<red>Pendaftaran ditutup"
+  scoreboard:
+    title: "<yellow><bold>%eventcore_active_event%"
+    line-1: "<white>Terdaftar: <yellow>%eventcore_registered_count%"
+    line-2: "<gray>Pemain: <white>%eventcore_player_name%"
+  start:
+    countdown-title: "<yellow><bold><seconds>"
+    countdown-subtitle: "<white>%eventcore_active_event% dimulai dalam <yellow><seconds></yellow> detik"
+    started-chat: "<green><bold>EVENT %eventcore_active_event% DIMULAI!</bold></green>"
+    started-title: "<green><bold>GO!"
+    started-subtitle: "<yellow>%eventcore_active_event%"

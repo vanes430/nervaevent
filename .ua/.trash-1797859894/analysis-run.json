@@ -1,0 +1,20 @@
+{
+  "runId": "45e5cfbf-63ce-4a04-8827-ac9b9dabfeab",
+  "projectRoot": "/root/plugin",
+  "inputIdentity": "d081378d4d7a3285eec4fc49c419fecc894e976b45a6b05449673d31d5286345",
+  "configuration": {
+    "mode": "full",
+    "outputLanguage": "id",
+    "exclude": [
+      "pacman/**",
+      "capturetheflag/**"
+    ],
+    "review": false
+  },
+  "context": {
+    "configurationFile": "/root/plugin/.ua/intermediate/analysis-config.json"
+  },
+  "selectionDigest": "5e5ffa46fe07ba4a1fcb20ae3130933863d0a7eb3b6d276c89cdaa5b23a6e0ad",
+  "manifestFile": "batches.json",
+  "manifestDigest": "a95c1f44747f7e444fd69305ae97bd9c4c4f881d436096319161efbcdd7d17cf"
+}

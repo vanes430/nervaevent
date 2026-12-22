@@ -1,0 +1,16 @@
+# CaptureTheFlag configuration.
+# Copied to plugins/CaptureTheFlag/config.yml on first run.
+
+# Registration boss bar color (BossBarColor: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE).
+registration:
+  bossbar-color: "RED"
+
+# Sidebar scoreboard (right side).
+# EventCore standalone placeholders (no PlaceholderAPI needed):
+#   %eventcore_time_wib%    → current Asia/Jakarta time, e.g. "Sabtu, 14:05:09"
+#   %eventcore_player_name% → player name
+scoreboard:
+  title: "<red><bold>CaptureTheFlag"
+  lines:
+    - "<red>CaptureTheFlag"
+    - "<white>%eventcore_time_wib%"

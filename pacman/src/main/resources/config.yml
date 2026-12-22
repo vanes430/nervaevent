@@ -1,0 +1,19 @@
+# Pacman configuration.
+# Copied to plugins/Pacman/config.yml on first run.
+
+# Minimum registered players that must be online to start the event.
+minimum-players: 3
+
+# Registration boss bar color (BossBarColor: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE).
+registration:
+  bossbar-color: "YELLOW"
+
+# Sidebar scoreboard (right side).
+# EventCore standalone placeholders (no PlaceholderAPI needed):
+#   %eventcore_time_wib%    → current Asia/Jakarta time, e.g. "Sabtu, 14:05:09"
+#   %eventcore_player_name% → player name
+scoreboard:
+  title: "<yellow><bold>Pacman"
+  lines:
+    - "<yellow>Pacman"
+    - "<white>%eventcore_time_wib%"

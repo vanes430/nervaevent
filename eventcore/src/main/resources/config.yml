@@ -1,0 +1,30 @@
+# EventCore configuration.
+# Copied to plugins/EventCore/config.yml on first run.
+
+# Real-world time used by the %eventcore_time_wib% placeholder.
+# Standalone EventCore placeholders (resolved internally, no PlaceholderAPI needed):
+#   %eventcore_time_wib%         → current time in this zone/format/locale, e.g. "Sabtu, 14:05:09"
+#   %eventcore_player_name%      → player name
+#   %eventcore_active_event%     → active (or last active) minigame display name
+#   %eventcore_registered_count% → registered player count
+time:
+  zone: "Asia/Jakarta"
+  format: "EEEE, HH:mm:ss"
+  locale: "id-ID"
+
+# Pemeriksaan dunia saat pemain login.
+# Bila pemain login bukan di dunia spawn, pemain otomatis dipindahkan ke spawn.
+# Pemain yang sudah berada di dunia spawn dibiarkan apa adanya.
+spawn-check:
+  enabled: true
+  # Nama dunia spawn. Kosongkan ("") untuk memakai dunia dari Essentials
+  # spawn.yml (spawns.default), atau dunia utama server bila tidak tersedia.
+  world: ""
+  # Jeda (tick) sebelum teleport, agar EssentialsX sempat memproses join
+  # lebih dulu dan tidak terjadi teleport ganda. 20 tick = 1 detik.
+  delay-ticks: 20
+
+# Hitung mundur revive spektator default (detik) saat plugin minigame tidak
+# mengatur nilai sendiri; minimal 1.
+revive:
+  countdown-seconds: 3

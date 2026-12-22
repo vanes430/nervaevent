@@ -1,0 +1,102 @@
+# RisingLava messages — MiniMessage format.
+# Copied to plugins/RisingLava/messages.yml on first run.
+enabled: "<green>RisingLava enabled."
+disabled: "<red>RisingLava disabled."
+world:
+  created: "<green>World <white>%eventcore_active_event%</white> berhasil dibuat!"
+# Registration display texts (accent: gold).
+registration:
+  open:
+    chat: "<green><bold>PENDAFTARAN %eventcore_active_event% DIBUKA!</bold></green> <gray>Ketik <white>/event daftar</white> untuk mendaftar."
+    title: "<gold><bold>%eventcore_active_event%"
+    subtitle: "<green>Pendaftaran dibuka — /event daftar"
+    bossbar: "<gold>Pendaftaran %eventcore_active_event% dibuka — <white>/event daftar"
+  close:
+    chat: "<red><bold>PENDAFTARAN %eventcore_active_event% DITUTUP!</bold></red>"
+    title: "<gold><bold>%eventcore_active_event%"
+    subtitle: "<red>Pendaftaran ditutup"
+  scoreboard:
+    title: "<gold><bold>%eventcore_active_event%"
+    line-1: "<white>Terdaftar: <yellow>%eventcore_registered_count%"
+    line-2: "<gray>Pemain: <white>%eventcore_player_name%"
+  start:
+    countdown-title: "<gold><bold><seconds>"
+    countdown-subtitle: "<white>%eventcore_active_event% dimulai dalam <yellow><seconds></yellow> detik"
+    started-chat: "<green><bold>EVENT %eventcore_active_event% DIMULAI!</bold></green>"
+    started-title: "<green><bold>GO!"
+    started-subtitle: "<gold>%eventcore_active_event%"
+# Game lifecycle texts.
+game:
+  bossbar:
+    # Bar 1 (Fase 1): hitung mundur pengumpulan barang selama game.phase1-seconds.
+    phase1: "<gold><bold>Fase Pengumpulan Barang</bold></gold> <gray>— <white><time></white>"
+    # Bar 2 (Fase 2): indikator statis tanpa timer — tampil selama Fase 2.
+    phase2-running: "<red><bold>Fase 2 Sedang Berjalan</bold></red>"
+    # Bar 3 (Fase 2): hitung mundur 10 detik sebelum lava naik.
+    phase2-lava: "<red><bold>Fase Lava Naik</bold></red> <gray>— <white><time></white>"
+    # Bar 4 (Fase 2): hitung mundur 10 detik sebelum border menyusut.
+    phase2-border: "<yellow><bold>Border Menyusut</bold></yellow> <gray>— <white><time></white>"
+  scoreboard:
+    title: "<gold><bold>RisingLava"
+    line-1: "<white>Jam: <yellow>%eventcore_time_wib%"
+    line-2: "<white>Hidup: <green><alive>"
+    line-3: "<white>Tereliminasi: <red><eliminated>"
+    line-4: "<white>Revive: <yellow><revive>"
+    line-5: "<white>Kill: <gold><kills>"
+    line-6: "<white>Lava: <red><time_to_lava>"
+    line-7: "<white>Border: <yellow><time_to_border>"
+  revive:
+    available: "Bisa"
+    unavailable: "Tidak bisa"
+  phase1:
+    started-chat: "<gold><bold>FASE 1 DIMULAI!</bold></gold> <gray>Kumpulkan resource — <white><minutes> menit</white>."
+    minute-warning: "<gold><bold>Phase Gathering tinggal 1 menit lagi!</bold></gold> <white>Player di bawah tanah akan dieliminasi. Naik ke atas tanah!"
+    minute-warning-title: "<red><bold>1 MENIT LAGI!</bold></red>"
+    minute-warning-subtitle: "<white>Naik ke atas tanah — yang di bawah tanah akan dieliminasi!"
+    countdown-chat: "<gold>Phase 2 mulai dalam <yellow><seconds></yellow> detik!"
+    countdown-title: "<gold><bold><seconds></bold></gold>"
+    countdown-subtitle: "<white>Phase 2 mulai dalam <yellow><seconds></yellow> detik"
+  transition:
+    title: "<gradient:#00ff00:#ffff00><bold>Transisi</bold></gradient>"
+    subtitle: "<white>Bersiap... <yellow><seconds></yellow> detik"
+  phase2:
+    started-chat: "<red><bold>FASE 2 DIMULAI!</bold></red> <gray>Lava naik dan border menyusut — bertahanlah!"
+    started-title: "<gradient:#ff4500:#ffd700><bold>Fase 2 Dimulai</bold></gradient>"
+    started-subtitle: "<white>Lava naik — bertahan hidup!"
+    climb-warning: "<red><bold>AWAS!</bold></red> <white>Kamu berada di bawah level lava berikutnya (Y <y>). Segera naik ke atas atau kamu akan langsung dieliminasi!</white>"
+    climb-warning-title: "<red><bold>NAIK KE ATAS!</bold></red>"
+    climb-warning-subtitle: "<yellow>Lava segera naik ke Y <y> — yang di bawah akan dieliminasi!</yellow>"
+  respawn:
+    countdown-title: "<yellow><bold><seconds></bold></yellow>"
+    countdown-subtitle: "<white>Respawn dalam <yellow><seconds></yellow> detik"
+    revived-title: "<green><bold>RESPAWN!</bold></green>"
+    revived-subtitle: "<white>Kamu kembali ke arena!"
+    revived-chat: "<green>Kamu telah respawn!"
+  eliminated:
+    chat: "<red><bold>KAMU TERELIMINASI!</bold></red>"
+    broadcast: "<gray>Pemain <red><player></red> <gray>tereliminasi!"
+  damage-number:
+    lava: "<red>-<damage>"
+    border: "<yellow>-<damage>"
+  winner:
+    chat: |-
+      <gold><bold>=== EVENT SELESAI! ===</bold></gold>
+      <yellow><bold>Juara 1:</bold></yellow> <white><winner></white>
+      <gray><bold>Juara 2:</bold></gray> <white><second></white>
+      <gold><bold>Juara 3:</bold></gold> <white><third></white>
+    title: "<gradient:#ffd700:#ff4500><bold>JUARA!</bold></gradient>"
+    subtitle: "<white>Juara 1 RisingLava!"
+    # Teks action bar di bawah layar selama winner-display.duration-seconds.
+    actionbar: "<gold><bold>Juara 1:</bold> <yellow><winner></yellow> <dark_gray>|</dark_gray> <gray><bold>Juara 2:</bold> <white><second></white> <dark_gray>|</dark_gray> <gray><bold>Juara 3:</bold> <white><third></white>"
+  failed:
+    chat: "<red><bold>EVENT GAGAL!</bold></red> <gray>Semua pemain tereliminasi — pendaftaran di-reset."
+    title: "<red><bold>EVENT GAGAL</bold></red>"
+    subtitle: "<white>Semua pemain tereliminasi"
+  # Label fase untuk placeholder <phase> di header/footer tablist TAB.
+  tab:
+    idle: "<gray>-"
+    phase1: "<gold>Fase 1"
+    transition: "<yellow>Transisi"
+    phase2: "<red>Fase 2"
+    ended: "<green>Selesai"
+    failed: "<red>Gagal"

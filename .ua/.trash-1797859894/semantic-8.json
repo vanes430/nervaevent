@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "id": "config:risinglava/src/main/resources/config.yml",
+      "summary": "Konfigurasi utama plugin RisingLava yang mengatur dunia arena, jumlah pemain minimum, starter kit, bossbar, scoreboard, durasi fase permainan, penyusutan border, kenaikan lava, sudden death, buff, kecepatan furnace, kembang api, tampilan juara, suara, efek visual, serta integrasi TAB.",
+      "tags": ["configuration", "game-settings", "arena", "bossbar", "tab-integration"],
+      "complexity": "moderate",
+      "languageNotes": "YAML dengan 17 bagian top-level dan komentar berbahasa Indonesia yang menjelaskan perilaku tiap opsi."
+    },
+    {
+      "id": "config:risinglava/src/main/resources/messages.yml",
+      "summary": "Kumpulan teks pesan berformat MiniMessage untuk RisingLava, mencakup pesan aktif/nonaktif, pembuatan dunia, pendaftaran, bossbar dan scoreboard fase permainan, respawn, eliminasi, kill feed, kemenangan, kegagalan, dan label tablist.",
+      "tags": ["configuration", "messages", "localization", "minimessage"],
+      "complexity": "moderate",
+      "languageNotes": "YAML dengan nilai string MiniMessage dan placeholder seperti %eventcore_active_event%, <alive>, <time_to_lava>."
+    },
+    {
+      "id": "config:risinglava/src/main/resources/plugin.yml",
+      "summary": "Deskriptor plugin Bukkit/Paper untuk RisingLava yang mendefinisikan nama plugin, versi, kelas utama RisingLavaPlugin, api-version 1.21, penulis, dependensi wajib EventCore, dan softdepend TAB.",
+      "tags": ["configuration", "plugin-descriptor", "paper", "bukkit"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:risinglava/src/main/resources/config.yml",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:risinglava/src/main/resources/config.yml",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:risinglava/src/main/resources/config.yml",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:risinglava/src/main/resources/config.yml",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:risinglava/src/main/resources/messages.yml",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:risinglava/src/main/resources/messages.yml",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:risinglava/src/main/resources/plugin.yml",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "nodes": [
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:LocationQueueService",
+      "type": "class",
+      "name": "LocationQueueService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "lineRange": [
+        25,
+        233
+      ],
+      "summary": "Manajer antrean lokasi acak yang menyimpan state antrean per kunci dan mengisi lokasi secara bertahap.",
+      "tags": [
+        "service",
+        "queue",
+        "location",
+        "scheduler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:startQueue",
+      "type": "function",
+      "name": "startQueue",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "lineRange": [
+        48,
+        83
+      ],
+      "summary": "Memvalidasi parameter dan memulai atau memulai ulang antrean lokasi untuk kunci tertentu dengan ukuran utama dan cadangan.",
+      "tags": [
+        "queue",
+        "location",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:pollNextLocation",
+      "type": "function",
+      "name": "pollNextLocation",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "lineRange": [
+        90,
+        100
+      ],
+      "summary": "Mengambil lokasi siap pakai dari antrean dan memicu pengisian ulang bila ukuran tersisa mencapai ambang.",
+      "tags": [
+        "queue",
+        "location",
+        "poll"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:getLowestQueuedY",
+      "type": "function",
+      "name": "getLowestQueuedY",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "lineRange": [
+        113,
+        126
+      ],
+      "summary": "Mencari nilai Y terendah di antara lokasi yang masih antre dan cadangan pada kunci tertentu.",
+      "tags": [
+        "queue",
+        "location",
+        "lookup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:scheduleStep",
+      "type": "function",
+      "name": "scheduleStep",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "lineRange": [
+        153,
+        169
+      ],
+      "summary": "Menjadwalkan langkah pembuatan lokasi berikutnya secara bertahap pada scheduler Bukkit.",
+      "tags": [
+        "queue",
+        "scheduler",
+        "async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java:generateOne",
+      "type": "function",
+      "name": "generateOne",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "lineRange": [
+        171,
+        200
+      ],
+      "summary": "Menghasilkan satu lokasi acak dalam area, memuat chunk secara async, dan menghitung Y blok tertinggi.",
+      "tags": [
+        "queue",
+        "location",
+        "chunk",
+        "async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "type": "file",
+      "name": "MessageManager.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "summary": "Memuat dan meng-cache file pesan per plugin (default messages.yml) dengan operasi muat ulang per file maupun seluruh file milik plugin.",
+      "tags": [
+        "service",
+        "messages",
+        "cache",
+        "yaml"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java:MessageManager",
+      "type": "class",
+      "name": "MessageManager",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "lineRange": [
+        9,
+        58
+      ],
+      "summary": "Manajer cache MessageFile per plugin dan nama file dengan operasi reload selektif.",
+      "tags": [
+        "service",
+        "messages",
+        "cache"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+      "type": "file",
+      "name": "MiniMessageService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+      "summary": "Layanan parsing teks MiniMessage menjadi Component Adventure dengan dukungan placeholder dan TagResolver.",
+      "tags": [
+        "service",
+        "minimessage",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java:MiniMessageService",
+      "type": "class",
+      "name": "MiniMessageService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+      "lineRange": [
+        9,
+        28
+      ],
+      "summary": "Pembungkus MiniMessage yang menyediakan parse teks dengan placeholder unparsed dan TagResolver.",
+      "tags": [
+        "service",
+        "minimessage",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "type": "file",
+      "name": "PlaceholderService.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "summary": "Integrasi PlaceholderAPI: penggantian placeholder biasa dan kurung kurawal, serta pendaftaran ekspansi kustom melalui adaptor PlaceholderExpansion.",
+      "tags": [
+        "service",
+        "placeholder",
+        "placeholderapi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java:PlaceholderService",
+      "type": "class",
+      "name": "PlaceholderService",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "lineRange": [
+        13,
+        94
+      ],
+      "summary": "Layanan penggantian placeholder PlaceholderAPI dan pendaftaran ekspansi kustom.",
+      "tags": [
+        "service",
+        "placeholder",
+        "placeholderapi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java:registerExpansion",
+      "type": "function",
+      "name": "registerExpansion",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "lineRange": [
+        41,
+        50
+      ],
+      "summary": "Membungkus EventPlaceholderExpansion ke adaptor PlaceholderExpansion dan mendaftarkannya ke PlaceholderAPI.",
+      "tags": [
+        "placeholderapi",
+        "expansion",
+        "adapter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "type": "file",
+      "name": "RegistrationManager.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "summary": "Mengelola status pendaftaran event di memori: buka/tutup pendaftaran, daftar pemain, hitung mundur 10 detik dengan pembekuan di 3 detik, hook start/reset/started, pengumuman, dan reset.",
+      "tags": [
+        "service",
+        "registration",
+        "countdown",
+        "event-state"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:RegistrationManager",
+      "type": "class",
+      "name": "RegistrationManager",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        27,
+        457
+      ],
+      "summary": "Pusat state pendaftaran event yang menyimpan pemain terdaftar, handler per minigame, dan task hitung mundur.",
+      "tags": [
+        "service",
+        "registration",
+        "countdown",
+        "event-state"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setStartHandler",
+      "type": "function",
+      "name": "setStartHandler",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        127,
+        136
+      ],
+      "summary": "Menyimpan handler EventStartHandler untuk minigame tertentu.",
+      "tags": [
+        "registration",
+        "hook",
+        "minigame"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setCountdownReadyCheck",
+      "type": "function",
+      "name": "setCountdownReadyCheck",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        139,
+        149
+      ],
+      "summary": "Menyimpan pemeriksa kesiapan hitung mundur untuk minigame tertentu.",
+      "tags": [
+        "registration",
+        "hook",
+        "countdown"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setResetHandler",
+      "type": "function",
+      "name": "setResetHandler",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        168,
+        177
+      ],
+      "summary": "Menyimpan handler reset untuk minigame tertentu.",
+      "tags": [
+        "registration",
+        "hook",
+        "reset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setStartedHandler",
+      "type": "function",
+      "name": "setStartedHandler",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        180,
+        189
+      ],
+      "summary": "Menyimpan handler event started untuk minigame tertentu.",
+      "tags": [
+        "registration",
+        "hook",
+        "started"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:openRegistration",
+      "type": "function",
+      "name": "openRegistration",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        195,
+        207
+      ],
+      "summary": "Membuka pendaftaran untuk minigame yang dipilih, menolak bila sudah ada pendaftaran terbuka, lalu mengumumkannya.",
+      "tags": [
+        "registration",
+        "open",
+        "announcement"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:registerPlayer",
+      "type": "function",
+      "name": "registerPlayer",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        224,
+        235
+      ],
+      "summary": "Mendaftarkan pemain ke event yang sedang terbuka dan mengembalikan hasil pendaftaran SUCCESS, NOT_OPEN, atau ALREADY_REGISTERED.",
+      "tags": [
+        "registration",
+        "player",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:startEvent",
+      "type": "function",
+      "name": "startEvent",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        244,
+        286
+      ],
+      "summary": "Memvalidasi kondisi mulai, menjalankan hook persiapan start secara async, lalu memulai hitung mundur bila persiapan berhasil.",
+      "tags": [
+        "registration",
+        "start",
+        "countdown",
+        "async"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:resetRegistration",
+      "type": "function",
+      "name": "resetRegistration",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        294,
+        321
+      ],
+      "summary": "Mereset pendaftaran: membatalkan countdown, memanggil hook reset minigame, menghentikan antrean lokasi, membersihkan pemain, BossBar, dan scoreboard.",
+      "tags": [
+        "registration",
+        "reset",
+        "cleanup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:shutdown",
+      "type": "function",
+      "name": "shutdown",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        337,
+        347
+      ],
+      "summary": "Menghentikan task hitung mundur dan membersihkan state pendaftaran saat plugin dinonaktifkan.",
+      "tags": [
+        "registration",
+        "shutdown",
+        "cleanup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:startCountdown",
+      "type": "function",
+      "name": "startCountdown",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        349,
+        393
+      ],
+      "summary": "Menjalankan hitung mundur 10 detik dengan pembekuan di angka 3 sampai EventCountdownReadyCheck mengizinkan, lalu memanggil hook started dan pengumuman.",
+      "tags": [
+        "registration",
+        "countdown",
+        "scheduler",
+        "hook"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:announceStarted",
+      "type": "function",
+      "name": "announceStarted",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        395,
+        404
+      ],
+      "summary": "Mengumumkan bahwa event telah dimulai lewat pesan broadcast dan title untuk pemain terdaftar.",
+      "tags": [
+        "registration",
+        "announcement",
+        "title"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:announceOpen",
+      "type": "function",
+      "name": "announceOpen",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        406,
+        417
+      ],
+      "summary": "Mengumumkan pembukaan pendaftaran dengan pesan broadcast, BossBar permanen, title, dan scoreboard untuk pemain online.",
+      "tags": [
+        "registration",
+        "announcement",
+        "bossbar"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:announceClose",
+      "type": "function",
+      "name": "announceClose",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        419,
+        430
+      ],
+      "summary": "Mengumumkan penutupan pendaftaran dengan broadcast, menghapus BossBar, menampilkan title, dan menghapus scoreboard non-peserta.",
+      "tags": [
+        "registration",
+        "announcement",
+        "cleanup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:resolveBossBarColor",
+      "type": "function",
+      "name": "resolveBossBarColor",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "lineRange": [
+        444,
+        456
+      ],
+      "summary": "Menentukan warna BossBar dari konfigurasi registration.bossbar-color plugin minigame dengan fallback ke putih dan peringatan bila tidak valid.",
+      "tags": [
+        "registration",
+        "configuration",
+        "bossbar"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java:PlaceholderService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java:registerExpansion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:RegistrationManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setStartHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setCountdownReadyCheck",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setResetHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:setStartedHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:openRegistration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:registerPlayer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:startEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:resetRegistration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:shutdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:startCountdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:announceStarted",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:announceOpen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:announceClose",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java:resolveBossBarColor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

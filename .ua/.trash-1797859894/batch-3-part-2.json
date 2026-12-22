@@ -1,0 +1,474 @@
+{
+  "nodes": [],
+  "edges": [
+    {
+      "source": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:abort",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:stopLocationQueue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:abort",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:finishAndCleanup",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:resetRegistration",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:finishAndCleanup",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:stopLocationQueue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:finishAndCleanup",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaParticipantRegistry.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaAudienceService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaFireworkService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java:EventMinigame",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java:fromCommandName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java:commandNames",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java:EventSubcommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java:MessageFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java:load",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java:reload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java:getRawMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java:toResolvers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "class:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:PvPBattleGroundPlugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:onEnable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:onDisable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:giveStarterKit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:isArenaReady",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:onEventStarted",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:onRegistrationReset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:preparePvpBattlegroundWorld",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:prepareArenaAfterCreate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java:whenMain",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "class:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:PvPBattlegroundSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:checkSpectatorJoin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:joinSpectator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:leaveSpectator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:isFloodgateAvailable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:isFloodgatePlayer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:applyTeamDisplayName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:removeBorderBossBar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:scheduleEndCheck",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:endSuccess",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:recordWinners",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:endFailed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:abort",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:finishAndCleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:stopSessionTasks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java:membersText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "target": "class:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java:RisingLavaPlugin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java:onEnable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java:onDisable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java:onEventStarted",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java:prepareRisingLavaWorld",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "class:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:RisingLavaSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:scheduleEndCheck",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:buildRanking",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:endWithCurrentRanking",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:endSuccess",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:endFailed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:abort",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:finishAndCleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java:stopSessionTasks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

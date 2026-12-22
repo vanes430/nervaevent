@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T10:00:00Z",
+  "files": {
+    "com/github/vanes430/AGENTS.md": {
+      "overview": "Dokumen acuan utama suite vanes430-events: memetakan tata letak build Gradle multi-modul (eventcore, risinglava, pacman, capturetheflag, pvpbattleground), arsitektur EventCore tanpa god class, seluruh permukaan API fasad EventCore, serta konvensi pengembangan dan build. Dokumen ini menjadi peta jalan bagi pembaca sebelum menyelami kode bootstrap EventCore dan modul minigame pada tur langkah 1 dan sekitarnya.",
+      "sections": [
+        {
+          "title": "Tata letak proyek dan modul",
+          "lineRange": [1, 37],
+          "explanation": "Menjelaskan struktur root Gradle dan lima modul plugin Paper 1.21.x, termasuk pemetaan nama plugin.yml ke kelas main serta aturan `depend: [EventCore]` dan `compileOnly(project(\":eventcore\"))`. Bagian ini penting untuk memahami bahwa eventcore adalah fondasi bersama, sementara modul game hanya bergantung padanya.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Toolchain dan dependency",
+          "lineRange": [38, 49],
+          "explanation": "Merangkum Kotlin DSL, version catalog `gradle/libs.versions.toml`, Paper API 1.21.11, JDK 21, Gradle 9.9.4, shadow plugin, dan repositori Maven yang dipakai. Catatan bahwa extension receiver `configure<T>` menaungi aksesor `libs` adalah gotcha praktis saat mengedit skrip build.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Arsitektur EventCore",
+          "lineRange": [50, 83],
+          "explanation": "Menegaskan prinsip 'no god class': eventcore adalah otak yang terdiri dari layanan-layanan terpisah (MiniMessageService, WorldManager, CommandManager, RegistrationManager, dst.) dan fasad statis `EventCore` hanya mendelegasikan. Tabel ini adalah indeks tanggung jawab tiap kelas inti.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Referensi API EventCore",
+          "lineRange": [84, 242],
+          "explanation": "Dokumentasi panjang seluruh permukaan API: MiniMessage, file pesan per-plugin berbasis kunci, konfigurasi, spawn Essentials, Worlds plugin dan preset dunia `eventcore:flat_forest`, FAWE fillRegion, Chunky chunk generation, antrean lokasi, boss bar (termasuk countdown), PlaceholderAPI, scoreboard sidebar, title, waktu/standalone placeholder, serta pencatatan pendaftaran event. Bagian ini menjadi kontrak rujukan ketika memeriksa implementasi di kelas layanan.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Siklus pendaftaran dan alur RisingLava",
+          "lineRange": [243, 537],
+          "explanation": "Menjelaskan perintah `/admineventcore openpendaftaran|closependaftaran|start|resetpendaftaran`, aturan satu pendaftaran aktif, minimum pemain, hook start/countdown/started/reset, serta alur lengkap RisingLava (fase, boss bar berurutan, lava riser, border, revive, efek, kemenangan, dan reset). Ini adalah bagian terpadat dokumen karena memuat perilaku runtime yang dirancang untuk seluruh suite.",
+          "tourOrder": 4
+        },
+        {
+          "title": "PvPBattleground dan kontrak perintah",
+          "lineRange": [538, 700],
+          "explanation": "Mendokumentasikan pembentukan tim sukarela/paksa, pertempuran tanpa fase, border shrink, respawn wave, kondisi menang, serta kontrak perintah Paper Brigadier: perintah sederhana, router subcommand, pass-through, subcommand `/event` tambahan, dan API `EventCommandContext`/`CommandArguments`. Berguna untuk mencocokkan perilaku dengan implementasi CommandManager dan EventCommandContext.",
+          "tourOrder": 3
+        },
+        {
+          "title": "plugin.yml, build, dan konvensi",
+          "lineRange": [701, 747],
+          "explanation": "Menutup dengan persyaratan plugin.yml, perintah build Gradle (`./gradlew build` dan `collectJars` ke `dist/`), fakta tidak adanya test suite, dan konvensi tim seperti penamaan lengkap tanpa singkatan, larangan alias perintah tanpa permintaan eksplisit, kewajiban memberi tahu langkah manual pasca-perubahan, serta quirk Paper tentang fall damage pemain `/fly`.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java": {
+      "overview": "Kelas bootstrap plugin EventCore: merangkai seluruh layanan inti di `onEnable`, memasang listener dan perintah pendaftaran, menyalin datapack preset dunia ke folder dunia utama, dan membersihkan sumber daya di `onDisable`. Kelas ini adalah titik masuk yang dirujuk tur langkah 1, sementara akses publiknya hanya melalui fasad `EventCore`.",
+      "sections": [
+        {
+          "title": "Deklarasi kelas dan field layanan",
+          "lineRange": [1, 55],
+          "explanation": "Berisi import, Javadoc peran bootstrap, serta seluruh field layanan yang akan diisi pada `onEnable` (MiniMessage, config, waktu, placeholder internal, pesan, dunia, WorldEdit, boss bar, PAPI, scoreboard, title, perintah, registrasi, chunk, antrean lokasi, pemenang, Essentials spawn) dan map `eventSubcommands` yang hidup untuk `/event`. Pola singleton `instance` mengikuti konvensi main class di suite.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Bootstrap layanan di onEnable",
+          "lineRange": [57, 111],
+          "explanation": "Menyimpan `instance`, memuat `config.yml` EventCore dan nilai `time.*` lewat `requireConfig`, lalu menginstansiasi semua layanan dengan dependensi yang diinjeksi manual. Resolusi `WorldsProvider` melalui ServicesManager, pendaftaran `EventCorePlayerListener` dan `SpawnCheckListener`, pembuatan perintah registrasi, pengecekan ketersediaan Worlds (log peringatan `worlds-provider-missing`), dan pemasangan datapack terjadi di sini. Urutan inisialisasi penting karena `RegistrationManager` harus ada sebelum `InternalPlaceholderService` dihubungkan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Instalasi datapack preset dunia",
+          "lineRange": [113, 154],
+          "explanation": "Menyalin empat berkas datapack `eventcore_flat_forest` (pack.mcmeta, world_preset, noise_settings, tag biome village) ke folder `datapacks` dunia utama, tetapi hanya jika berkas belum ada atau isinya berbeda. Karena worldgen hanya membaca datapack saat startup server, perubahan baru berlaku setelah restart; kegagalan IO hanya dilaporkan sebagai peringatan tanpa menggagalkan enable.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Penonaktifan dan validasi konfigurasi",
+          "lineRange": [156, 198],
+          "explanation": "`onDisable` menghentikan layanan yang memegang task (registrasi, antrean lokasi, scoreboard), mengosongkan map subcommand, lalu men-null-kan semua referensi agar tidak bocor antar-reload. `requireConfig` melempar `IllegalStateException` bila nilai konfigurasi wajib kosong, sehingga kesalahan konfigurasi terdeteksi saat enable.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pendaftaran perintah admin",
+          "lineRange": [200, 273],
+          "explanation": "Membangun router `/admineventcore` dengan subcommand `openpendaftaran` (termasuk validasi minigame, pengecekan plugin terpasang, dan tab completion), `closependaftaran`, `start` (memetakan `StartResult` ke kunci pesan), `resetpendaftaran`, serta `winners` dan `list-winners`. Perintah didaftarkan dengan permission `eventcore.admin` dan daftar alias kosong sesuai konvensi.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Subcommand /event dan layanan bantuan",
+          "lineRange": [275, 291],
+          "explanation": "Menambahkan subcommand `daftar` (hanya pemain, memetakan hasil pendaftaran ke pesan) dan `help` (delegasi ke `EventHelpCommandService`), lalu mendaftarkan `/event` tanpa permission global. Map `eventSubcommands` dipertahankan hidup sehingga modul game bisa menambah subcommand seperti `team` belakangan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Tampilan daftar pemenang",
+          "lineRange": [293, 325],
+          "explanation": "`sendWinnerList` menangani daftar kosong atau mencetak header, tiap entri, dan footer; `sendWinnerEntry` menyiapkan placeholder player/minigame/placement/timestamp. Untuk pemain dipakai `messages.sendMessage`, sedangkan console mem-parse MiniMessage mentah dengan `Placeholder.unparsed` karena tidak ada konteks pemain untuk placeholder PAPI.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Subcommand tambahan dan resolusi provider",
+          "lineRange": [327, 342],
+          "explanation": "`registerEventSubcommand` memvalidasi nama dan subcommand lalu menyimpannya dengan kunci huruf kecil. `resolveWorldsProvider` mengambil registrasi layanan Bukkit untuk `WorldsProvider` dan mengembalikan null bila tidak ada, yang kemudian ditangani WorldManager.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Singleton dan aksesor layanan",
+          "lineRange": [344, 416],
+          "explanation": "Menyediakan `getInstance()` statis dan getter package-private untuk setiap layanan, yang hanya dipakai fasad `EventCore` dan kelas dalam paket eventcore. Tidak ada logika domain di sini; semua getter murni meneruskan referensi.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java": {
+      "overview": "Enum publik yang membungkus warna boss bar Bukkit (`BarColor`) agar modul game tidak perlu mengimpor tipe Bukkit secara langsung. Dipakai di konfigurasi `registration.bossbar-color` dan parameter API boss bar pada fasad EventCore, sehingga menjadi bagian model bersama di tur langkah 2.",
+      "sections": [
+        {
+          "title": "Pembungkus warna Bukkit",
+          "lineRange": [1, 25],
+          "explanation": "Mendefinisikan tujuh konstanta warna (PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE) yang masing-masing menyimpan `BarColor` terkait, dengan getter package-private `getBukkitColor()` untuk dipakai BossBarManager. Pola enum-wrapper ini menjaga fasad EventCore tetap bebas dari tipe Bukkit di tanda tangannya.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java": {
+      "overview": "Fasad statis yang menjadi satu-satunya permukaan API bagi plugin minigame. Seluruh metodenya hanya mendelegasikan ke layanan internal lewat `EventCorePlugin.getInstance()`, mengelompokkan MiniMessage, pesan, konfigurasi, dunia, WorldEdit, boss bar, PlaceholderAPI, scoreboard, chunk generation, antrean lokasi, hook registrasi, pencatatan pemenang, title, waktu, dan perintah. Kelas ini adalah inti tur langkah 2 dan kontrak yang juga dirujuk langkah 3–4.",
+      "sections": [
+        {
+          "title": "Pola fasad dan penjaga singleton",
+          "lineRange": [1, 65],
+          "explanation": "Javadoc menegaskan kelas ini sengaja tipis tanpa logika sendiri dan menulis semua nama secara lengkap tanpa singkatan. Konstruktor privat mencegah instansiasi, sedangkan `getPlugin()` melempar `IllegalStateException` jika EventCore belum aktif, sehingga pemanggilan lebih awal gagal jelas daripada NPE.",
+          "tourOrder": 2
+        },
+        {
+          "title": "MiniMessage dan file pesan",
+          "lineRange": [67, 128],
+          "explanation": "Mendelegasikan parsing MiniMessage (tanpa placeholder, satu placeholder, atau TagResolver varargs) dan akses `MessageFile` per plugin atau per nama file (misalnya `command-messages.yml`). `reloadAll` memuat ulang semua file pesan plugin sekaligus konfigurasinya.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Konfigurasi, YAML, dan spawn Essentials",
+          "lineRange": [130, 184],
+          "explanation": "Menyediakan akses `FileConfiguration` plugin, simpan/reload config, penyalinan resource bawaan, folder data, serta load/save YAML arbitrer. `getEssentialsSpawn` membaca lokasi lobby dari `plugins/Essentials/spawn.yml` melalui EssentialsSpawnService dan mengembalikan null bila tidak tersedia.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Manajemen dunia dan WorldEdit",
+          "lineRange": [186, 254],
+          "explanation": "Membungkus operasi Worlds plugin: ambil provider, cari dunia termuat, buat dunia (VOID atau NORMAL, opsional dengan seed) yang mengembalikan `CompletableFuture<World>`, unload, dan delete. `fillRegion` menyediakan ekuivalen `//set` FAWE secara asinkron dengan hasil jumlah blok berubah.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Boss bar dan PlaceholderAPI",
+          "lineRange": [256, 331],
+          "explanation": "`showBossBar` menampilkan bar ke semua pemain online dengan durasi `-1` permanen atau `N` detik, sedangkan `showCountdownBossBar` mengembalikan handle `EventBossBar` untuk sekumpulan pemain tertentu. Bagian PAPI membungkus `setPlaceholders`, `setBracketPlaceholders` untuk pemain online/offline, dan registrasi expansion kustom tanpa mengimpor PAPI di modul game.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Scoreboard sidebar",
+          "lineRange": [333, 386],
+          "explanation": "Menampilkan scoreboard per pemain dari kunci judul dan daftar baris di `messages.yml`, dengan varian placeholder tambahan, pembaruan placeholder (langsung render atau menunggu refresh berikutnya), dan penghapusan. Dokumentasi menjelaskan urutan resolusi: standalone placeholder, PAPI, lalu MiniMessage.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Chunk generation dan antrean lokasi",
+          "lineRange": [388, 483],
+          "explanation": "Membungkus API Chunky untuk memulai/membatalkan/mengecek generasi chunk dan mendaftarkan listener progres, lalu antrean lokasi siap pakai berbasis kunci: start dengan ukuran utama `playerCount + teamCount` plus reserve internal, poll FIFO instan dengan refill otomatis, ukuran antrean, stop, dan pencarian Y terendah.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Hook registrasi dan pencatatan pemenang",
+          "lineRange": [485, 574],
+          "explanation": "Mendaftarkan hook minigame (`setStartHandler`, `setCountdownReadyCheck`, `setStartedHandler`, `setResetHandler`), menghitung pemain terdaftar online, memeriksa status terdaftar, mereset registrasi, dan mengatur minimum pemain. `recordWinner`/`getWinners` meneruskan pencatatan pemenang ke WinnerService dengan peringkat yang diformat.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Title dan waktu/placeholder internal",
+          "lineRange": [576, 620],
+          "explanation": "Dua overload `showTitle` membaca judul dan subjudul dari `messages.yml` dengan timing vanilla 10/70/20 tick, serta `getCurrentTime` dan `resolvePlaceholders` memanfaatkan TimeService dan InternalPlaceholderService tanpa memerlukan PlaceholderAPI.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Pendaftaran perintah",
+          "lineRange": [622, 682],
+          "explanation": "Menyediakan tiga bentuk `registerCommand`: perintah sederhana dengan/ tanpa tab completion, dan router `Map<String, EventSubcommand>`; semuanya meneruskan ke CommandManager. `registerEventSubcommand` menambahkan subcommand ke `/event` milik EventCore.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java": {
+      "overview": "Enum model bersama yang mendaftar empat minigame yang dapat dibuka pendaftarannya beserta nama perintah dan nama tampilannya. Enum ini menjadi kunci identifikasi di RegistrationManager dan hook minigame, sekaligus menyediakan lookup case-insensitive dari argumen perintah untuk tab completion.",
+      "sections": [
+        {
+          "title": "Konstanta dan aksesor nama",
+          "lineRange": [1, 29],
+          "explanation": "Empat konstanta (RISINGLAVA, PACMAN, CAPTURETHEFLAG, PVPBATTLEGROUND) menyimpan `commandName` huruf kecil dan `displayName` untuk teks. Kedua nilai dipisahkan agar nama tampilan tidak mengikat logika perintah atau nama file plugin.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Lookup dan daftar nama perintah",
+          "lineRange": [31, 54],
+          "explanation": "`fromCommandName` menormalkan input ke huruf kecil dengan `Locale.ROOT` (menghindari masalah locale Turki) dan mengembalikan null untuk input null/tidak dikenal. `commandNames()` membangun array nama perintah untuk suplai tab completion.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java": {
+      "overview": "Enum kecil yang membedakan dua jenis dunia yang bisa dibuat EventCore lewat API Worlds: dunia void kosong dan dunia normal dengan preset khusus EventCore. Nilainya diteruskan dari fasad `createWorld` ke WorldManager sebagai parameter konfigurasi worldgen.",
+      "sections": [
+        {
+          "title": "Jenis dunia VOID dan NORMAL",
+          "lineRange": [1, 13],
+          "explanation": "`VOID` menghasilkan dunia datar kosong tanpa blok, sedangkan `NORMAL` memakai preset `eventcore:flat_forest` (terrain hutan bergulir) yang dipasang oleh EventCorePlugin. Komentar Javadoc menyebut biome plains, tetapi perilaku aktual preset didokumentasikan di AGENTS.md; ketidakselarasan komentar ini layak dicatat pembaca.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java": {
+      "overview": "Pembaca argumen berketik untuk perintah EventCore yang membungkus array argumen mentah dan konteks perintah. Nilai tidak valid tidak melempar exception, melainkan mengirim kunci pesan kesalahan ke pengirim dan mengembalikan null, sehingga executor cukup memeriksa null. Kelas ini bagian dari kontrak perintah di tur langkah 3.",
+      "sections": [
+        {
+          "title": "Konstruktor dan normalisasi argumen",
+          "lineRange": [1, 18],
+          "explanation": "Konstruktor package-private menerima konteks dan array argumen; array null dinormalisasi menjadi array kosong sehingga seluruh metode lain aman dari NPE. Pembungkusan konteks memungkinkan parsing yang gagal langsung melaporkan kesalahan lewat `sendMessage`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Akses argumen mentah dan string",
+          "lineRange": [20, 45],
+          "explanation": "`getRawArguments()` mengembalikan klon agar pemanggil tidak bisa memodifikasi state internal, `size()`/`isEmpty()` memberi introspeksi, dan dua overload `getString` mengambil argumen pada indeks atau nilai default bila di luar jangkauan.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Parsing angka dan lookup pemain",
+          "lineRange": [47, 79],
+          "explanation": "`getInt` mem-parse integer dan mengirim `command.invalid-number` dengan placeholder `<input>` saat gagal; `getPlayer` mencari pemain online dengan nama persis dan mengirim `command.player-not-found` bila tidak ada. Keduanya mengembalikan null untuk argumen absen tanpa mengirim pesan, sehingga pemanggil bisa membedakan argumen hilang dari nilai salah.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java": {
+      "overview": "Kerangka pendaftaran perintah berbasis Paper Brigadier yang mendaftar melalui event lifecycle `COMMANDS`. Mendukung perintah sederhana dengan permission dan tab completion, router subcommand berbasis map yang hidup (dengan permission dan ketersediaan per subcommand), serta cooldown per pemain. Kelas ini adalah tulang punggung tur langkah 3.",
+      "sections": [
+        {
+          "title": "Field dan konstruktor",
+          "lineRange": [1, 42],
+          "explanation": "Menyimpan referensi `EventCorePlugin` (untuk logger dan pesan `command-messages.yml`), `MessageManager`, dan `cooldownEnds` berupa `ConcurrentHashMap` agar pengecekan cooldown aman dari thread berbeda. Javadoc merangkum dua ragam perintah yang didukung.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Perintah sederhana dengan BasicCommand",
+          "lineRange": [44, 124],
+          "explanation": "Memvalidasi plugin, nama, dan executor, lalu membuat anonim `BasicCommand`: `execute` memeriksa permission secara manual agar bisa mengirim `command.no-permission`, `suggest` memeriksa permission sebelum meneruskan ke provider (mengembalikan list kosong bila ditolak), `canUse` selalu true, dan `permission()` melaporkan permission ke Brigadier. Overload kedua sekadar meneruskan provider null.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Router subcommand",
+          "lineRange": [126, 222],
+          "explanation": "Memvalidasi map subcommand tanpa menyalinnya, sehingga plugin dapat menambah subcommand setelah registrasi. Executor router menangani argumen kosong (`command.usage`), subcommand tak dikenal (`command.unknown-subcommand`), dan permission subcommand, lalu memanggil executor subcommand dengan sisa argumen. Provider saran menawarkan subcommand yang diizinkan dan tersedia (difilter prefix), atau mendelegasikan ke provider subcommand untuk argumen berikutnya.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Pencarian subcommand case-insensitive",
+          "lineRange": [224, 244],
+          "explanation": "`findSubcommand` mencoba lookup langsung, lalu bentuk huruf kecil, lalu iterasi `equalsIgnoreCase` untuk menangani kunci map yang ditulis dengan huruf besar. Pendekatan tiga tahap menjaga kasus umum tetap O(1).",
+          "tourOrder": 3
+        },
+        {
+          "title": "Cooldown per pemain",
+          "lineRange": [246, 271],
+          "explanation": "Cooldown diabaikan untuk durasi <= 0 atau pengirim console (bukan pemain). Kunci cooldown menggabungkan nama plugin pemilik, nama perintah, kunci cooldown, dan UUID pemain; jika masih aktif mengirim `command.cooldown` dengan `<time>` dibulatkan ke atas dalam detik, jika tidak menyimpan waktu akhir baru. Penyimpanan terjadi hanya saat pemeriksaan lolos.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Pendaftaran lifecycle dan pembuatan konteks",
+          "lineRange": [273, 296],
+          "explanation": "`registerBasicCommand` mendaftarkan handler `LifecycleEvents.COMMANDS` pada lifecycle manager plugin pemilik, menormalkan alias/deskripsi null, dan memberi peringatan jika set label yang terdaftar kosong. `createContext` membangun `EventCommandContext` dengan `messages.yml` plugin pemilik dan `command-messages.yml` milik EventCore.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java": {
+      "overview": "Objek konteks yang diteruskan ke setiap executor perintah, membungkus `CommandSourceStack`, dua `MessageFile` (plugin pemilik dan pesan perintah EventCore), serta menyediakan helper pengirim/pemain, feedback berbasis kunci, cooldown, dan penjadwalan sync/async. Kunci berawalan `command.` selalu diresolusi dari `command-messages.yml`, kunci lain dari `messages.yml` plugin pemilik.",
+      "sections": [
+        {
+          "title": "Field dan konstruktor",
+          "lineRange": [1, 40],
+          "explanation": "Menyimpan sumber perintah, dua file pesan, `CommandManager` untuk cooldown, plugin pemilik, dan nama perintah. Javadoc menegaskan kontrak tanpa teks hardcoded dan aturan routing kunci `command.*`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Sumber dan pengirim perintah",
+          "lineRange": [42, 73],
+          "explanation": "Mengakses `CommandSourceStack` dan `CommandSender`, mengecek apakah pengirim pemain, dan mengembalikan pemain atau null. `requirePlayer` mengirim `command.player-only` dan mengembalikan false bila bukan pemain, memberi pola guard satu baris bagi subcommand yang hanya untuk pemain.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Feedback berbasis kunci",
+          "lineRange": [75, 94],
+          "explanation": "`sendMessage` memilih file pesan lewat `resolveMessageFile` lalu meneruskannya ke pengirim, dengan overload satu placeholder. `sendError` adalah alias semantik tanpa logika tambahan.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Cooldown dan penjadwalan task",
+          "lineRange": [96, 126],
+          "explanation": "`checkCooldown` meneruskan ke `CommandManager` dengan kunci default `\"default\"` atau kunci kustom. `runAsync`/`runSync` membungkus Bukkit scheduler dengan plugin pemilik sehingga task ikut dibatalkan saat plugin tersebut dinonaktifkan.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Akses internal dan resolusi file pesan",
+          "lineRange": [128, 143],
+          "explanation": "Getter package-private `getOwnerPlugin` dan `getCommandName` dipakai CommandManager untuk membentuk kunci cooldown. `resolveMessageFile` memilih `command-messages.yml` hanya untuk kunci berawalan `command.`, selebihnya file pesan plugin pemilik.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java": {
+      "overview": "Antarmuka fungsional satu metode yang menjadi kontrak executor perintah di EventCore. Karena hanya memiliki satu metode abstrak, implementasinya dapat ditulis sebagai lambda, sehingga definisi subcommand dan router menjadi ringkas.",
+      "sections": [
+        {
+          "title": "Kontrak execute(context, arguments)",
+          "lineRange": [1, 12],
+          "explanation": "Metode `execute` menerima `EventCommandContext` dan `CommandArguments` tanpa nilai balik; semua umpan balik dikirim melalui konteks berbasis kunci pesan. Anotasi `@FunctionalInterface` memungkinkan penggunaan lambda pada `EventSubcommand.of` dan router CommandManager.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java": {
+      "overview": "Nilai tak berubah yang membungkus definisi satu subcommand: permission, executor, provider saran tab, dan predikat ketersediaan. Dibuat melalui empat overload pabrik `of` dan dipakai sebagai nilai dalam map router `CommandManager` serta subcommand `/event` yang bisa ditambah modul game.",
+      "sections": [
+        {
+          "title": "Field dan konstruktor privat",
+          "lineRange": [1, 21],
+          "explanation": "Kelas final dengan konstruktor privat memaksa pembuatan lewat metode pabrik, sehingga konfigurasi opsional (permission, suggestion provider, availability) eksplisit dan aman null. Empat field bersifat final sehingga subcommand tidak berubah setelah didaftarkan.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Metode pabrik of",
+          "lineRange": [23, 47],
+          "explanation": "Empat overload `of` menambahkan kapabilitas bertahap: executor saja, dengan permission, dengan provider saran, dan dengan predikat ketersediaan. Overload tanpa permission meneruskan null yang berarti terbuka untuk semua pengirim yang lolos permission perintah induk.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Ketersediaan dan getter",
+          "lineRange": [49, 69],
+          "explanation": "`isAvailable` mengembalikan true bila tidak ada predikat atau predikat menerima konteks; dipakai router untuk menyaring tab completion. Getter mengembalikan seluruh komponen untuk diperiksa CommandManager saat eksekusi dan saran.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java": {
+      "overview": "Hook fungsional milik minigame yang diperiksa RegistrationManager saat hitung mundur start akan maju dari 3 ke 2 detik. Selama `isReady()` false, hitung mundur tetap beku di angka 3; hook ini didaftarkan lewat `EventCore.setCountdownReadyCheck` dan menjadi bagian siklus pendaftaran pada tur langkah 4.",
+      "sections": [
+        {
+          "title": "Gerbang kesiapan hitung mundur",
+          "lineRange": [1, 15],
+          "explanation": "Antarmuka `@FunctionalInterface` dengan satu metode boolean `isReady()` tanpa parameter, sehingga implementasi biasanya berupa lambda yang memeriksa status internal minigame (misalnya chunk generation selesai dan antrean lokasi cukup). Javadoc menjelaskan efek pembekuan judul di angka 3 hingga gerbang terbuka.",
+          "tourOrder": 4
+        }
+      ]
+    }
+  }
+}

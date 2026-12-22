@@ -1,0 +1,7 @@
+name: CaptureTheFlag
+version: '0.1.0'
+main: com.github.vanes430.capturetheflag.CaptureTheFlagPlugin
+api-version: '1.21'
+authors: [vanes430]
+description: CaptureTheFlag minigame plugin.
+depend: [EventCore]

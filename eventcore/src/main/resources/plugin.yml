@@ -1,0 +1,7 @@
+name: EventCore
+version: '0.1.0'
+main: com.github.vanes430.eventcore.EventCorePlugin
+api-version: '1.21'
+authors: [vanes430]
+description: Core library plugin for the vanes430 event plugin suite.
+depend: [Worlds, FastAsyncWorldEdit, PlaceholderAPI, Chunky, TAB]

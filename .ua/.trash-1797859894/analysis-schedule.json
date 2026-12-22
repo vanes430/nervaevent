@@ -1,0 +1,84 @@
+{
+  "runId": "45e5cfbf-63ce-4a04-8827-ac9b9dabfeab",
+  "manifestDigest": "a95c1f44747f7e444fd69305ae97bd9c4c4f881d436096319161efbcdd7d17cf",
+  "completedBatches": [],
+  "batches": [
+    {
+      "batchIndex": 1,
+      "structurePath": "structure-1.json",
+      "inputBytes": 176396,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 10
+    },
+    {
+      "batchIndex": 3,
+      "structurePath": "structure-3.json",
+      "inputBytes": 99998,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 8
+    },
+    {
+      "batchIndex": 10,
+      "structurePath": "structure-10.json",
+      "inputBytes": 91570,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 21
+    },
+    {
+      "batchIndex": 9,
+      "structurePath": "structure-9.json",
+      "inputBytes": 91193,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 25
+    },
+    {
+      "batchIndex": 2,
+      "structurePath": "structure-2.json",
+      "inputBytes": 89955,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 8
+    },
+    {
+      "batchIndex": 11,
+      "structurePath": "structure-11.json",
+      "inputBytes": 53330,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 10
+    },
+    {
+      "batchIndex": 4,
+      "structurePath": "structure-4.json",
+      "inputBytes": 28945,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 4
+    },
+    {
+      "batchIndex": 7,
+      "structurePath": "structure-7.json",
+      "inputBytes": 2792,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 3
+    },
+    {
+      "batchIndex": 8,
+      "structurePath": "structure-8.json",
+      "inputBytes": 2723,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 3
+    },
+    {
+      "batchIndex": 6,
+      "structurePath": "structure-6.json",
+      "inputBytes": 2611,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 4
+    },
+    {
+      "batchIndex": 5,
+      "structurePath": "structure-5.json",
+      "inputBytes": 944,
+      "analysisStatus": "complete",
+      "filesAnalyzed": 1
+    }
+  ]
+}

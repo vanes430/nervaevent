@@ -1,0 +1,8 @@
+name: PvPBattleGround
+version: '0.1.0'
+main: com.github.vanes430.pvpbattleground.PvPBattleGroundPlugin
+api-version: '1.21'
+authors: [vanes430]
+description: PvPBattleground team-based PvP minigame plugin.
+depend: [EventCore, packetevents]
+softdepend: [Floodgate, TAB]

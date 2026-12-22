@@ -1,0 +1,656 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "d9e98fdc0686120fac1f2540b1e45dca83a8f6595291997c2cc0a2ee49334df7",
+  "excludePatterns": [
+    "pacman/**",
+    "capturetheflag/**"
+  ],
+  "excludeAnalysisData": true,
+  "files": [
+    {
+      "path": "WATCHDOG.yml",
+      "language": "yaml",
+      "sizeLines": 4,
+      "fileCategory": "config"
+    },
+    {
+      "path": "build.gradle.kts",
+      "language": "kotlin",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    },
+    {
+      "path": "com/github/vanes430/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 747,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "eventcore/build.gradle.kts",
+      "language": "kotlin",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarColor.java",
+      "language": "java",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/BossBarManager.java",
+      "language": "java",
+      "sizeLines": 225,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationProgress.java",
+      "language": "java",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ChunkGenerationService.java",
+      "language": "java",
+      "sizeLines": 125,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandArguments.java",
+      "language": "java",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/CommandManager.java",
+      "language": "java",
+      "sizeLines": 296,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ConfigService.java",
+      "language": "java",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EssentialsSpawnService.java",
+      "language": "java",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventBossBar.java",
+      "language": "java",
+      "sizeLines": 77,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventChunkGenerationListener.java",
+      "language": "java",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandContext.java",
+      "language": "java",
+      "sizeLines": 143,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandExecutor.java",
+      "language": "java",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCommandSuggestionProvider.java",
+      "language": "java",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "language": "java",
+      "sizeLines": 682,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlayerListener.java",
+      "language": "java",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCorePlugin.java",
+      "language": "java",
+      "sizeLines": 416,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCountdownReadyCheck.java",
+      "language": "java",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventHelpCommandService.java",
+      "language": "java",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventMinigame.java",
+      "language": "java",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+      "language": "java",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventResetHandler.java",
+      "language": "java",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartHandler.java",
+      "language": "java",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventStartedHandler.java",
+      "language": "java",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/EventSubcommand.java",
+      "language": "java",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/InternalPlaceholderService.java",
+      "language": "java",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/LocationQueueService.java",
+      "language": "java",
+      "sizeLines": 233,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/MessageFile.java",
+      "language": "java",
+      "sizeLines": 218,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/MessageManager.java",
+      "language": "java",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/MiniMessageService.java",
+      "language": "java",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/PlaceholderService.java",
+      "language": "java",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/RegistrationManager.java",
+      "language": "java",
+      "sizeLines": 457,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/ScoreboardManager.java",
+      "language": "java",
+      "sizeLines": 273,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/SpawnCheckListener.java",
+      "language": "java",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/TimeService.java",
+      "language": "java",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/TitleManager.java",
+      "language": "java",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerRecord.java",
+      "language": "java",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WinnerService.java",
+      "language": "java",
+      "sizeLines": 144,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldEditManager.java",
+      "language": "java",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldKind.java",
+      "language": "java",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/java/com/github/vanes430/eventcore/WorldManager.java",
+      "language": "java",
+      "sizeLines": 224,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/resources/command-messages.yml",
+      "language": "yaml",
+      "sizeLines": 11,
+      "fileCategory": "config"
+    },
+    {
+      "path": "eventcore/src/main/resources/config.yml",
+      "language": "yaml",
+      "sizeLines": 25,
+      "fileCategory": "config"
+    },
+    {
+      "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/noise_settings/flat_forest.json",
+      "language": "json",
+      "sizeLines": 2415,
+      "fileCategory": "config"
+    },
+    {
+      "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/eventcore/worldgen/world_preset/flat_forest.json",
+      "language": "json",
+      "sizeLines": 35,
+      "fileCategory": "config"
+    },
+    {
+      "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/data/minecraft/tags/worldgen/biome/has_structure/village_plains.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": "eventcore/src/main/resources/datapacks/eventcore_flat_forest/pack.mcmeta",
+      "language": "mcmeta",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eventcore/src/main/resources/messages.yml",
+      "language": "yaml",
+      "sizeLines": 53,
+      "fileCategory": "config"
+    },
+    {
+      "path": "eventcore/src/main/resources/plugin.yml",
+      "language": "yaml",
+      "sizeLines": 7,
+      "fileCategory": "config"
+    },
+    {
+      "path": "gradle.properties",
+      "language": "properties",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "language": "toml",
+      "sizeLines": 25,
+      "fileCategory": "config"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "language": "jar",
+      "sizeLines": 184,
+      "fileCategory": "code"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "language": "properties",
+      "sizeLines": 9,
+      "fileCategory": "config"
+    },
+    {
+      "path": "gradlew",
+      "language": "unknown",
+      "sizeLines": 248,
+      "fileCategory": "code"
+    },
+    {
+      "path": "gradlew.bat",
+      "language": "batch",
+      "sizeLines": 112,
+      "fileCategory": "script"
+    },
+    {
+      "path": "pvpbattleground/build.gradle.kts",
+      "language": "kotlin",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattleGroundPlugin.java",
+      "language": "java",
+      "sizeLines": 361,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "language": "java",
+      "sizeLines": 137,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundAudienceService.java",
+      "language": "java",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "language": "java",
+      "sizeLines": 806,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundFireworkService.java",
+      "language": "java",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundListener.java",
+      "language": "java",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundParticipantRegistry.java",
+      "language": "java",
+      "sizeLines": 297,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+      "language": "java",
+      "sizeLines": 350,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSession.java",
+      "language": "java",
+      "sizeLines": 660,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSettings.java",
+      "language": "java",
+      "sizeLines": 407,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundSpectatorCommandService.java",
+      "language": "java",
+      "sizeLines": 135,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABBossBar.java",
+      "language": "java",
+      "sizeLines": 292,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABScoreboardService.java",
+      "language": "java",
+      "sizeLines": 232,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTABService.java",
+      "language": "java",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeam.java",
+      "language": "java",
+      "sizeLines": 111,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamCommandService.java",
+      "language": "java",
+      "sizeLines": 229,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundTeamService.java",
+      "language": "java",
+      "sizeLines": 289,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pvpbattleground/src/main/resources/config.yml",
+      "language": "yaml",
+      "sizeLines": 166,
+      "fileCategory": "config"
+    },
+    {
+      "path": "pvpbattleground/src/main/resources/messages.yml",
+      "language": "yaml",
+      "sizeLines": 128,
+      "fileCategory": "config"
+    },
+    {
+      "path": "pvpbattleground/src/main/resources/plugin.yml",
+      "language": "yaml",
+      "sizeLines": 8,
+      "fileCategory": "config"
+    },
+    {
+      "path": "risinglava/build.gradle.kts",
+      "language": "kotlin",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "language": "java",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaAudienceService.java",
+      "language": "java",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "language": "java",
+      "sizeLines": 391,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaFireworkService.java",
+      "language": "java",
+      "sizeLines": 114,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaHazardService.java",
+      "language": "java",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+      "language": "java",
+      "sizeLines": 223,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaListener.java",
+      "language": "java",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaParticipantRegistry.java",
+      "language": "java",
+      "sizeLines": 239,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhase2BossBars.java",
+      "language": "java",
+      "sizeLines": 170,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPhaseController.java",
+      "language": "java",
+      "sizeLines": 483,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaPlugin.java",
+      "language": "java",
+      "sizeLines": 247,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+      "language": "java",
+      "sizeLines": 385,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java",
+      "language": "java",
+      "sizeLines": 288,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSession.java",
+      "language": "java",
+      "sizeLines": 433,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaSettings.java",
+      "language": "java",
+      "sizeLines": 476,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABBossBar.java",
+      "language": "java",
+      "sizeLines": 313,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABScoreboardService.java",
+      "language": "java",
+      "sizeLines": 225,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaTABService.java",
+      "language": "java",
+      "sizeLines": 198,
+      "fileCategory": "code"
+    },
+    {
+      "path": "risinglava/src/main/resources/config.yml",
+      "language": "yaml",
+      "sizeLines": 191,
+      "fileCategory": "config"
+    },
+    {
+      "path": "risinglava/src/main/resources/messages.yml",
+      "language": "yaml",
+      "sizeLines": 98,
+      "fileCategory": "config"
+    },
+    {
+      "path": "risinglava/src/main/resources/plugin.yml",
+      "language": "yaml",
+      "sizeLines": 8,
+      "fileCategory": "config"
+    },
+    {
+      "path": "serverctl.py",
+      "language": "python",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "language": "kotlin",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 103,
+  "filteredByIgnore": 23,
+  "estimatedComplexity": "moderate",
+  "failures": [],
+  "stats": {
+    "filesScanned": 103,
+    "byCategory": {
+      "config": 17,
+      "code": 84,
+      "docs": 1,
+      "script": 1
+    },
+    "byLanguage": {
+      "yaml": 11,
+      "kotlin": 5,
+      "markdown": 1,
+      "java": 75,
+      "json": 3,
+      "mcmeta": 1,
+      "properties": 2,
+      "toml": 1,
+      "jar": 1,
+      "unknown": 1,
+      "batch": 1,
+      "python": 1
+    }
+  }
+}

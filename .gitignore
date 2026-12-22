@@ -1,0 +1,21 @@
+# Credentials & local ops scripts (NEVER commit)
+serverctl.py
+*.key
+.env
+.env.*
+
+# Build outputs
+.gradle/
+build/
+**/build/
+dist/
+*.jar
+*.class
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+__pycache__/
+*.pyc

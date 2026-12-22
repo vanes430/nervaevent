@@ -1,0 +1,193 @@
+# RisingLava configuration.
+# Copied to plugins/RisingLava/config.yml on first run.
+
+# World used for the rising lava game.
+world:
+  name: "risinglava"
+
+# Minimum registered players that must be online to start the event.
+minimum-players: 3
+
+# Starter kit given to every registered player right before teleport
+# (the player's inventory is cleared first).
+starter-kit:
+  items:
+    - material: "OAK_PLANKS"
+      amount: 64
+    - material: "BREAD"
+      amount: 64
+    - material: "WOODEN_SWORD"
+      amount: 1
+    - material: "WOODEN_PICKAXE"
+      amount: 1
+    - material: "WOODEN_AXE"
+      amount: 1
+    - material: "WOODEN_SHOVEL"
+      amount: 1
+
+# Registration boss bar color (BossBarColor: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE).
+registration:
+  bossbar-color: "YELLOW"
+
+# Boss bar colors (BossBarColor: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE).
+# phase1-color: Bar 1 (hitung mundur Fase 1).
+# phase2-color: Bar 2 (indikator statis "Fase 2 sedang berjalan").
+# Bar 3 (hitung mundur lava) selalu RED dan Bar 4 (hitung mundur border)
+# selalu YELLOW.
+bossbar:
+  phase1-color: "YELLOW"
+  phase2-color: "RED"
+
+# Sidebar scoreboard (right side).
+# EventCore standalone placeholders (no PlaceholderAPI needed):
+#   %eventcore_time_wib%    → current Asia/Jakarta time, e.g. "Sabtu, 14:05:09"
+#   %eventcore_player_name% → player name
+scoreboard:
+  title: "<gold><bold>RisingLava"
+  lines:
+    - "<gold>RisingLava"
+    - "<white>%eventcore_time_wib%"
+
+# Game lifecycle (seconds).
+# stage-seconds: durasi tiap hitung mundur di Fase 2 — Bar 3 (lava) dan Bar 4
+# (border) bergantian tiap stage-seconds; saat hitung mundur selesai langkah
+# elemen dijalankan lalu bar-nya disembunyikan dan bar berikutnya muncul.
+game:
+  phase1-seconds: 300
+  transition-seconds: 5
+  stage-seconds: 10
+  respawn-countdown-seconds: 3
+  respawn-invulnerability-seconds: 3
+
+# Arena (random center + world border).
+arena:
+  center-min: 2000
+  center-max: 3000
+  radius: 300
+  border-initial-size: 600
+  border-final-size: 100
+  # Total durasi penyusutan border: 30 langkah yang bergantian dengan lava —
+  # tiap langkah border berjarak 2×stage-seconds → 30 × 20s = 600s.
+  border-shrink-seconds: 600
+  border-warning-distance: 5
+  border-warning-time-seconds: 15
+
+# Rising lava (FAWE //set lava, square arena, all blocks replaced).
+# Mulai di (Y kolam aman terendah - start-offset-below-pool) dan naik dalam
+# 30 langkah sama besar selama rise-seconds (600s = 30 × 2 × stage-seconds),
+# bergantian dengan langkah border (satu langkah tiap stage-seconds).
+lava:
+  rise-seconds: 600
+  max-y: 200
+  start-offset-below-pool: 3
+  damage: 10.0
+  damage-interval-ticks: 20
+  # Sudden death setelah semua langkah lava & border Fase 2 selesai:
+  # lava tetap naik 1 blok tiap stage-seconds sampai batas atas dunia,
+  # dan game diakhiri setelah grace-seconds dengan peringkat pemain yang
+  # masih hidup.
+  sudden-death:
+    enabled: true
+    grace-seconds: 30
+
+# World border damage (outside the border).
+border:
+  damage: 10.0
+  damage-interval-ticks: 20
+
+# Haste buff (duration 1 minute, renewed every 40 seconds; no Speed buff).
+buffs:
+  haste-amplifier: 1
+  haste-duration-ticks: 1200
+  haste-renew-ticks: 800
+
+# Furnace speed (normal furnace only).
+furnace:
+  total-cook-time-ticks: 20
+
+# Pesta kembang api di lobi saat game selesai dengan pemenang.
+fireworks:
+  enabled: true
+  # Durasi pesta kembang api (detik). 30 detik = 600 tick.
+  duration-seconds: 30
+  # Jeda antar peluncuran kembang api (tick). 15 tick = 0,75 detik.
+  interval-ticks: 15
+  # Jumlah kembang api yang diluncurkan tiap jeda.
+  count-per-spawn: 2
+  # Radius acak (blok) di sekitar lokasi spawn lobi.
+  radius: 6.0
+  # Kekuatan luncur kembang api (1-2; makin besar makin tinggi).
+  min-power: 1
+  max-power: 2
+
+# Tampilan Juara 1/2/3 di action bar (bawah layar) setelah event selesai.
+winner-display:
+  enabled: true
+  # Durasi tampilan (detik). 30 detik = sama dengan pesta kembang api.
+  duration-seconds: 30
+  # Jeda pengiriman ulang action bar (tick). 20 tick = 1 detik.
+  interval-ticks: 20
+
+# Sound effects for game events (Bukkit Sound enum names).
+# Semua suara diputar ke peserta yang online dengan volume 1.0 dan pitch 1.0.
+sounds:
+  # Fase 1 dimulai.
+  phase1-start: "ENTITY_PLAYER_LEVELUP"
+  # Peringatan 60 detik tersisa di Fase 1.
+  phase1-warning: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  # Hitung mundur 5..1 detik sebelum Fase 2.
+  phase1-countdown: "UI_BUTTON_CLICK"
+  # Fase 2 dimulai.
+  phase2-start: "BLOCK_PORTAL_TRAVEL"
+  # Hitung mundur lava (Bar 3) tiap langkah.
+  lava-countdown: "BLOCK_FIRE_AMBIENT"
+  # Lava naik satu langkah.
+  lava-rise: "ENTITY_GENERIC_EXPLODE"
+  # Hitung mundur border (Bar 4) tiap langkah.
+  border-countdown: "BLOCK_NOTE_BLOCK_BASS"
+  # Border menyusut satu langkah.
+  border-shrink: "BLOCK_ANVIL_LAND"
+  # Pemain tereliminasi.
+  eliminated: "ENTITY_PLAYER_DEATH"
+  # Pemain dihidupkan kembali (revive).
+  revived: "ITEM_TOTEM_USE"
+  # Game selesai — ada pemenang.
+  win: "UI_TOAST_CHALLENGE_COMPLETE"
+  # Game gagal — semua pemain tereliminasi.
+  lose: "ENTITY_WITHER_DEATH"
+
+# Efek visual kosmetik/informasional (tidak mengubah mekanik permainan).
+# Semua partikel hanya dimunculkan dalam radius ~32 blok dari peserta online.
+effects:
+  # Partikel api/lava di permukaan lava dan abu di tepi border (Fase 2).
+  ambient-particles: true
+  # Partikel END_ROD di sepanjang garis border (Fase 2).
+  border-particles: true
+  # Pengali jumlah partikel (0 = tidak ada partikel; 1 = default; 2 = dua kali lipat).
+  particle-density: 1.0
+  # Efek eliminasi dramatis: petir kosmetik, ledakan, cincin SOUL, dan mual singkat.
+  elimination-effects: true
+  # Pesan kill feed saat pemain tereliminasi (pemain/lava/border).
+  killfeed: true
+  # Angka damage melayang (TextDisplay) saat terkena damage lava/border.
+  damage-numbers: true
+  # Refresh scoreboard langsung setiap 1 detik (kill, perkiraan waktu lava/border).
+  live-scoreboard: true
+  # Badai dan guntur selama Fase 2 (otomatis berhenti saat Fase 2 selesai).
+  # Dinonaktifkan secara default agar cuaca selalu cerah (lock pagi + cerah).
+  storm: false
+  # Kabut redup (efek DARKNESS) untuk pemain hidup selama Fase 2.
+  fog: false
+
+# Integrasi plugin TAB (opsional). Bila plugin TAB tidak terpasang, semua
+# pengaturan di bawah dilewati otomatis dan papan skor/bossbar Bukkit tetap
+# dipakai. Untuk memakai TAB scoreboard/bossbar, aktifkan juga
+# plugins/TAB/config.yml → scoreboard.enabled dan bossbar.enabled.
+tab:
+  enabled: true
+  # Pakai TAB-API untuk sidebar scoreboard bila fitur scoreboard TAB aktif.
+  # Bila tidak tersedia, otomatis fallback ke scoreboard Bukkit (EventCore).
+  scoreboard-enabled: true
+  # Pakai TAB-API untuk bossbar bila fitur bossbar TAB aktif.
+  # Bila tidak tersedia, otomatis fallback ke bossbar Bukkit (EventCore).
+  bossbar-enabled: true

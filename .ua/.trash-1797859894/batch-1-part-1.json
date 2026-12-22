@@ -1,0 +1,1847 @@
+{
+  "nodes": [
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "file",
+      "name": "EventCore.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "summary": "Fasad statis utama yang menjadi satu-satunya permukaan API untuk plugin game: mendelegasikan parsing MiniMessage, konfigurasi, pesan, manajemen dunia, WorldEdit, boss bar, placeholder, scoreboard, judul, waktu, perintah, registrasi event, chunk generation, antrean lokasi, dan pencatatan pemenang ke layanan internal eventcore.",
+      "tags": [
+        "entry-point",
+        "facade",
+        "api-surface",
+        "service",
+        "static-api"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Kelas final dengan konstruktor privat dan banyak metode statis; overload dipakai untuk parameter opsional."
+    },
+    {
+      "id": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+      "type": "file",
+      "name": "EventPlaceholderExpansion.java",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+      "summary": "Antarmuka ekspansi PlaceholderAPI kustom yang diimplementasikan plugin game agar tidak berinteraksi langsung dengan PlaceholderAPI; EventCore membungkusnya menjadi PlaceholderExpansion nyata.",
+      "tags": [
+        "type-definition",
+        "interface",
+        "placeholder",
+        "api-surface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "type": "file",
+      "name": "PvPBattlegroundArenaService.java",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "summary": "Menyiapkan dunia arena PvPBattleground: pengaturan difficulty, PvP, gamerule, border yang menyusut bertahap, lokasi lobi, serta pencarian lokasi spawn/respawn aman dan penyebaran spawn tim.",
+      "tags": [
+        "service",
+        "arena",
+        "world-border",
+        "spawn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "type": "file",
+      "name": "PvPBattlegroundCombatService.java",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "summary": "Menangani pertempuran dan siklus hidup pemain PvPBattleground: mematikan friendly fire, damage border, kematian, gelombang respawn, auto-revive, eliminasi tim, dan mode spectate.",
+      "tags": [
+        "service",
+        "combat",
+        "event-handler",
+        "respawn",
+        "spectate"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+      "type": "file",
+      "name": "PvPBattlegroundScoreboardService.java",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+      "summary": "Mengelola scoreboard sidebar dan tab PvPBattleground di atas EventCore, termasuk ekspansi placeholder baris tim, penghitung kill, pembaruan placeholder, dan refresh berkala.",
+      "tags": [
+        "service",
+        "scoreboard",
+        "placeholder",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "type": "file",
+      "name": "RisingLavaArenaService.java",
+      "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "summary": "Menyiapkan dunia arena RisingLava: difficulty, PvP, gamerule, border awal dan penyusutan bertahap, serta lokasi lobi dari spawn Essentials.",
+      "tags": [
+        "service",
+        "arena",
+        "world-border",
+        "spawn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "type": "file",
+      "name": "RisingLavaEffectsService.java",
+      "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "summary": "Menyediakan efek visual kosmetik RisingLava: partikel ambien dan border Fase 2, efek eliminasi, angka damage TextDisplay, badai, dan kabut, semuanya dibatasi radius pandang peserta.",
+      "tags": [
+        "service",
+        "effects",
+        "particles",
+        "visual"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+      "type": "file",
+      "name": "RisingLavaLavaRiser.java",
+      "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+      "summary": "Mengatur kenaikan lava bertahap per lapisan melalui FAWE //set dengan antrean langkah, watchdog timeout fill, dan mode sudden death hingga batas ketinggian dunia.",
+      "tags": [
+        "service",
+        "lava",
+        "worldedit",
+        "async"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+      "type": "file",
+      "name": "RisingLavaRespawnService.java",
+      "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+      "summary": "Menangani kematian, respawn dengan countdown, revive, eliminasi, penyebab kematian, dan masa kebal damage pemain RisingLava.",
+      "tags": [
+        "service",
+        "respawn",
+        "elimination",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java",
+      "type": "file",
+      "name": "RisingLavaScoreboardService.java",
+      "filePath": "risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java",
+      "summary": "Mengelola scoreboard game RisingLava melalui EventCore: placeholder tim dan kill, estimasi waktu lava dan border, serta refresh berkala.",
+      "tags": [
+        "service",
+        "scoreboard",
+        "placeholder",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:EventCore",
+      "type": "class",
+      "name": "EventCore",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        49,
+        682
+      ],
+      "summary": "Fasad statis utama yang menjadi satu-satunya permukaan API untuk plugin game: mendelegasikan parsing MiniMessage, konfigurasi, pesan, manajemen dunia, WorldEdit, boss bar, placeholder, scoreboard, judul, waktu, perintah, registrasi event, chunk generation, antrean lokasi, dan pencatatan pemenang ke layanan internal eventcore.",
+      "tags": [
+        "class",
+        "entry-point",
+        "facade",
+        "api-surface",
+        "service"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "function",
+      "name": "getPlugin",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        54,
+        60
+      ],
+      "summary": "Mengambil instance EventCorePlugin dan melempar IllegalStateException bila EventCore belum aktif.",
+      "tags": [
+        "method",
+        "utility",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showCountdownBossBar",
+      "type": "function",
+      "name": "showCountdownBossBar",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        284,
+        291
+      ],
+      "summary": "Menampilkan boss bar hitung mundur untuk daftar pemain tertentu melalui BossBarManager.",
+      "tags": [
+        "method",
+        "bossbar",
+        "countdown"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showScoreboard",
+      "type": "function",
+      "name": "showScoreboard",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        356,
+        361
+      ],
+      "summary": "Menampilkan scoreboard sidebar dengan placeholder kustom melalui ScoreboardManager.",
+      "tags": [
+        "method",
+        "scoreboard",
+        "delegation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:startChunkGeneration",
+      "type": "function",
+      "name": "startChunkGeneration",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        407,
+        413
+      ],
+      "summary": "Memulai pra-generasi chunk Chunky untuk bentuk dan pola tertentu melalui ChunkGenerationService.",
+      "tags": [
+        "method",
+        "chunk-generation",
+        "delegation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:startLocationQueue",
+      "type": "function",
+      "name": "startLocationQueue",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        448,
+        456
+      ],
+      "summary": "Memulai antrean lokasi acak siap pakai dengan parameter area dan jumlah pemain/tim melalui LocationQueueService.",
+      "tags": [
+        "method",
+        "location-queue",
+        "delegation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:recordWinner",
+      "type": "function",
+      "name": "recordWinner",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        562,
+        569
+      ],
+      "summary": "Mencatat pemenang event beserta penempatan ke WinnerService (winners.yml).",
+      "tags": [
+        "method",
+        "winner",
+        "persistence"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showTitle",
+      "type": "function",
+      "name": "showTitle",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        593,
+        598
+      ],
+      "summary": "Menampilkan judul dan subjudul berisi placeholder ke pemain melalui TitleManager.",
+      "tags": [
+        "method",
+        "title",
+        "delegation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:registerCommand",
+      "type": "function",
+      "name": "registerCommand",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "lineRange": [
+        637,
+        646
+      ],
+      "summary": "Mendaftarkan perintah Brigadier ke CommandManager dengan alias, izin, eksekutor, dan penyedia saran atau subperintah.",
+      "tags": [
+        "method",
+        "command",
+        "delegation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java:EventPlaceholderExpansion",
+      "type": "class",
+      "name": "EventPlaceholderExpansion",
+      "filePath": "eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+      "lineRange": [
+        14,
+        38
+      ],
+      "summary": "Antarmuka ekspansi PlaceholderAPI kustom yang diimplementasikan plugin game agar tidak berinteraksi langsung dengan PlaceholderAPI; EventCore membungkusnya menjadi PlaceholderExpansion nyata.",
+      "tags": [
+        "class",
+        "type-definition",
+        "interface",
+        "placeholder",
+        "api-surface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:PvPBattlegroundArenaService",
+      "type": "class",
+      "name": "PvPBattlegroundArenaService",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "lineRange": [
+        16,
+        137
+      ],
+      "summary": "Menyiapkan dunia arena PvPBattleground: pengaturan difficulty, PvP, gamerule, border yang menyusut bertahap, lokasi lobi, serta pencarian lokasi spawn/respawn aman dan penyebaran spawn tim.",
+      "tags": [
+        "class",
+        "service",
+        "arena",
+        "world-border",
+        "spawn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:configureArenaWorld",
+      "type": "function",
+      "name": "configureArenaWorld",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "lineRange": [
+        31,
+        45
+      ],
+      "summary": "Menerapkan difficulty NORMAL, PvP, gamerule, serta pusat dan ukuran awal world border arena.",
+      "tags": [
+        "method",
+        "arena",
+        "world-border"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:stepBorderShrink",
+      "type": "function",
+      "name": "stepBorderShrink",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "lineRange": [
+        53,
+        60
+      ],
+      "summary": "Mengatur ukuran border secara linear untuk langkah penyusutan tertentu hingga ukuran final.",
+      "tags": [
+        "method",
+        "world-border",
+        "shrink"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:getLobbyLocation",
+      "type": "function",
+      "name": "getLobbyLocation",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "lineRange": [
+        68,
+        75
+      ],
+      "summary": "Mengembalikan spawn Essentials atau jatuh ke spawn dunia utama bila tidak tersedia.",
+      "tags": [
+        "method",
+        "lobby",
+        "spawn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:findSafeLocation",
+      "type": "function",
+      "name": "findSafeLocation",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "lineRange": [
+        81,
+        108
+      ],
+      "summary": "Mencari titik aman di dalam border pada ketinggian tertinggi, mencoba lokasi pilihan lalu kandidat acak.",
+      "tags": [
+        "method",
+        "spawn",
+        "safety"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:spreadTeamSpawnLocation",
+      "type": "function",
+      "name": "spreadTeamSpawnLocation",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "lineRange": [
+        111,
+        131
+      ],
+      "summary": "Menyebar lokasi spawn anggota tim di sekitar spawn tim dengan offset tetap dan validasi border.",
+      "tags": [
+        "method",
+        "spawn",
+        "team"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:PvPBattlegroundCombatService",
+      "type": "class",
+      "name": "PvPBattlegroundCombatService",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        31,
+        806
+      ],
+      "summary": "Menangani pertempuran dan siklus hidup pemain PvPBattleground: mematikan friendly fire, damage border, kematian, gelombang respawn, auto-revive, eliminasi tim, dan mode spectate.",
+      "tags": [
+        "class",
+        "service",
+        "combat",
+        "event-handler",
+        "respawn"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:reset",
+      "type": "function",
+      "name": "reset",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        49,
+        56
+      ],
+      "summary": "Mengosongkan seluruh pelacak kematian, damage, kebal, dan spectate saat sesi direset.",
+      "tags": [
+        "method",
+        "state",
+        "reset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:start",
+      "type": "function",
+      "name": "start",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        59,
+        71
+      ],
+      "summary": "Menjadwalkan task berkala damage border dan pembaruan spectate sesuai pengaturan sesi.",
+      "tags": [
+        "method",
+        "scheduler",
+        "border"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:stop",
+      "type": "function",
+      "name": "stop",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        73,
+        91
+      ],
+      "summary": "Membatalkan task, mengembalikan target spectate pemain, dan menghentikan gelombang respawn.",
+      "tags": [
+        "method",
+        "cleanup",
+        "scheduler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:teleportIntoArena",
+      "type": "function",
+      "name": "teleportIntoArena",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        98,
+        129
+      ],
+      "summary": "Menteleportasikan pemain ke arena secara asinkron lalu menyiapkan pemain atau mengeliminasi bila gagal.",
+      "tags": [
+        "method",
+        "teleport",
+        "async"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:prepareAlivePlayer",
+      "type": "function",
+      "name": "prepareAlivePlayer",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        132,
+        139
+      ],
+      "summary": "Mengatur ulang mode, health, makanan, api, dan jarak jatuh pemain serta memberi starter kit.",
+      "tags": [
+        "method",
+        "player-setup",
+        "heal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleEntityDamage",
+      "type": "function",
+      "name": "handleEntityDamage",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        141,
+        173
+      ],
+      "summary": "Membatalkan damage di luar sesi/arena, saat kebal, atau dari penyebab yang tidak diizinkan, serta mencatat penyebab kematian.",
+      "tags": [
+        "method",
+        "event-handler",
+        "damage"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleFriendlyFire",
+      "type": "function",
+      "name": "handleFriendlyFire",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        176,
+        199
+      ],
+      "summary": "Membatalkan damage antaranggota tim yang sama melalui pengecekan TeamService.",
+      "tags": [
+        "method",
+        "event-handler",
+        "friendly-fire"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerDeath",
+      "type": "function",
+      "name": "handlePlayerDeath",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        201,
+        250
+      ],
+      "summary": "Mencatat kematian, kill, dan penyebab; memicu eliminasi tim atau gelombang respawn sesuai pengaturan revive.",
+      "tags": [
+        "method",
+        "event-handler",
+        "death"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerRespawn",
+      "type": "function",
+      "name": "handlePlayerRespawn",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        252,
+        270
+      ],
+      "summary": "Mengatur lokasi respawn ke spawn tim dan menjadwalkan pemulihan pemain setelah respawn.",
+      "tags": [
+        "method",
+        "event-handler",
+        "respawn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleRespawned",
+      "type": "function",
+      "name": "handleRespawned",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        272,
+        304
+      ],
+      "summary": "Memulihkan status pemain setelah respawn dan memilih antara revive otomatis atau mulai spectate.",
+      "tags": [
+        "method",
+        "respawn",
+        "recovery"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:ensureRespawnWave",
+      "type": "function",
+      "name": "ensureRespawnWave",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        306,
+        339
+      ],
+      "summary": "Menjadwalkan gelombang respawn berkala bila ada pemain yang menunggu respawn.",
+      "tags": [
+        "method",
+        "respawn",
+        "wave"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:cancelRespawnWave",
+      "type": "function",
+      "name": "cancelRespawnWave",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        341,
+        347
+      ],
+      "summary": "Membatalkan task gelombang respawn yang sedang berjalan.",
+      "tags": [
+        "method",
+        "respawn",
+        "wave"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:respawnWave",
+      "type": "function",
+      "name": "respawnWave",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        349,
+        398
+      ],
+      "summary": "Memproses seluruh pemain yang menunggu: memeriksa status tim, memindahkan yang selamat, dan mengeliminasi sisanya.",
+      "tags": [
+        "method",
+        "respawn",
+        "wave"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerQuit",
+      "type": "function",
+      "name": "handlePlayerQuit",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        400,
+        426
+      ],
+      "summary": "Membersihkan scoreboard, boss bar, dan pendaftaran pemain saat pemain keluar dari sesi.",
+      "tags": [
+        "method",
+        "event-handler",
+        "quit"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerJoin",
+      "type": "function",
+      "name": "handlePlayerJoin",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        428,
+        463
+      ],
+      "summary": "Mendaftarkan atau mengembalikan pemain yang bergabung ke sesi berjalan sesuai statusnya.",
+      "tags": [
+        "method",
+        "event-handler",
+        "join"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:applyBorderDamage",
+      "type": "function",
+      "name": "applyBorderDamage",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        466,
+        492
+      ],
+      "summary": "Memberikan damage berkala kepada pemain yang berada di luar border arena.",
+      "tags": [
+        "method",
+        "border",
+        "damage"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateTeam",
+      "type": "function",
+      "name": "eliminateTeam",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        494,
+        520
+      ],
+      "summary": "Mengeliminasi seluruh anggota tim yang tersisa dan mengumumkan gugurnya tim.",
+      "tags": [
+        "method",
+        "team",
+        "elimination"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateParticipantPermanently",
+      "type": "function",
+      "name": "eliminateParticipantPermanently",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        522,
+        544
+      ],
+      "summary": "Mengeluarkan peserta secara permanen dari permainan dan menandainya tereliminasi.",
+      "tags": [
+        "method",
+        "elimination",
+        "participant"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:hasPendingAutoRevive",
+      "type": "function",
+      "name": "hasPendingAutoRevive",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        547,
+        559
+      ],
+      "summary": "Memeriksa apakah tim masih memiliki anggota yang menunggu auto-revive.",
+      "tags": [
+        "method",
+        "revive",
+        "team"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "type": "function",
+      "name": "revivePlayerAutomatically",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        562,
+        595
+      ],
+      "summary": "Menghidupkan kembali pemain secara otomatis di lokasi aman dan memulihkan statusnya.",
+      "tags": [
+        "method",
+        "revive",
+        "respawn"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveAutoReviveLocation",
+      "type": "function",
+      "name": "resolveAutoReviveLocation",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        598,
+        624
+      ],
+      "summary": "Menentukan lokasi aman untuk auto-revive berdasarkan spawn tim dan kondisi arena.",
+      "tags": [
+        "method",
+        "revive",
+        "location"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:beginSpectating",
+      "type": "function",
+      "name": "beginSpectating",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        627,
+        643
+      ],
+      "summary": "Memasukkan pemain tereliminasi ke mode spectate dan memilih target tontonan.",
+      "tags": [
+        "method",
+        "spectate",
+        "elimination"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:updateSpectators",
+      "type": "function",
+      "name": "updateSpectators",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        646,
+        689
+      ],
+      "summary": "Memperbarui target spectate dan action bar untuk semua penonton secara berkala.",
+      "tags": [
+        "method",
+        "spectate",
+        "timer"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:pickRandomAliveTeammate",
+      "type": "function",
+      "name": "pickRandomAliveTeammate",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        691,
+        710
+      ],
+      "summary": "Memilih rekan tim hidup secara acak sebagai target spectate.",
+      "tags": [
+        "method",
+        "spectate",
+        "random"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:isValidSpectateTarget",
+      "type": "function",
+      "name": "isValidSpectateTarget",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        712,
+        727
+      ],
+      "summary": "Memvalidasi apakah target spectate masih hidup, online, dan berada di dunia sesi.",
+      "tags": [
+        "method",
+        "spectate",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:sendSpectateActionBar",
+      "type": "function",
+      "name": "sendSpectateActionBar",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        729,
+        736
+      ],
+      "summary": "Mengirim action bar berisi informasi target tontonan ke penonton.",
+      "tags": [
+        "method",
+        "spectate",
+        "action-bar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:sendSelfLocationActionBar",
+      "type": "function",
+      "name": "sendSelfLocationActionBar",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        738,
+        744
+      ],
+      "summary": "Mengirim action bar koordinat lokasi penonton.",
+      "tags": [
+        "method",
+        "spectate",
+        "action-bar"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:clearSpectate",
+      "type": "function",
+      "name": "clearSpectate",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        746,
+        752
+      ],
+      "summary": "Melepas target spectate dan mengembalikan mode permainan pemain.",
+      "tags": [
+        "method",
+        "spectate",
+        "cleanup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:markInvulnerable",
+      "type": "function",
+      "name": "markInvulnerable",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        754,
+        761
+      ],
+      "summary": "Menandai pemain kebal damage selama durasi tertentu.",
+      "tags": [
+        "method",
+        "invulnerability",
+        "timer"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:isInvulnerable",
+      "type": "function",
+      "name": "isInvulnerable",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        763,
+        773
+      ],
+      "summary": "Memeriksa apakah pemain masih dalam masa kebal damage.",
+      "tags": [
+        "method",
+        "invulnerability",
+        "check"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveAttacker",
+      "type": "function",
+      "name": "resolveAttacker",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        779,
+        788
+      ],
+      "summary": "Menelusuri pelaku damage dari proyektil ke pemiliknya.",
+      "tags": [
+        "method",
+        "damage",
+        "attribution"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:mapDamageCause",
+      "type": "function",
+      "name": "mapDamageCause",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        790,
+        796
+      ],
+      "summary": "Memetakan DamageCause Bukkit ke enum DeathCause internal.",
+      "tags": [
+        "method",
+        "damage",
+        "mapping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveDeathCause",
+      "type": "function",
+      "name": "resolveDeathCause",
+      "filePath": "pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "lineRange": [
+        798,
+        805
+      ],
+      "summary": "Menentukan penyebab kematian pemain dari catatan damage terakhir.",
+      "tags": [
+        "method",
+        "death",
+        "cause"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:EventCore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showTitle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:startChunkGeneration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showCountdownBossBar",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:recordWinner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:registerCommand",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:startLocationQueue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showScoreboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+      "target": "class:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java:EventPlaceholderExpansion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "target": "class:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:PvPBattlegroundArenaService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:spreadTeamSpawnLocation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:stepBorderShrink",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:getLobbyLocation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:configureArenaWorld",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:findSafeLocation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerRespawn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleEntityDamage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleFriendlyFire",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerQuit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerJoin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerDeath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "target": "class:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java:RisingLavaArenaService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java:getLobbyLocation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java:configureArenaWorld",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java:stepBorderShrink",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "target": "class:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java:RisingLavaEffectsService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java:stop",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java:playEliminationEffects",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java:startPhase2Effects",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java:applyEliminationNausea",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java:showDamageNumber",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+      "target": "class:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java:RisingLavaLavaRiser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java:stepLava",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java:stepLavaSuddenDeath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java:handlePlayerRespawn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+      "target": "function:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java:handlePlayerDeath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventPlaceholderExpansion.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaArenaService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaEffectsService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaLavaRiser.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaRespawnService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:risinglava/src/main/java/com/github/vanes430/risinglava/RisingLavaScoreboardService.java",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showCountdownBossBar",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showScoreboard",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:startChunkGeneration",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:startLocationQueue",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:recordWinner",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showTitle",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:registerCommand",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:getPlugin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:getLobbyLocation",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:spreadTeamSpawnLocation",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundArenaService.java:findSafeLocation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:stop",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:cancelRespawnWave",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:teleportIntoArena",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateParticipantPermanently",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:teleportIntoArena",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:prepareAlivePlayer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:teleportIntoArena",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:markInvulnerable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleEntityDamage",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:isInvulnerable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleEntityDamage",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:mapDamageCause",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleFriendlyFire",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveAttacker",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerDeath",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveDeathCause",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerDeath",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:hasPendingAutoRevive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerDeath",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateTeam",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerDeath",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:ensureRespawnWave",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerRespawn",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleRespawned",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleRespawned",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handleRespawned",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:beginSpectating",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:respawnWave",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:clearSpectate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:respawnWave",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateParticipantPermanently",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:respawnWave",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:prepareAlivePlayer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:respawnWave",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:markInvulnerable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:respawnWave",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showTitle",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerQuit",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:clearSpectate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerQuit",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateTeam",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:handlePlayerJoin",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:beginSpectating",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:applyBorderDamage",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:isInvulnerable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateTeam",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:clearSpectate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateParticipantPermanently",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:clearSpectate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateParticipantPermanently",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateTeam",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:clearSpectate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:cancelRespawnWave",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveAutoReviveLocation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:eliminateParticipantPermanently",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:prepareAlivePlayer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:markInvulnerable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:revivePlayerAutomatically",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showTitle",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveAutoReviveLocation",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:pickRandomAliveTeammate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:beginSpectating",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:pickRandomAliveTeammate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:beginSpectating",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:sendSpectateActionBar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:beginSpectating",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:sendSelfLocationActionBar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:updateSpectators",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:isValidSpectateTarget",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:updateSpectators",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:pickRandomAliveTeammate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:updateSpectators",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:sendSpectateActionBar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:updateSpectators",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:sendSelfLocationActionBar",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:resolveDeathCause",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundCombatService.java:mapDamageCause",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:teamLine",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:escapeMiniMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:start",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:pushPlaceholders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:stop",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:showScoreboard",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:placeholders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:showScoreboard",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:showScoreboard",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:showScoreboard",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabLines",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:showScoreboard",
+      "target": "function:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java:showScoreboard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:showScoreboard",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:scoreboardLineKeys",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:removeScoreboard",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:updateScoreboards",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:placeholders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:updateScoreboards",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:updateScoreboards",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:updateScoreboards",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabLines",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:updateScoreboards",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:showScoreboard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:pushPlaceholders",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:placeholders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:pushPlaceholders",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:pushPlaceholders",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:pushPlaceholders",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabLines",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabText",
+      "target": "file:eventcore/src/main/java/com/github/vanes430/eventcore/EventCore.java",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabText",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:applyPlaceholders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabLines",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:scoreboardLineKeys",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabLines",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:renderTabText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:applyPlaceholders",
+      "target": "function:pvpbattleground/src/main/java/com/github/vanes430/pvpbattleground/PvPBattlegroundScoreboardService.java:escapeMiniMessage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

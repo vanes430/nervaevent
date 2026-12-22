@@ -1,0 +1,11 @@
+# EventCore command framework messages — MiniMessage format.
+# Copied to plugins/EventCore/command-messages.yml on first run.
+# Keys starting with "command." are resolved from this file.
+command:
+  no-permission: "<red>Kamu tidak memiliki izin untuk melakukan itu."
+  player-only: "<red>Perintah ini hanya bisa digunakan oleh pemain."
+  usage: "<yellow>Penggunaan: <white><usage>"
+  unknown-subcommand: "<red>Subcommand tidak dikenal: <white><input>"
+  invalid-number: "<red>Angka tidak valid: <white><input>"
+  player-not-found: "<red>Pemain tidak ditemukan: <white><input>"
+  cooldown: "<yellow>Tunggu <white><time></white> detik lagi sebelum menggunakan perintah ini."

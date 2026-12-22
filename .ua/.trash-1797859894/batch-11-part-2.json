@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "id": "function:serverctl.py:call",
+      "type": "function",
+      "name": "call",
+      "filePath": "serverctl.py",
+      "lineRange": [
+        20,
+        33
+      ],
+      "summary": "Mengirim request POST/GET ke endpoint Client API Pterodactyl menggunakan curl dan mengembalikan respons JSON, keluar bila curl gagal.",
+      "tags": [
+        "http-client",
+        "curl",
+        "api-wrapper"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:serverctl.py:status",
+      "type": "function",
+      "name": "status",
+      "filePath": "serverctl.py",
+      "lineRange": [
+        41,
+        48
+      ],
+      "summary": "Menampilkan status server (state, uptime, memori, CPU, disk) dari endpoint resource Pterodactyl.",
+      "tags": [
+        "cli",
+        "status",
+        "monitoring"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:serverctl.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "serverctl.py",
+      "lineRange": [
+        56,
+        71
+      ],
+      "summary": "Titik masuk CLI yang mem-parse argumen subperintah (start/stop/restart/kill/status/cmd) lalu memanggil fungsi terkait.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "argparse"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:settings.gradle.kts",
+      "type": "file",
+      "name": "settings.gradle.kts",
+      "filePath": "settings.gradle.kts",
+      "summary": "Pengaturan Gradle root yang menamai proyek vanes430-events dan mendaftarkan modul eventcore, risinglava, pacman, capturetheflag, dan pvpbattleground.",
+      "tags": [
+        "build-system",
+        "gradle",
+        "konfigurasi",
+        "multi-modul"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

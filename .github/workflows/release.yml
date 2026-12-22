@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -43,15 +47,18 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_VERSION: ${{ inputs.base_version || '0.1.0' }}
         run: |
-          LAST_BUILD=$(git tag -l "v${BASE_VERSION}-build.*" \
+          git fetch --tags --force
+          LAST_TAG=$(git tag -l "v${BASE_VERSION}-build.*" \
             | sed -E "s/^v${BASE_VERSION//./\\.}-build\.([0-9]+)$/\1/" \
             | sort -n \
             | tail -n 1)
-          if [ -z "$LAST_BUILD" ]; then
-            NEXT_BUILD=1
-          else
-            NEXT_BUILD=$((LAST_BUILD + 1))
-          fi
+          LAST_REL=$(gh release list --limit 100 --json tagName -q '.[].tagName' \
+            | grep -E "^v${BASE_VERSION//./\\.}-build\.[0-9]+$" \
+            | sed -E "s/^v${BASE_VERSION//./\\.}-build\.([0-9]+)$/\1/" \
+            | sort -n \
+            | tail -n 1 || true)
+          LAST_BUILD=$(printf "%s\n%s\n" "${LAST_TAG:-0}" "${LAST_REL:-0}" | sort -n | tail -n 1)
+          NEXT_BUILD=$((LAST_BUILD + 1))
           VERSION="${BASE_VERSION}-build.${NEXT_BUILD}"
           TAG="v${VERSION}"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"

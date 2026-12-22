@@ -12,7 +12,8 @@ dist/
 *.jar
 *.class
 
-# IDE & OS
+# IDE, cache & OS
+.ua/
 .idea/
 *.iml
 .vscode/

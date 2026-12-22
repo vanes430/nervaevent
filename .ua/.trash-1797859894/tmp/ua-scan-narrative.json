@@ -1,6 +1,0 @@
-{
-  "name": "vanes430-events",
-  "description": "Proyek Gradle multi-modul berisi lima plugin Minecraft Paper (eventcore, risinglava, pacman, capturetheflag, dan pvpbattleground) untuk event mini-game, dibangun dengan Java 21 dan berinteraksi dengan Worlds, FastAsyncWorldEdit, PlaceholderAPI, Chunky, TAB, serta Floodgate API.",
-  "languages": ["batch", "jar", "java", "json", "kotlin", "markdown", "mcmeta", "properties", "python", "toml", "unknown", "yaml"],
-  "frameworks": ["Paper API", "Gradle", "Shadow", "FastAsyncWorldEdit", "PlaceholderAPI", "Chunky", "TAB API", "Floodgate API", "Worlds API"]
-}

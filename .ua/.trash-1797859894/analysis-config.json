@@ -1,6 +1,0 @@
-{
-  "mode": "full",
-  "outputLanguage": "id",
-  "exclude": ["pacman/**", "capturetheflag/**"],
-  "review": false
-}

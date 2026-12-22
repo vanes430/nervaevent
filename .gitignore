@@ -11,6 +11,7 @@ build/
 **/build/
 dist/
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.class
 
 # IDE, cache & OS

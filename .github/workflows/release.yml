@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "**.java"
+      - "**.kts"
+      - "**.yml"
   workflow_dispatch:
     inputs:
       base_version:

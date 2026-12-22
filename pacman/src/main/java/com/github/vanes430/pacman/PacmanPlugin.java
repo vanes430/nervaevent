@@ -1,8 +1,8 @@
 package com.github.vanes430.pacman;
 
 import com.github.vanes430.eventcore.EventCore;
-import com.github.vanes430.eventcore.EventMinigame;
-import com.github.vanes430.eventcore.MessageFile;
+import com.github.vanes430.eventcore.registration.EventMinigame;
+import com.github.vanes430.eventcore.config.MessageFile;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 

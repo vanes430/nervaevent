@@ -1,7 +1,7 @@
 package com.github.vanes430.capturetheflag;
 
 import com.github.vanes430.eventcore.EventCore;
-import com.github.vanes430.eventcore.MessageFile;
+import com.github.vanes430.eventcore.config.MessageFile;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 

@@ -1,10 +1,10 @@
 package com.github.vanes430.risinglava;
 
 import com.github.vanes430.eventcore.EventCore;
-import com.github.vanes430.eventcore.EventMinigame;
-import com.github.vanes430.eventcore.EventStarterKitItem;
-import com.github.vanes430.eventcore.MessageFile;
-import com.github.vanes430.eventcore.WorldKind;
+import com.github.vanes430.eventcore.registration.EventMinigame;
+import com.github.vanes430.eventcore.combat.EventStarterKitItem;
+import com.github.vanes430.eventcore.config.MessageFile;
+import com.github.vanes430.eventcore.world.WorldKind;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -15,6 +15,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
+import com.github.vanes430.risinglava.config.RisingLavaSettings;
+import com.github.vanes430.risinglava.arena.RisingLavaArenaService;
+import com.github.vanes430.risinglava.listener.RisingLavaListener;
+import com.github.vanes430.risinglava.session.RisingLavaSession;
 
 /** RisingLava minigame plugin. All server access goes through EventCore. */
 public final class RisingLavaPlugin extends JavaPlugin {
@@ -87,7 +91,7 @@ public final class RisingLavaPlugin extends JavaPlugin {
     }
 
     /** Clear the player's inventory and give the configured starter kit. */
-    void giveStarterKit(final Player player) {
+    public void giveStarterKit(final Player player) {
         List<EventStarterKitItem> items = new ArrayList<>(settings.getStarterKit().size());
         for (RisingLavaSettings.StarterKitItem item : settings.getStarterKit()) {
             items.add(new EventStarterKitItem(item.material(), item.amount()));
@@ -202,7 +206,7 @@ public final class RisingLavaPlugin extends JavaPlugin {
     }
 
     /** Queue key used for the RisingLava location queue. */
-    String getQueueKey() {
+    public String getQueueKey() {
         return EventMinigame.RISINGLAVA.getCommandName();
     }
 

@@ -20,6 +20,35 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import com.github.vanes430.eventcore.ui.BossBarManager;
+import com.github.vanes430.eventcore.world.ChunkGenerationService;
+import com.github.vanes430.eventcore.command.CommandArguments;
+import com.github.vanes430.eventcore.command.CommandManager;
+import com.github.vanes430.eventcore.config.ConfigService;
+import com.github.vanes430.eventcore.world.EssentialsSpawnService;
+import com.github.vanes430.eventcore.command.EventCommandContext;
+import com.github.vanes430.eventcore.listener.EventCorePlayerListener;
+import com.github.vanes430.eventcore.combat.EventDeathReviveService;
+import com.github.vanes430.eventcore.effects.EventEffectsService;
+import com.github.vanes430.eventcore.effects.EventFireworkService;
+import com.github.vanes430.eventcore.command.EventHelpCommandService;
+import com.github.vanes430.eventcore.registration.EventMinigame;
+import com.github.vanes430.eventcore.command.EventSubcommand;
+import com.github.vanes430.eventcore.placeholder.InternalPlaceholderService;
+import com.github.vanes430.eventcore.world.LocationQueueService;
+import com.github.vanes430.eventcore.config.MessageFile;
+import com.github.vanes430.eventcore.config.MessageManager;
+import com.github.vanes430.eventcore.util.MiniMessageService;
+import com.github.vanes430.eventcore.placeholder.PlaceholderService;
+import com.github.vanes430.eventcore.registration.RegistrationManager;
+import com.github.vanes430.eventcore.ui.ScoreboardManager;
+import com.github.vanes430.eventcore.listener.SpawnCheckListener;
+import com.github.vanes430.eventcore.util.TimeService;
+import com.github.vanes430.eventcore.ui.TitleManager;
+import com.github.vanes430.eventcore.winner.WinnerRecord;
+import com.github.vanes430.eventcore.winner.WinnerService;
+import com.github.vanes430.eventcore.world.WorldEditManager;
+import com.github.vanes430.eventcore.world.WorldManager;
 
 /**
  * Bootstrap for the eventcore suite — the "brain" plugin.
@@ -423,83 +452,83 @@ public final class EventCorePlugin extends JavaPlugin {
         return instance;
     }
 
-    MiniMessageService getMiniMessageService() {
+    public MiniMessageService getMiniMessageService() {
         return miniMessageService;
     }
 
-    ConfigService getConfigService() {
+    public ConfigService getConfigService() {
         return configService;
     }
 
-    TimeService getTimeService() {
+    public TimeService getTimeService() {
         return timeService;
     }
 
-    InternalPlaceholderService getInternalPlaceholderService() {
+    public InternalPlaceholderService getInternalPlaceholderService() {
         return internalPlaceholderService;
     }
 
-    MessageManager getMessageManager() {
+    public MessageManager getMessageManager() {
         return messageManager;
     }
 
-    WorldManager getWorldManager() {
+    public WorldManager getWorldManager() {
         return worldManager;
     }
 
-    WorldEditManager getWorldEditManager() {
+    public WorldEditManager getWorldEditManager() {
         return worldEditManager;
     }
 
-    BossBarManager getBossBarManager() {
+    public BossBarManager getBossBarManager() {
         return bossBarManager;
     }
 
-    PlaceholderService getPlaceholderService() {
+    public PlaceholderService getPlaceholderService() {
         return placeholderService;
     }
 
-    ScoreboardManager getScoreboardManager() {
+    public ScoreboardManager getScoreboardManager() {
         return scoreboardManager;
     }
 
-    TitleManager getTitleManager() {
+    public TitleManager getTitleManager() {
         return titleManager;
     }
 
-    CommandManager getCommandManager() {
+    public CommandManager getCommandManager() {
         return commandManager;
     }
 
-    RegistrationManager getRegistrationManager() {
+    public RegistrationManager getRegistrationManager() {
         return registrationManager;
     }
 
-    ChunkGenerationService getChunkGenerationService() {
+    public ChunkGenerationService getChunkGenerationService() {
         return chunkGenerationService;
     }
 
-    LocationQueueService getLocationQueueService() {
+    public LocationQueueService getLocationQueueService() {
         return locationQueueService;
     }
 
-    WinnerService getWinnerService() {
+    public WinnerService getWinnerService() {
         return winnerService;
     }
 
-    EssentialsSpawnService getEssentialsSpawnService() {
+    public EssentialsSpawnService getEssentialsSpawnService() {
         return essentialsSpawnService;
     }
 
-    EventEffectsService getEventEffectsService() {
+    public EventEffectsService getEventEffectsService() {
         return eventEffectsService;
     }
 
-    EventFireworkService getEventFireworkService() {
+    public EventFireworkService getEventFireworkService() {
         return eventFireworkService;
     }
 
-    EventDeathReviveService getEventDeathReviveService() {
+    public EventDeathReviveService getEventDeathReviveService() {
         return eventDeathReviveService;
     }
 }

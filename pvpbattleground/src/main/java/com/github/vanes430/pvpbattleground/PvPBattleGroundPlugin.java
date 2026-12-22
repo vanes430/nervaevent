@@ -1,11 +1,11 @@
 package com.github.vanes430.pvpbattleground;
 
 import com.github.vanes430.eventcore.EventCore;
-import com.github.vanes430.eventcore.EventMinigame;
-import com.github.vanes430.eventcore.EventStarterKitItem;
-import com.github.vanes430.eventcore.EventSubcommand;
-import com.github.vanes430.eventcore.MessageFile;
-import com.github.vanes430.eventcore.WorldKind;
+import com.github.vanes430.eventcore.registration.EventMinigame;
+import com.github.vanes430.eventcore.combat.EventStarterKitItem;
+import com.github.vanes430.eventcore.command.EventSubcommand;
+import com.github.vanes430.eventcore.config.MessageFile;
+import com.github.vanes430.eventcore.world.WorldKind;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -20,6 +20,15 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.github.vanes430.pvpbattleground.arena.PvPBattlegroundArenaService;
+import com.github.vanes430.pvpbattleground.listener.PvPBattlegroundListener;
+import com.github.vanes430.pvpbattleground.ui.PvPBattlegroundScoreboardService;
+import com.github.vanes430.pvpbattleground.session.PvPBattlegroundSession;
+import com.github.vanes430.pvpbattleground.config.PvPBattlegroundSettings;
+import com.github.vanes430.pvpbattleground.spectator.PvPBattlegroundSpectatorCommandService;
+import com.github.vanes430.pvpbattleground.team.PvPBattlegroundTeam;
+import com.github.vanes430.pvpbattleground.team.PvPBattlegroundTeamCommandService;
+import com.github.vanes430.pvpbattleground.team.PvPBattlegroundTeamService;
 
 /** Plugin minigame PvPBattleground. Semua akses server lewat EventCore. */
 public final class PvPBattleGroundPlugin extends JavaPlugin {
@@ -115,7 +124,7 @@ public final class PvPBattleGroundPlugin extends JavaPlugin {
     }
 
     /** Kosongkan inventory lalu berikan starter kit dari config; armor langsung dipakai. */
-    void giveStarterKit(final Player player) {
+    public void giveStarterKit(final Player player) {
         List<EventStarterKitItem> items = new ArrayList<>();
         for (PvPBattlegroundSettings.StarterKitItem item : settings.getStarterKit()) {
             items.add(new EventStarterKitItem(item.material(), item.amount()));
@@ -330,7 +339,7 @@ public final class PvPBattleGroundPlugin extends JavaPlugin {
     }
 
     /** Kunci antrean lokasi EventCore untuk PvPBattleground. */
-    String getQueueKey() {
+    public String getQueueKey() {
         return EventMinigame.PVPBATTLEGROUND.getCommandName();
     }
 

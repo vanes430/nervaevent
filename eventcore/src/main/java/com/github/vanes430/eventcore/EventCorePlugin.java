@@ -328,7 +328,10 @@ public final class EventCorePlugin extends JavaPlugin {
                 List.of(), null, eventSubcommands);
     }
 
-    /** Tampilkan pemenang untuk satu minigame, dikelompokkan per pertandingan. */
+    /** Batas jumlah pertandingan terbaru yang ditampilkan oleh /admineventcore winners. */
+    private static final int WINNERS_RECENT_MATCH_LIMIT = 10;
+
+    /** Tampilkan pemenang untuk satu minigame, dikelompokkan per pertandingan (maksimal 10 pertandingan terbaru). */
     private void sendWinnerList(final EventCommandContext context,
                                 final CommandArguments arguments) {
         String[] args = arguments.getRawArguments();
@@ -355,14 +358,27 @@ public final class EventCorePlugin extends JavaPlugin {
             return;
         }
 
-        context.sendMessage("winners.header", "count", String.valueOf(winners.size()));
         Map<String, List<WinnerRecord>> matchGroups = new LinkedHashMap<>();
         for (WinnerRecord winner : winners) {
             String groupKey = winner.matchId() + "\u0000"
                     + winner.minigame().toLowerCase(Locale.ROOT) + "\u0000" + winner.mode();
             matchGroups.computeIfAbsent(groupKey, ignored -> new ArrayList<>()).add(winner);
         }
-        for (List<WinnerRecord> match : matchGroups.values()) {
+        List<List<WinnerRecord>> allMatches = new ArrayList<>(matchGroups.values());
+        int totalMatches = allMatches.size();
+        int shownMatches = Math.min(totalMatches, WINNERS_RECENT_MATCH_LIMIT);
+        int skippedMatches = totalMatches - shownMatches;
+        List<List<WinnerRecord>> recentMatches = allMatches.subList(skippedMatches, totalMatches);
+
+        context.sendMessage("winners.header", "count", String.valueOf(winners.size()));
+        if (skippedMatches > 0) {
+            Map<String, String> limitPlaceholders = new LinkedHashMap<>();
+            limitPlaceholders.put("shown", String.valueOf(shownMatches));
+            limitPlaceholders.put("total", String.valueOf(totalMatches));
+            limitPlaceholders.put("skipped", String.valueOf(skippedMatches));
+            sendWinnerMessage(context.getSender(), "winners.limited", limitPlaceholders);
+        }
+        for (List<WinnerRecord> match : recentMatches) {
             sendMatchHeader(context.getSender(), match.get(0));
             for (WinnerRecord winner : match) {
                 sendWinnerEntry(context.getSender(), winner);

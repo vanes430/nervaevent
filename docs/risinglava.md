@@ -184,8 +184,8 @@ With defaults there are **30 lava steps** and **30 border steps**, alternating f
 
 - **Lava damage:** `RisingLavaHazardService` runs `applyLavaDamage` every `lava.damage-interval-ticks` (default 20 ticks). Living, non-invulnerable players in lava take `lava.damage` (default **10.0**) with a cooldown of `max(50, damage-interval-ticks × 50)` ms. Vanilla `LAVA` damage events are cancelled and replaced by `damageFromLava`, which records cause `LAVA` and shows a floating damage number. This applies to any lava in the arena world (natural or rising).
 - **Border damage:** `applyBorderDamage` runs every `border.damage-interval-ticks` (default 20 ticks). Living players outside `world.getWorldBorder().isInside(...)` take `border.damage` (default **10.0**) with cause `BORDER` and a floating damage number. Vanilla `WORLD_BORDER` damage events are cancelled.
-- **Invulnerability:** `EventInvulnerabilityTracker` blocks all damage during the spawn/revive window (`game.respawn-invulnerability-seconds`, default 3s).
-- **Haste:** applied on spawn and revive (`buffs.haste-amplifier` 1 = Haste II, `buffs.haste-duration-ticks` 1200, no particles/ambient), renewed every `buffs.haste-renew-ticks` (default 800 ticks) for all living players, and removed on elimination and at lobby finalization.
+- **Invulnerability:** `PlayerBuffService` wraps `EventInvulnerabilityTracker` and blocks all damage during the spawn/revive window (`game.respawn-invulnerability-seconds`, default 3s); `RisingLavaRespawnService` delegates `markInvulnerable` / `isInvulnerable` / `clear` / `clearAll` to it.
+- **Haste:** `PlayerBuffService` applies Haste on spawn and revive (`buffs.haste-amplifier` 1 = Haste II, `buffs.haste-duration-ticks` 1200, no particles/ambient), renews it every `buffs.haste-renew-ticks` (default 800 ticks) for all living players via `startBuffRenewal` / `stopBuffRenewal`, and `RisingLavaRespawnService` removes it on elimination and at lobby finalization.
 - **Furnace speed:** normal furnaces in the arena world smelt in `furnace.total-cook-time-ticks` (default **20** ticks).
 - **Portals:** cancelled in the arena world.
 
@@ -298,7 +298,7 @@ When all lava and border steps are exhausted, `scheduleSuddenDeathEnd()` schedul
 | `tab.scoreboard-enabled` | `true` | Use TAB-API sidebar (falls back to Bukkit) |
 | `tab.bossbar-enabled` | `true` | Use TAB-API boss bars (falls back to Bukkit) |
 
-> **Note:** `RisingLavaSettings` falls back to `420` seconds if `arena.border-shrink-seconds` or `lava.rise-seconds` is missing from the file, while the bundled `config.yml` ships `600`. Both keys are always present in the default file; explicit values win. `stepsFor` guarantees at least 1 step per element.
+> **Note:** `RisingLavaSettings` falls back to `600` seconds if `arena.border-shrink-seconds` or `lava.rise-seconds` is missing from the file, matching the bundled `config.yml`. Both keys are always present in the default file; explicit values win. `stepsFor` guarantees at least 1 step per element.
 
 ## Messages (`plugins/RisingLava/messages.yml`)
 
@@ -322,24 +322,27 @@ Killfeed text lives in EventCore `messages.yml` (`killfeed.player`, `killfeed.la
 
 ## Architecture & Class Map
 
-| Class | Responsibility |
-| --- | --- |
-| `RisingLavaPlugin` | Lifecycle, config/messages, EventCore hooks, world preparation |
-| `RisingLavaSession` | Match state machine (`PHASE1`, `TRANSITION`, `PHASE2`), start/end/abort, cleanup, winner recording, fireworks |
-| `RisingLavaPhaseController` | Phase 1 timer, transition, Phase 2 stage scheduler, sudden death, lava riser lifecycle |
-| `PhaseBossBarService` | Phase boss bar lifecycle, Phase 2 bar group, countdown tick scheduling |
-| `RisingLavaPhase2BossBars` | Bar 2 static running bar and Bar 3/4 countdown bars (TAB or Bukkit) |
-| `RisingLavaLavaRiser` | Stepwise FAWE lava fills, queueing, watchdog, sudden-death stepping |
-| `RisingLavaRespawnService` | Death handling, revive countdown, elimination, invulnerability, Haste renewal |
-| `RisingLavaHazardService` | Lava/border damage tasks, damage event guards, portal cancel, furnace speed |
-| `RisingLavaEffectsService` | Ambient/border particles, fog, storm, elimination effects, damage numbers |
-| `RisingLavaScoreboardService` | TAB/Bukkit sidebar, kill counts, lava/border time estimates |
-| `RisingLavaParticipantRegistry` | Participants, elimination order, last known locations, join/quit, lobby finalization |
-| `RisingLavaAudienceService` | Sound helpers, killfeed broadcast, action bar winner display |
-| `RisingLavaArenaService` | Arena world config, border step shrink, lobby location |
-| `RisingLavaFireworkService` | Lobby firework show |
-| `RisingLavaSettings` | Typed config parsing with defaults and warnings |
-| `RisingLavaListener` | Bukkit event forwarding to the active session |
+All classes live under `com.github.vanes430.risinglava`, grouped by category sub-package (only the entry class stays at the root):
+
+| Package | Class | Responsibility |
+| --- | --- | --- |
+| root | `RisingLavaPlugin` | Lifecycle, config/messages, EventCore hooks, world preparation |
+| `session/` | `RisingLavaSession` | Match state machine (`PHASE1`, `TRANSITION`, `PHASE2`), start/end/abort, cleanup, winner recording, fireworks |
+| `phase/` | `RisingLavaPhaseController` | Phase 1 timer, transition, Phase 2 stage scheduler, sudden death, lava riser lifecycle |
+| `phase/` | `PhaseBossBarService` | Phase boss bar lifecycle, Phase 2 bar group, countdown tick scheduling |
+| `phase/` | `RisingLavaPhase2BossBars` | Bar 2 static running bar and Bar 3/4 countdown bars (TAB or Bukkit) |
+| `phase/` | `RisingLavaLavaRiser` | Stepwise FAWE lava fills, queueing, watchdog, sudden-death stepping |
+| `combat/` | `RisingLavaRespawnService` | Death handling, revive countdown, elimination; thin delegates to `PlayerBuffService` |
+| `combat/` | `PlayerBuffService` | Haste renewal (`startBuffRenewal` / `stopBuffRenewal` / `applyHaste`), `resetVitals`, `prepareAlivePlayer`, and the `EventInvulnerabilityTracker` wrapper (`markInvulnerable`, `isInvulnerable`, `clear`, `clearAll`) |
+| `combat/` | `RisingLavaHazardService` | Lava/border damage tasks, damage event guards, portal cancel, furnace speed |
+| `combat/` | `RisingLavaParticipantRegistry` | Participants, elimination order, last known locations, join/quit, lobby finalization |
+| `effects/` | `RisingLavaEffectsService` | Ambient/border particles, fog, storm, elimination effects, damage numbers |
+| `effects/` | `RisingLavaFireworkService` | Lobby firework show |
+| `ui/` | `RisingLavaScoreboardService` | TAB/Bukkit sidebar, kill counts, lava/border time estimates |
+| `ui/` | `RisingLavaAudienceService` | Sound helpers, killfeed broadcast, action bar winner display |
+| `arena/` | `RisingLavaArenaService` | Arena world config, border step shrink, lobby location |
+| `config/` | `RisingLavaSettings` | Typed config parsing with defaults and warnings |
+| `listener/` | `RisingLavaListener` | Bukkit event forwarding to the active session |
 
 ## Tips & Troubleshooting
 

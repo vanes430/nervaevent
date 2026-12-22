@@ -1,18 +1,15 @@
 package com.github.vanes430.risinglava.combat;
 
 import com.github.vanes430.eventcore.EventCore;
-import com.github.vanes430.eventcore.combat.EventInvulnerabilityTracker;
+import com.github.vanes430.risinglava.session.RisingLavaSession;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -21,44 +18,44 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import com.github.vanes430.risinglava.session.RisingLavaSession;
 
 /**
- * Kematian, respawn, revive, eliminasi, dan masa kebal damage RisingLava.
+ * Kematian, respawn, revive, dan eliminasi RisingLava. Buff Haste, reset
+ * vital, dan masa kebal damage didelegasikan ke {@link PlayerBuffService}.
  */
 public final class RisingLavaRespawnService {
 
     private final RisingLavaSession session;
+    private final PlayerBuffService buffService;
     private final Map<UUID, Location> pendingDeathLocations = new ConcurrentHashMap<>();
     private final Map<UUID, BukkitTask> respawnTasks = new ConcurrentHashMap<>();
-    private final EventInvulnerabilityTracker invulnerabilityTracker = new EventInvulnerabilityTracker();
     private final Map<UUID, RisingLavaParticipantRegistry.EliminationCause> pendingDeathCauses =
             new ConcurrentHashMap<>();
     private final Map<UUID, String> pendingDeathKillers = new ConcurrentHashMap<>();
     private final Map<UUID, RisingLavaParticipantRegistry.EliminationCause> lastDamageCauses =
             new ConcurrentHashMap<>();
     private final Set<UUID> killFeedBroadcastDeaths = ConcurrentHashMap.newKeySet();
-    private BukkitTask buffTask;
 
     public RisingLavaRespawnService(final RisingLavaSession session) {
         this.session = session;
+        this.buffService = new PlayerBuffService(session);
     }
 
     /** Cancel all pending work and clear death/revive tracking before a new session. */
     public void reset() {
-    stop();
+        stop();
     }
 
     /** Stop buffs and countdowns and clear all pending death/revive state. */
     public void stop() {
-    stopBuffRenewal();
-    cancelAllRespawnTasks();
+        stopBuffRenewal();
+        cancelAllRespawnTasks();
         pendingDeathLocations.clear();
         pendingDeathCauses.clear();
         pendingDeathKillers.clear();
         lastDamageCauses.clear();
         killFeedBroadcastDeaths.clear();
-        invulnerabilityTracker.clearAll();
+        buffService.clearAll();
         for (RisingLavaParticipantRegistry.Participant participant
                 : session.registry().allParticipants()) {
             participant.respawnPending = false;
@@ -67,20 +64,11 @@ public final class RisingLavaRespawnService {
 
     /** Perbarui buff Haste untuk semua pemain hidup secara berkala. */
     public void startBuffRenewal() {
-        long renewTicks = Math.max(1L, session.settings().getHasteRenewTicks());
-        buffTask = Bukkit.getScheduler().runTaskTimer(session.plugin(), () -> {
-            if (!session.isRunning()) {
-                return;
-            }
-            for (Player player : session.registry().onlineAlivePlayers()) {
-                applyHaste(player);
-            }
-        }, renewTicks, renewTicks);
+        buffService.startBuffRenewal();
     }
 
     public void stopBuffRenewal() {
-        cancelTask(buffTask);
-        buffTask = null;
+        buffService.stopBuffRenewal();
     }
 
     /** Teleport peserta ke arena dan siapkan kondisi hidupnya. */
@@ -99,7 +87,7 @@ public final class RisingLavaRespawnService {
                     if (participant == null || participant.eliminated) {
                         return;
                     }
-    eliminateWithCause(player, participant,
+                    eliminateWithCause(player, participant,
                             RisingLavaParticipantRegistry.EliminationCause.OTHER, true);
                 });
                 return;
@@ -108,36 +96,14 @@ public final class RisingLavaRespawnService {
                 if (!session.isRunning() || !player.isOnline()) {
                     return;
                 }
-    prepareAlivePlayer(player);
+                prepareAlivePlayer(player);
             });
         });
     }
 
     /** Siapkan kondisi pemain hidup: survival, health/food penuh, Haste. */
     public void prepareAlivePlayer(final Player player) {
-        player.setGameMode(GameMode.SURVIVAL);
-        resetVitals(player);
-        applyHaste(player);
-    }
-
-    /** Restore combat vitals without leaving death or potion effects behind. */
-    private static void resetVitals(final Player player) {
-        for (PotionEffect effect : new ArrayList<>(player.getActivePotionEffects())) {
-            player.removePotionEffect(effect.getType());
-        }
-        AttributeInstance maxHealth = player.getAttribute(Attribute.MAX_HEALTH);
-        player.setHealth(maxHealth != null ? maxHealth.getValue() : 20.0);
-        player.setFoodLevel(20);
-        player.setSaturation(20.0f);
-        player.setFireTicks(0);
-        player.setFallDistance(0.0f);
-    }
-
-    private void applyHaste(final Player player) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.HASTE,
-                session.settings().getHasteDurationTicks(),
-                session.settings().getHasteAmplifier(),
-                false, false, true), true);
+        buffService.prepareAlivePlayer(player);
     }
 
     public void handlePlayerDeath(final PlayerDeathEvent event) {
@@ -224,7 +190,7 @@ public final class RisingLavaRespawnService {
         if (!session.isRunning() || participant.eliminated || !player.isOnline()) {
             return;
         }
-        resetVitals(player);
+        PlayerBuffService.resetVitals(player);
         player.setGameMode(GameMode.SPECTATOR);
         if (deathLocation != null) {
             session.registry().putLastKnownLocation(player.getUniqueId(), deathLocation);
@@ -252,7 +218,7 @@ public final class RisingLavaRespawnService {
             session.scoreboardService().updateGameScoreboards();
             startRespawnCountdown(player, participant);
         } else {
-    eliminate(player, participant, true);
+            eliminate(player, participant, true);
         }
     }
 
@@ -279,8 +245,8 @@ public final class RisingLavaRespawnService {
                     participant.respawnPending = false;
                     pendingDeathLocations.remove(uuid);
                     session.plugin().giveStarterKit(player);
-    prepareAlivePlayer(player);
-    markInvulnerable(player);
+                    prepareAlivePlayer(player);
+                    markInvulnerable(player);
                     session.plugin().getMessages().sendMessage(player, "game.respawn.revived-chat");
                     session.scoreboardService().updateGameScoreboards();
                 },
@@ -292,7 +258,7 @@ public final class RisingLavaRespawnService {
                     session.plugin().getLogger().warning(
                             "Could not teleport revived player " + player.getName()
                                     + " to a safe location — eliminating player.");
-    eliminateWithCause(player, participant,
+                    eliminateWithCause(player, participant,
                             RisingLavaParticipantRegistry.EliminationCause.OTHER, true);
                 });
         BukkitTask previous = respawnTasks.put(uuid, task);
@@ -315,8 +281,8 @@ public final class RisingLavaRespawnService {
 
     /** Tandai pemain tereliminasi, pindahkan ke spektator, dan siarkan. */
     public void eliminate(final Player player,
-                   final RisingLavaParticipantRegistry.Participant participant,
-                   final boolean announce) {
+                          final RisingLavaParticipantRegistry.Participant participant,
+                          final boolean announce) {
         if (participant.eliminated) {
             return;
         }
@@ -326,7 +292,7 @@ public final class RisingLavaRespawnService {
         cancelRespawnTask(participant.uuid);
         pendingDeathLocations.remove(participant.uuid);
         session.registry().addElimination(participant.uuid);
-        invulnerabilityTracker.clear(participant.uuid);
+        buffService.clear(participant.uuid);
         RisingLavaParticipantRegistry.EliminationCause cause =
                 pendingDeathCauses.remove(participant.uuid);
         if (cause == null) {
@@ -362,20 +328,20 @@ public final class RisingLavaRespawnService {
 
     /** Tetapkan penyebab eliminasi lalu eliminasi pemain. */
     public void eliminateWithCause(final Player player,
-                            final RisingLavaParticipantRegistry.Participant participant,
-                            final RisingLavaParticipantRegistry.EliminationCause cause,
-                            final boolean announce) {
+                                   final RisingLavaParticipantRegistry.Participant participant,
+                                   final RisingLavaParticipantRegistry.EliminationCause cause,
+                                   final boolean announce) {
         if (participant.eliminated) {
             return;
         }
         pendingDeathCauses.put(participant.uuid, cause);
         pendingDeathKillers.remove(participant.uuid);
-    eliminate(player, participant, announce);
+        eliminate(player, participant, announce);
     }
 
     /** Keluar saat sesi berjalan: batalkan respawn lalu eliminasi tanpa pesan kematian. */
     public void handleQuitElimination(final Player player,
-                               final RisingLavaParticipantRegistry.Participant participant) {
+                                      final RisingLavaParticipantRegistry.Participant participant) {
         cancelRespawnTask(player.getUniqueId());
         participant.respawnPending = false;
         pendingDeathLocations.remove(player.getUniqueId());
@@ -383,11 +349,11 @@ public final class RisingLavaRespawnService {
                 RisingLavaParticipantRegistry.EliminationCause.OTHER);
         pendingDeathKillers.remove(player.getUniqueId());
         lastDamageCauses.remove(player.getUniqueId());
-    eliminate(null, participant, true);
+        eliminate(null, participant, true);
     }
 
     public void recordDamageCause(final UUID uuid,
-                           final RisingLavaParticipantRegistry.EliminationCause cause) {
+                                  final RisingLavaParticipantRegistry.EliminationCause cause) {
         lastDamageCauses.put(uuid, cause);
     }
 
@@ -405,18 +371,11 @@ public final class RisingLavaRespawnService {
     }
 
     public void markInvulnerable(final Player player) {
-        invulnerabilityTracker.markInvulnerableSeconds(player.getUniqueId(),
-                session.settings().getRespawnInvulnerabilitySeconds());
+        buffService.markInvulnerable(player);
     }
 
     public boolean isInvulnerable(final Player player) {
-        return invulnerabilityTracker.isInvulnerable(player.getUniqueId());
-    }
-
-    private static void cancelTask(final BukkitTask task) {
-        if (task != null) {
-            task.cancel();
-        }
+        return buffService.isInvulnerable(player);
     }
 
     private static String killFeedCauseKey(

@@ -123,7 +123,11 @@ public final class EventCore {
         return plugin;
     }
 
-    /** Raw EventCore plugin instance (data folder, scheduler, etc.). */
+    /**
+     * Raw EventCore plugin instance (data folder, scheduler, etc.).
+     *
+     * @return the enabled {@link EventCorePlugin} instance
+     */
     public static EventCorePlugin getEventCorePlugin() {
         return getPlugin();
     }
@@ -132,23 +136,45 @@ public final class EventCore {
     // MiniMessage
     // ------------------------------------------------------------------
 
-    /** Shared MiniMessage instance (for placeholders / custom tags). */
+    /**
+     * Shared MiniMessage instance (for placeholders / custom tags).
+     *
+     * @return the shared {@link MiniMessage} instance
+     */
     public static MiniMessage getMiniMessage() {
         return getPlugin().getMiniMessageService().getMiniMessage();
     }
 
-    /** Parse a MiniMessage string into a Component. */
+    /**
+     * Parse a MiniMessage string into a Component.
+     *
+     * @param miniMessage MiniMessage markup to parse
+     * @return the parsed component
+     */
     public static Component parseMiniMessage(final String miniMessage) {
         return getPlugin().getMiniMessageService().parse(miniMessage);
     }
 
-    /** Parse with one unparsed string placeholder: {@code <key>}. */
+    /**
+     * Parse with one unparsed string placeholder: {@code <key>}.
+     *
+     * @param miniMessage MiniMessage markup to parse
+     * @param key         placeholder tag name without angle brackets
+     * @param value       unparsed replacement value for the placeholder
+     * @return the parsed component
+     */
     public static Component parseMiniMessage(final String miniMessage,
                                              final String key, final String value) {
         return getPlugin().getMiniMessageService().parse(miniMessage, key, value);
     }
 
-    /** Parse with arbitrary tag resolvers. */
+    /**
+     * Parse with arbitrary tag resolvers.
+     *
+     * @param miniMessage MiniMessage markup to parse
+     * @param resolvers   additional tag resolvers applied during parsing
+     * @return the parsed component
+     */
     public static Component parseMiniMessage(final String miniMessage,
                                              final TagResolver... resolvers) {
         return getPlugin().getMiniMessageService().parse(miniMessage, resolvers);
@@ -296,27 +322,49 @@ public final class EventCore {
      * <p>
      * All displayed messages are sent through the returned {@link MessageFile}
      * using keys — never raw strings in source code.
+     *
+     * @param plugin owner plugin whose messages.yml is loaded
+     * @return the cached message file for the plugin
      */
     public static MessageFile getMessages(final JavaPlugin plugin) {
         return getPlugin().getMessageManager().getMessages(plugin);
     }
 
-    /** Load (or return cached) one named message file of a plugin, e.g. {@code command-messages.yml}. */
+    /**
+     * Load (or return cached) one named message file of a plugin, e.g. {@code command-messages.yml}.
+     *
+     * @param plugin   owner plugin whose message file is loaded
+     * @param fileName message file name inside the plugin data folder
+     * @return the cached message file for the plugin
+     */
     public static MessageFile getMessages(final JavaPlugin plugin, final String fileName) {
         return getPlugin().getMessageManager().getMessages(plugin, fileName);
     }
 
-    /** Reload a previously loaded message file from disk. */
+    /**
+     * Reload a previously loaded message file from disk.
+     *
+     * @param plugin owner plugin whose messages.yml is reloaded
+     */
     public static void reloadMessages(final JavaPlugin plugin) {
         getPlugin().getMessageManager().reloadMessages(plugin);
     }
 
-    /** Reload one cached message file of a plugin from disk. */
+    /**
+     * Reload one cached message file of a plugin from disk.
+     *
+     * @param plugin   owner plugin whose message file is reloaded
+     * @param fileName message file name inside the plugin data folder
+     */
     public static void reloadMessages(final JavaPlugin plugin, final String fileName) {
         getPlugin().getMessageManager().reloadMessages(plugin, fileName);
     }
 
-    /** Reload every cached message file of the plugin and its config.yml from disk. */
+    /**
+     * Reload every cached message file of the plugin and its config.yml from disk.
+     *
+     * @param plugin owner plugin whose messages and config are reloaded
+     */
     public static void reloadAll(final JavaPlugin plugin) {
         getPlugin().getMessageManager().reloadAll(plugin);
         reloadPluginConfig(plugin);
@@ -330,29 +378,51 @@ public final class EventCore {
      * The plugin's {@code config.yml} (loaded via Paper's built-in
      * SnakeYAML-backed loader). Equivalent to {@code plugin.getConfig()} but
      * routed through eventcore.
+     *
+     * @param plugin owner plugin whose config.yml is loaded
+     * @return the plugin's loaded configuration
      */
     public static FileConfiguration getPluginConfig(final JavaPlugin plugin) {
         return getPlugin().getConfigService().getPluginConfig(plugin);
     }
 
-    /** Save the plugin's {@code config.yml}. */
+    /**
+     * Save the plugin's {@code config.yml}.
+     *
+     * @param plugin owner plugin whose config.yml is saved
+     */
     public static void savePluginConfig(final JavaPlugin plugin) {
         getPlugin().getConfigService().savePluginConfig(plugin);
     }
 
-    /** Reload the plugin's {@code config.yml} from disk. */
+    /**
+     * Reload the plugin's {@code config.yml} from disk.
+     *
+     * @param plugin owner plugin whose config.yml is reloaded
+     */
     public static void reloadPluginConfig(final JavaPlugin plugin) {
         getPlugin().getConfigService().reloadPluginConfig(plugin);
     }
 
-    /** Copy a bundled resource (e.g. {@code "/config.yml"}) into the plugin's data folder. */
+    /**
+     * Copy a bundled resource (e.g. {@code "/config.yml"}) into the plugin's data folder.
+     *
+     * @param plugin          owner plugin whose data folder receives the resource
+     * @param resourcePath    bundled resource path inside the plugin JAR
+     * @param replaceExisting whether to overwrite an existing file
+     */
     public static void savePluginResource(final JavaPlugin plugin,
                                           final String resourcePath,
                                           final boolean replaceExisting) {
         getPlugin().getConfigService().savePluginResource(plugin, resourcePath, replaceExisting);
     }
 
-    /** The plugin's data folder ({@code plugins/<plugin-name>/}). */
+    /**
+     * The plugin's data folder ({@code plugins/<plugin-name>/}).
+     *
+     * @param plugin owner plugin whose data folder is returned
+     * @return the plugin's data folder
+     */
     public static File getPluginDataFolder(final JavaPlugin plugin) {
         return getPlugin().getConfigService().getPluginDataFolder(plugin);
     }
@@ -361,18 +431,32 @@ public final class EventCore {
      * Lobby spawn location read from Essentials' {@code spawn.yml}
      * ({@code plugins/Essentials/spawn.yml} → {@code spawns.default}), or
      * null when the file/world is unavailable.
+     *
+     * @return the Essentials spawn location, or {@code null} when unavailable
      */
     public static Location getEssentialsSpawn() {
         return getPlugin().getEssentialsSpawnService().getSpawnLocation();
     }
 
-    /** Load an arbitrary YAML file (SnakeYAML-backed) from a plugin's data folder. */
+    /**
+     * Load an arbitrary YAML file (SnakeYAML-backed) from a plugin's data folder.
+     *
+     * @param plugin   owner plugin whose data folder contains the file
+     * @param fileName YAML file name inside the plugin data folder
+     * @return the loaded configuration
+     */
     public static FileConfiguration loadYamlFile(final JavaPlugin plugin,
                                                  final String fileName) {
         return getPlugin().getConfigService().loadYamlFile(plugin, fileName);
     }
 
-    /** Save a {@link FileConfiguration} to a file inside a plugin's data folder. */
+    /**
+     * Save a {@link FileConfiguration} to a file inside a plugin's data folder.
+     *
+     * @param plugin        owner plugin whose data folder receives the file
+     * @param fileName      YAML file name inside the plugin data folder
+     * @param configuration configuration to write
+     */
     public static void saveYamlFile(final JavaPlugin plugin, final String fileName,
                                     final FileConfiguration configuration) {
         getPlugin().getConfigService().saveYamlFile(plugin, fileName, configuration);
@@ -382,12 +466,21 @@ public final class EventCore {
     // World management (Worlds plugin, 3.12.x API)
     // ------------------------------------------------------------------
 
-    /** Worlds API provider. Throws if the Worlds plugin is missing. */
+    /**
+     * Worlds API provider. Throws if the Worlds plugin is missing.
+     *
+     * @return the Worlds API provider
+     */
     public static WorldsProvider getWorldsProvider() {
         return getPlugin().getWorldManager().getWorldsProvider();
     }
 
-    /** The loaded world with this name, or null if it is not loaded. */
+    /**
+     * The loaded world with this name, or null if it is not loaded.
+     *
+     * @param worldName Bukkit world name
+     * @return the loaded world, or {@code null} when not loaded
+     */
     public static World getLoadedWorld(final String worldName) {
         return getPlugin().getWorldManager().getLoadedWorld(worldName);
     }
@@ -396,6 +489,11 @@ public final class EventCore {
      * Set the world border of a loaded world: center at
      * ({@code centerX}, {@code centerZ}) and size {@code radius * 2.0}.
      * Does nothing when the world is not loaded.
+     *
+     * @param worldName world to update
+     * @param centerX   border center X coordinate
+     * @param centerZ   border center Z coordinate
+     * @param radius    border radius in blocks (size is {@code radius * 2.0})
      */
     public static void setGlobalBorder(final String worldName, final double centerX, final double centerZ, final double radius) {
         getPlugin().getWorldManager().setGlobalBorder(worldName, centerX, centerZ, radius);
@@ -433,35 +531,66 @@ public final class EventCore {
      * Create a world asynchronously, then lock it to morning and clear weather.
      * {@link WorldKind#VOID}: empty flat world (no blocks).
      * {@link WorldKind#NORMAL}: normal terrain, single biome {@code minecraft:plains}.
+     *
+     * @param worldName world name to create
+     * @param worldKind world preset kind
+     * @return a future completing with the created world
      */
     public static CompletableFuture<World> createWorld(final String worldName,
                                                        final WorldKind worldKind) {
         return getPlugin().getWorldManager().createWorld(worldName, worldKind);
     }
 
-    /** Same as {@link #createWorld(String, WorldKind)} with an explicit seed. */
+    /**
+     * Same as {@link #createWorld(String, WorldKind)} with an explicit seed.
+     *
+     * @param worldName world name to create
+     * @param worldKind world preset kind
+     * @param seed      optional world seed, or {@code null} for a random seed
+     * @return a future completing with the created world
+     */
     public static CompletableFuture<World> createWorld(final String worldName,
                                                        final WorldKind worldKind,
                                                        final Long seed) {
         return getPlugin().getWorldManager().createWorld(worldName, worldKind, seed);
     }
 
-    /** Unload a loaded world asynchronously (saving chunks first). */
+    /**
+     * Unload a loaded world asynchronously (saving chunks first).
+     *
+     * @param worldName world name to unload
+     * @return a future completing with {@code true} when the world was unloaded
+     */
     public static CompletableFuture<Boolean> unloadWorld(final String worldName) {
         return getPlugin().getWorldManager().unloadWorld(worldName);
     }
 
-    /** Unload a loaded world asynchronously (saving chunks first). */
+    /**
+     * Unload a loaded world asynchronously (saving chunks first).
+     *
+     * @param world world instance to unload
+     * @return a future completing with {@code true} when the world was unloaded
+     */
     public static CompletableFuture<Boolean> unloadWorld(final World world) {
         return getPlugin().getWorldManager().unloadWorld(world);
     }
 
-    /** Delete a loaded world from the server and disk asynchronously. */
+    /**
+     * Delete a loaded world from the server and disk asynchronously.
+     *
+     * @param worldName world name to delete
+     * @return a future completing with {@code true} when the world was deleted
+     */
     public static CompletableFuture<Boolean> deleteWorld(final String worldName) {
         return getPlugin().getWorldManager().deleteWorld(worldName);
     }
 
-    /** Delete a loaded world from the server and disk asynchronously. */
+    /**
+     * Delete a loaded world from the server and disk asynchronously.
+     *
+     * @param world world instance to delete
+     * @return a future completing with {@code true} when the world was deleted
+     */
     public static CompletableFuture<Boolean> deleteWorld(final World world) {
         return getPlugin().getWorldManager().deleteWorld(world);
     }
@@ -478,6 +607,11 @@ public final class EventCore {
      * <p>
      * Runs asynchronously on FAWE's public pool. The returned future completes
      * with the number of changed blocks after the edit queue has been flushed.
+     *
+     * @param cornerA first corner of the cuboid (inclusive)
+     * @param cornerB opposite corner of the cuboid (inclusive)
+     * @param block   material to place throughout the region
+     * @return a future completing with the number of changed blocks
      */
     public static CompletableFuture<Integer> fillRegion(final Location cornerA,
                                                         final Location cornerB,
@@ -497,6 +631,11 @@ public final class EventCore {
      * tick for that many seconds, then the bar empties and is hidden/removed.
      * <p>
      * The title is read from {@code plugin}'s {@code messages.yml} by key.
+     *
+     * @param plugin     owner plugin whose messages.yml supplies the title
+     * @param messageKey message key for the boss bar title
+     * @param color      boss bar color
+     * @param seconds    {@code -1} for permanent, or countdown duration in seconds
      */
     public static void showBossBar(final JavaPlugin plugin, final String messageKey,
                                    final BossBarColor color, final int seconds) {
@@ -512,6 +651,13 @@ public final class EventCore {
      * ({@code m:ss}) every second and the progress bar shrinks over
      * {@code totalSeconds}. When the countdown ends the bar stays visible at
      * 0 progress ({@code 0:00}) until {@link EventBossBar#remove()} is called.
+     *
+     * @param plugin       owner plugin whose messages.yml supplies the title
+     * @param messageKey   message key for the boss bar title
+     * @param color        boss bar color
+     * @param players      players who should see the boss bar
+     * @param totalSeconds countdown duration in seconds
+     * @return the countdown boss bar handle
      */
     public static EventBossBar showCountdownBossBar(final JavaPlugin plugin,
                                                      final String messageKey,
@@ -531,22 +677,46 @@ public final class EventCore {
     // PlaceholderAPI (replacement + custom expansions)
     // ------------------------------------------------------------------
 
-    /** Replace {@code %placeholder%} in text for a player. */
+    /**
+     * Replace {@code %placeholder%} in text for a player.
+     *
+     * @param player player context for placeholder resolution
+     * @param text   text containing placeholders
+     * @return text with placeholders replaced
+     */
     public static String setPlaceholders(final Player player, final String text) {
         return getPlugin().getPlaceholderService().setPlaceholders(player, text);
     }
 
-    /** Replace {@code %placeholder%} in text for an (offline) player. */
+    /**
+     * Replace {@code %placeholder%} in text for an (offline) player.
+     *
+     * @param player player context for placeholder resolution
+     * @param text   text containing placeholders
+     * @return text with placeholders replaced
+     */
     public static String setPlaceholders(final OfflinePlayer player, final String text) {
         return getPlugin().getPlaceholderService().setPlaceholders(player, text);
     }
 
-    /** Replace {@code {placeholder}} bracket placeholders for a player. */
+    /**
+     * Replace {@code {placeholder}} bracket placeholders for a player.
+     *
+     * @param player player context for placeholder resolution
+     * @param text   text containing bracket placeholders
+     * @return text with bracket placeholders replaced
+     */
     public static String setBracketPlaceholders(final Player player, final String text) {
         return getPlugin().getPlaceholderService().setBracketPlaceholders(player, text);
     }
 
-    /** Replace {@code {placeholder}} bracket placeholders for an (offline) player. */
+    /**
+     * Replace {@code {placeholder}} bracket placeholders for an (offline) player.
+     *
+     * @param player player context for placeholder resolution
+     * @param text   text containing bracket placeholders
+     * @return text with bracket placeholders replaced
+     */
     public static String setBracketPlaceholders(final OfflinePlayer player, final String text) {
         return getPlugin().getPlaceholderService().setBracketPlaceholders(player, text);
     }
@@ -555,6 +725,8 @@ public final class EventCore {
      * Register a custom PlaceholderAPI expansion implemented through
      * {@link EventPlaceholderExpansion} (game plugins never import PAPI).
      *
+     * @param plugin    owner plugin registering the expansion
+     * @param expansion expansion implementation to register
      * @return true if registration succeeded
      */
     public static boolean registerPlaceholderExpansion(final JavaPlugin plugin,
@@ -574,6 +746,11 @@ public final class EventCore {
      * MiniMessage parsed. Line index 0 is the top line; red score numbers are
      * hidden. Re-renders every second (Bukkit scheduler) so the clock keeps
      * ticking.
+     *
+     * @param plugin   owner plugin whose messages.yml supplies title and lines
+     * @param player   player receiving the sidebar scoreboard
+     * @param titleKey message key for the title
+     * @param lineKeys message keys for each line, top to bottom
      */
     public static void showScoreboard(final JavaPlugin plugin, final Player player,
                                       final String titleKey, final List<String> lineKeys) {
@@ -584,6 +761,12 @@ public final class EventCore {
      * Same as {@link #showScoreboard(JavaPlugin, Player, String, List)} with
      * extra MiniMessage placeholders: {@code <key>} → value (resolved for the
      * player, refreshed every second together with the clock).
+     *
+     * @param plugin       owner plugin whose messages.yml supplies title and lines
+     * @param player       player receiving the sidebar scoreboard
+     * @param titleKey     message key for the title
+     * @param lineKeys     message keys for each line, top to bottom
+     * @param placeholders extra MiniMessage placeholders applied to title and lines
      */
     public static void showScoreboard(final JavaPlugin plugin, final Player player,
                                       final String titleKey, final List<String> lineKeys,
@@ -596,6 +779,9 @@ public final class EventCore {
      * Replace the extra placeholders of a player's active scoreboard and
      * re-render it immediately (no-op when the player has no active
      * scoreboard).
+     *
+     * @param player       player whose scoreboard is updated
+     * @param placeholders replacement placeholder values
      */
     public static void updateScoreboardPlaceholders(final Player player,
                                                     final Map<String, String> placeholders) {
@@ -606,13 +792,20 @@ public final class EventCore {
      * Replace the extra placeholders of a player's active scoreboard without
      * re-rendering it; the next scheduled refresh (once per second) picks the
      * new values up. No-op when the player has no active scoreboard.
+     *
+     * @param player       player whose scoreboard placeholders are stored
+     * @param placeholders replacement placeholder values
      */
     public static void setScoreboardPlaceholders(final Player player,
                                                  final Map<String, String> placeholders) {
         getPlugin().getScoreboardManager().setScoreboardPlaceholders(player, placeholders);
     }
 
-    /** Remove the sidebar scoreboard from one player (restores the main scoreboard). */
+    /**
+     * Remove the sidebar scoreboard from one player (restores the main scoreboard).
+     *
+     * @param player player whose sidebar scoreboard is removed
+     */
     public static void removeScoreboard(final Player player) {
         getPlugin().getScoreboardManager().removeScoreboard(player);
     }
@@ -644,22 +837,40 @@ public final class EventCore {
                 worldName, shape, centerX, centerZ, radiusX, radiusZ, pattern);
     }
 
-    /** Cancel a running chunk generation task for a world. */
+    /**
+     * Cancel a running chunk generation task for a world.
+     *
+     * @param worldName world identifier
+     * @return true when a running task was cancelled
+     */
     public static boolean cancelChunkGeneration(final String worldName) {
         return getPlugin().getChunkGenerationService().cancelChunkGeneration(worldName);
     }
 
-    /** Whether a chunk generation task is running for a world. */
+    /**
+     * Whether a chunk generation task is running for a world.
+     *
+     * @param worldName world identifier
+     * @return true when a chunk generation task is running
+     */
     public static boolean isChunkGenerationRunning(final String worldName) {
         return getPlugin().getChunkGenerationService().isChunkGenerationRunning(worldName);
     }
 
-    /** Register a listener for chunk generation progress / completion. */
+    /**
+     * Register a listener for chunk generation progress / completion.
+     *
+     * @param listener listener to register
+     */
     public static void addChunkGenerationListener(final EventChunkGenerationListener listener) {
         getPlugin().getChunkGenerationService().addListener(listener);
     }
 
-    /** Remove a previously registered chunk generation listener. */
+    /**
+     * Remove a previously registered chunk generation listener.
+     *
+     * @param listener listener to remove
+     */
     public static void removeChunkGenerationListener(final EventChunkGenerationListener listener) {
         getPlugin().getChunkGenerationService().removeListener(listener);
     }
@@ -676,6 +887,17 @@ public final class EventCore {
      * team); a poll refills when the remaining size is at or below
      * {@code queueMin}. {@code reserveSize} extra locations are kept in a
      * separate internal list (not merged with the main queue, no API).
+     *
+     * @param key         queue identifier
+     * @param worldName   Bukkit world name
+     * @param centerX     center X coordinate
+     * @param centerZ     center Z coordinate
+     * @param radiusX     search radius along X
+     * @param radiusZ     search radius along Z
+     * @param playerCount number of player locations to keep ready
+     * @param teamCount   number of team locations to keep ready
+     * @param queueMin    refill threshold for the main queue
+     * @param reserveSize extra reserve locations kept internally
      */
     public static void startLocationQueue(final String key, final String worldName,
                                           final double centerX, final double centerZ,
@@ -690,17 +912,29 @@ public final class EventCore {
     /**
      * Pop the next ready location for a key (FIFO), or null when empty.
      * Instant — no search; triggers a background refill when size &lt;= queueMin.
+     *
+     * @param key queue identifier
+     * @return the next queued location, or {@code null} when empty
      */
     public static Location pollNextQueuedLocation(final String key) {
         return getPlugin().getLocationQueueService().pollNextLocation(key);
     }
 
-    /** Number of ready locations currently queued for a key. */
+    /**
+     * Number of ready locations currently queued for a key.
+     *
+     * @param key queue identifier
+     * @return number of ready locations in the main queue
+     */
     public static int getLocationQueueSize(final String key) {
         return getPlugin().getLocationQueueService().getQueueSize(key);
     }
 
-    /** Stop the queue for a key (cancels filling and clears ready locations). */
+    /**
+     * Stop the queue for a key (cancels filling and clears ready locations).
+     *
+     * @param key queue identifier
+     */
     public static void stopLocationQueue(final String key) {
         getPlugin().getLocationQueueService().stopQueue(key);
     }
@@ -709,6 +943,9 @@ public final class EventCore {
      * Lowest block Y among the ready locations currently queued for a key
      * (main queue + internal reserve list), or null when the queue is
      * unknown/empty.
+     *
+     * @param key queue identifier
+     * @return lowest queued Y coordinate, or {@code null} when unknown or empty
      */
     public static Integer getLowestQueuedLocationY(final String key) {
         return getPlugin().getLocationQueueService().getLowestQueuedY(key);
@@ -719,12 +956,19 @@ public final class EventCore {
      * {@code /admineventcore start} begins the event, before the 10 second
      * countdown; the countdown starts when the returned future completes
      * (a failed future aborts the start).
+     *
+     * @param minigame minigame whose start handler is registered
+     * @param handler  start handler implementation
      */
     public static void setStartHandler(final EventMinigame minigame, final EventStartHandler handler) {
         getPlugin().getRegistrationManager().setStartHandler(minigame, handler);
     }
 
-    /** Number of registered players who are currently online. */
+    /**
+     * Number of registered players who are currently online.
+     *
+     * @return online registered player count
+     */
     public static int getOnlineRegisteredPlayerCount() {
         return getPlugin().getRegistrationManager().getOnlineRegisteredPlayerCount();
     }
@@ -734,6 +978,9 @@ public final class EventCore {
      * countdown is about to advance from 3 to 2: while it returns false the
      * countdown stays frozen at 3 (title is not re-shown); once it returns
      * true the countdown continues 2, 1, 0.
+     *
+     * @param minigame   minigame whose ready check is registered
+     * @param readyCheck ready check callback
      */
     public static void setCountdownReadyCheck(final EventMinigame minigame,
                                               final EventCountdownReadyCheck readyCheck) {
@@ -743,13 +990,21 @@ public final class EventCore {
     /**
      * Register the minigame's started hook. Invoked when the countdown reaches
      * 0 (event starts), right before the start announcement.
+     *
+     * @param minigame minigame whose started handler is registered
+     * @param handler  started handler implementation
      */
     public static void setStartedHandler(final EventMinigame minigame,
                                          final EventStartedHandler handler) {
         getPlugin().getRegistrationManager().setStartedHandler(minigame, handler);
     }
 
-    /** Whether the player is registered to the current event. */
+    /**
+     * Whether the player is registered to the current event.
+     *
+     * @param player player to check
+     * @return true when the player is registered
+     */
     public static boolean isPlayerRegistered(final Player player) {
         return getPlugin().getRegistrationManager().isRegistered(player);
     }
@@ -758,6 +1013,9 @@ public final class EventCore {
      * Register (or clear with null) the minigame's reset hook. Invoked when
      * registration is reset (full reset) — the minigame aborts any running
      * session and cleans up its world.
+     *
+     * @param minigame minigame whose reset handler is registered
+     * @param handler  reset handler implementation
      */
     public static void setResetHandler(final EventMinigame minigame, final EventResetHandler handler) {
         getPlugin().getRegistrationManager().setResetHandler(minigame, handler);
@@ -777,6 +1035,9 @@ public final class EventCore {
      * Set the minimum number of online registered players required to start
      * this minigame ({@code /admineventcore start} is rejected with
      * {@code registration.start.min-players} when fewer are online).
+     *
+     * @param minigame       minigame whose minimum player count is set
+     * @param minimumPlayers minimum online registered players required
      */
     public static void setMinimumPlayers(final EventMinigame minigame, final int minimumPlayers) {
         getPlugin().getRegistrationManager().setMinimumPlayers(minigame, minimumPlayers);
@@ -790,6 +1051,11 @@ public final class EventCore {
      * Catat seorang pemain sebagai pemenang minigame dengan peringkat 1-based
      * (1 = juara pertama, 2 = runner-up, 3 = peringkat ketiga). Data langsung
      * disimpan permanen ke {@code plugins/EventCore/winners.yml}.
+     *
+     * @param minigame   minigame that produced the winner
+     * @param playerUuid winner UUID
+     * @param playerName winner name
+     * @param placement  1-based placement (1 = first place)
      */
     public static void recordWinner(final EventMinigame minigame,
                                     final UUID playerUuid,
@@ -804,6 +1070,14 @@ public final class EventCore {
      * Catat pemenang lengkap dengan identitas pertandingan. Mode gameplay
      * ditentukan oleh minigame; parameter mode dipertahankan untuk backward
      * compatibility dan diabaikan. Mode solo selalu disimpan tanpa nama tim.
+     *
+     * @param minigame   minigame that produced the winner
+     * @param playerUuid winner UUID
+     * @param playerName winner name
+     * @param placement  1-based placement (1 = first place)
+     * @param mode       legacy mode value (ignored; mode is locked per minigame)
+     * @param matchId    match identifier from {@link #newMatchId()}
+     * @param teamName   team name for team modes, or empty for solo
      */
     public static void recordWinner(final EventMinigame minigame,
                                     final UUID playerUuid,
@@ -817,7 +1091,11 @@ public final class EventCore {
                 WinnerRecord.formatPlacement(placement), mode, matchId, teamName);
     }
 
-    /** Daftar semua pemenang event yang tercatat (salinan, urut kronologis). */
+    /**
+     * Daftar semua pemenang event yang tercatat (salinan, urut kronologis).
+     *
+     * @return immutable copy of all recorded winners
+     */
     public static List<WinnerRecord> getWinners() {
         return getPlugin().getWinnerService().getWinners();
     }
@@ -832,13 +1110,27 @@ public final class EventCore {
      * placeholders and PlaceholderAPI placeholders are resolved for the
      * player, then MiniMessage parsed. Timings: fadeIn 10, stay 70,
      * fadeOut 20 ticks.
+     *
+     * @param plugin      owner plugin whose messages.yml supplies the texts
+     * @param player      player receiving the title
+     * @param titleKey    message key for the title
+     * @param subtitleKey message key for the subtitle
      */
     public static void showTitle(final JavaPlugin plugin, final Player player,
                                  final String titleKey, final String subtitleKey) {
         getPlugin().getTitleManager().showTitle(plugin, player, titleKey, subtitleKey);
     }
 
-    /** Same as {@link #showTitle} with one MiniMessage placeholder: {@code <placeholderKey>}. */
+    /**
+     * Same as {@link #showTitle} with one MiniMessage placeholder: {@code <placeholderKey>}.
+     *
+     * @param plugin           owner plugin whose messages.yml supplies the texts
+     * @param player           player receiving the title
+     * @param titleKey         message key for the title
+     * @param subtitleKey      message key for the subtitle
+     * @param placeholderKey   MiniMessage placeholder tag name without angle brackets
+     * @param placeholderValue replacement value for the placeholder
+     */
     public static void showTitle(final JavaPlugin plugin, final Player player,
                                  final String titleKey, final String subtitleKey,
                                  final String placeholderKey, final String placeholderValue) {
@@ -875,13 +1167,27 @@ public final class EventCore {
                 intervalTicks, countPerSpawn, radius, minPower, maxPower);
     }
 
-    /** Play a sound at one player's location. */
+    /**
+     * Play a sound at one player's location.
+     *
+     * @param player target player
+     * @param sound  sound to play
+     * @param volume base volume (multiplied by EventCore's 3x multiplier)
+     * @param pitch  sound pitch
+     */
     public static void playSound(final Player player, final Sound sound,
                                  final float volume, final float pitch) {
         getPlugin().getEventEffectsService().playSound(player, sound, volume, pitch);
     }
 
-    /** Play a sound at every supplied player's location. */
+    /**
+     * Play a sound at every supplied player's location.
+     *
+     * @param players target players
+     * @param sound   sound to play
+     * @param volume  base volume (multiplied by EventCore's 3x multiplier)
+     * @param pitch   sound pitch
+     */
     public static void playSound(final Collection<? extends Player> players, final Sound sound,
                                  final float volume, final float pitch) {
         getPlugin().getEventEffectsService().playSound(players, sound, volume, pitch);
@@ -890,6 +1196,11 @@ public final class EventCore {
     /**
      * Broadcast a kill-feed message from EventCore's messages.yml to online players.
      * A killer selects the player message; otherwise {@code cause} selects lava, border, or other.
+     *
+     * @param audience   players who receive the killfeed message
+     * @param victimName victim display name
+     * @param killer     killer player, or {@code null} for environmental deaths
+     * @param cause      environmental cause key ({@code lava}, {@code border}, {@code other})
      */
     public static void broadcastKillFeed(final Collection<? extends Player> audience,
                                          final String victimName,
@@ -899,7 +1210,18 @@ public final class EventCore {
                 audience, victimName, killer, cause);
     }
 
-    /** Schedule rising-pitch countdown sounds for the final countdown ticks. */
+    /**
+     * Schedule rising-pitch countdown sounds for the final countdown ticks.
+     *
+     * @param plugin          owner plugin for scheduled tasks
+     * @param playersSupplier supplier of players to play the sounds to
+     * @param totalSeconds    total countdown duration in seconds
+     * @param tickSeconds     number of final seconds that should tick
+     * @param sound           tick sound
+     * @param volume          base volume (multiplied by EventCore's 3x multiplier)
+     * @param activeGuard     guard returning {@code false} to cancel pending ticks
+     * @return list of scheduled tick tasks
+     */
     public static List<BukkitTask> scheduleCountdownTicks(
             final JavaPlugin plugin,
             final Supplier<Collection<? extends Player>> playersSupplier,
@@ -913,7 +1235,16 @@ public final class EventCore {
                 sound, volume, activeGuard);
     }
 
-    /** Play optional lightning and an online killer's kill sound. */
+    /**
+     * Play optional lightning and an online killer's kill sound.
+     *
+     * @param deathLocation location of the death (used for lightning)
+     * @param killer        killer player, or {@code null} when not a PvP kill
+     * @param lightning     whether to strike cosmetic lightning
+     * @param killSound     sound played to the killer, or {@code null} for none
+     * @param volume        base volume (multiplied by EventCore's 3x multiplier)
+     * @param pitch         sound pitch
+     */
     public static void playKillEffects(final Location deathLocation, final Player killer,
                                        final boolean lightning, final Sound killSound,
                                        final float volume, final float pitch) {
@@ -921,13 +1252,29 @@ public final class EventCore {
                 deathLocation, killer, lightning, killSound, volume, pitch);
     }
 
-    /** Drop and clear a player's items, then restore the basic survival state. */
+    /**
+     * Drop and clear a player's items, then restore the basic survival state.
+     *
+     * @param player        player whose cancelled death is being reset
+     * @param deathLocation location where the player died
+     */
     public static void resetPlayerOnCancelledDeath(final Player player,
                                                    final Location deathLocation) {
         getPlugin().getEventDeathReviveService().resetPlayerOnCancelledDeath(player, deathLocation);
     }
 
-    /** Put a player in spectator mode and run their revive countdown. */
+    /**
+     * Put a player in spectator mode and run their revive countdown.
+     *
+     * @param plugin      owner plugin for scheduled tasks
+     * @param player      player being revived
+     * @param seconds     countdown duration in seconds
+     * @param titleKey    message key for the countdown title
+     * @param subtitleKey message key for the countdown subtitle
+     * @param activeGuard guard returning {@code false} to cancel the countdown
+     * @param onComplete  callback invoked when the countdown finishes
+     * @return the scheduled countdown task
+     */
     public static BukkitTask startSpectatorReviveCountdown(
             final JavaPlugin plugin,
             final Player player,
@@ -1096,6 +1443,8 @@ public final class EventCore {
      * Current time in the configured zone/format/locale (eventcore
      * {@code config.yml} → {@code time.zone}/{@code time.format}/{@code time.locale}),
      * e.g. {@code "Sabtu, 14:05:09"}.
+     *
+     * @return the formatted current time
      */
     public static String getCurrentTime() {
         return getPlugin().getTimeService().getCurrentTime();
@@ -1105,6 +1454,10 @@ public final class EventCore {
      * Resolve EventCore's standalone placeholders in text for a player:
      * {@code %eventcore_time_wib%} (current time) and
      * {@code %eventcore_player_name%} (player name). No PlaceholderAPI needed.
+     *
+     * @param player player context for player placeholders; may be {@code null}
+     * @param text   text containing EventCore placeholders
+     * @return text with EventCore placeholders resolved
      */
     public static String resolvePlaceholders(final Player player, final String text) {
         return getPlugin().getInternalPlaceholderService().resolve(player, text);
@@ -1136,7 +1489,16 @@ public final class EventCore {
                 plugin, name, description, aliases, permission, executor, suggestionProvider);
     }
 
-    /** Same as {@link #registerCommand} without tab completion. */
+    /**
+     * Same as {@link #registerCommand} without tab completion.
+     *
+     * @param plugin      owner plugin (its lifecycle manager registers the command)
+     * @param name        command label
+     * @param description command description (may be null)
+     * @param aliases     command aliases (may be null)
+     * @param permission  required permission, or null/blank for everyone
+     * @param executor    executor receiving {@code (EventCommandContext, CommandArguments)}
+     */
     public static void registerCommand(final JavaPlugin plugin,
                                        final String name,
                                        final String description,
@@ -1150,6 +1512,13 @@ public final class EventCore {
      * Register a command with subcommand routing: {@code Map<subcommandName,
      * EventSubcommand>} — automatic subcommand tab completion, usage /
      * unknown-subcommand feedback and per-subcommand permissions.
+     *
+     * @param plugin      owner plugin (its lifecycle manager registers the command)
+     * @param name        command label
+     * @param description command description (may be null)
+     * @param aliases     command aliases (may be null)
+     * @param permission  required permission, or null/blank for everyone
+     * @param subcommands map of subcommand name to subcommand definition
      */
     public static void registerCommand(final JavaPlugin plugin,
                                        final String name,
@@ -1165,6 +1534,9 @@ public final class EventCore {
      * Register an extra subcommand under EventCore's {@code /event} command
      * (e.g. {@code team} for {@code /event team open}). The subcommand uses
      * the owning plugin's {@code messages.yml} for non-{@code command.*} keys.
+     *
+     * @param name       subcommand name under {@code /event}
+     * @param subcommand subcommand definition
      */
     public static void registerEventSubcommand(final String name,
                                                final EventSubcommand subcommand) {

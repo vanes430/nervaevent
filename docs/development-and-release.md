@@ -40,6 +40,15 @@ This guide covers building the **Nerva Event** multi-module Gradle project local
 
 Each module is a standard Gradle subproject with `src/main/java` and `src/main/resources` (`plugin.yml`, `config.yml`, `messages.yml`). All modules apply `java-library` and `com.gradleup.shadow` from the root build script; `EventCore` is a `compileOnly(project(":eventcore"))` dependency of the minigames (it is not shaded into them).
 
+### Source Package Layout
+
+Every module keeps its entry plugin class in the root package (`plugin.yml` `main:`) and groups all other classes into category sub-packages:
+
+- **`eventcore/`** — root: `EventCore`, `EventCorePlugin`; sub-packages: `combat/`, `command/`, `config/`, `effects/`, `listener/`, `placeholder/`, `registration/`, `ui/`, `util/`, `winner/`, `world/`.
+- **`pvpbattleground/`** — root: `PvPBattleGroundPlugin`; sub-packages: `arena/`, `combat/` (`PvPBattlegroundCombatService`, `ReviveSpectateService`, `DamageHandler`, `PvPBattlegroundTeamGlowService`, `PvPBattlegroundParticipantRegistry`), `config/`, `effects/`, `listener/`, `session/`, `spectator/`, `team/`, `ui/`.
+- **`risinglava/`** — root: `RisingLavaPlugin`; sub-packages: `arena/`, `combat/` (`RisingLavaRespawnService`, `PlayerBuffService`, `RisingLavaHazardService`, `RisingLavaParticipantRegistry`), `config/`, `effects/`, `listener/`, `phase/`, `session/`, `ui/`.
+- **`pacman/`** and **`capturetheflag/`** — single entry plugin class in the root package, importing `EventCore` sub-packages such as `com.github.vanes430.eventcore.registration.EventMinigame` and `com.github.vanes430.eventcore.config.MessageFile`.
+
 ## Multi-Module Gradle Build
 
 All commands run from the repository root. On a machine where `JAVA_HOME` does not already point to JDK 21, set it first (for example `export JAVA_HOME=/path/to/jdk-21` and `export PATH="$JAVA_HOME/bin:$PATH"`).

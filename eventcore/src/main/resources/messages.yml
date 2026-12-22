@@ -61,4 +61,5 @@ winners:
   match-header: "<gold><bold>──── <minigame> | <mode> | <match> | <timestamp> ────</bold></gold>"
   entry: "<white><placement></white> <dark_gray>-</dark_gray> <white><player></white>"
   team-entry: "<white><placement></white> <dark_gray>-</dark_gray> <white><player></white> <dark_gray>-</dark_gray> <aqua>Tim <team></aqua>"
+  limited: "<gray>Menampilkan <white><shown></white> pertandingan terbaru dari <white><total></white> (disembunyikan: <white><skipped></white> pertandingan lama).</gray>"
   footer: "<gold><bold>═══════════════════════════════════</bold></gold>"

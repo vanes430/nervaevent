@@ -138,6 +138,27 @@ flowchart TD
 | `resolvePlaceholders(String)` | Resolve internal placeholders |
 | `escapeMiniMessage(String)` | Escape MiniMessage tags |
 
+## Package Layout
+
+`EventCore` is organized into category sub-packages under `com.github.vanes430.eventcore`; only the entry classes stay at the root:
+
+| Package | Classes |
+| --- | --- |
+| `com.github.vanes430.eventcore` (root) | `EventCore`, `EventCorePlugin` |
+| `combat/` | `EventDeathReviveService`, `EventInvulnerabilityTracker`, `EventStarterKitItem` |
+| `command/` | `CommandArguments`, `CommandManager`, `EventCommandContext`, `EventCommandExecutor`, `EventCommandSuggestionProvider`, `EventHelpCommandService`, `EventSubcommand` |
+| `config/` | `ConfigService`, `EventConfigParsers`, `MessageFile`, `MessageManager` |
+| `effects/` | `EventEffectsService`, `EventFireworkService`, `FireworksConfig` |
+| `listener/` | `EventCorePlayerListener`, `SpawnCheckListener` |
+| `placeholder/` | `EventPlaceholderExpansion`, `InternalPlaceholderService`, `PlaceholderService` |
+| `registration/` | `EventCountdownReadyCheck`, `EventMinigame`, `EventResetHandler`, `EventStartHandler`, `EventStartedHandler`, `RegistrationManager` |
+| `ui/` | `BossBarColor`, `BossBarManager`, `EventBossBar`, `EventTabBossBar`, `EventTabScoreboardService`, `EventTabSupport`, `ScoreboardManager`, `TitleManager` |
+| `util/` | `MiniMessageService`, `TimeService` |
+| `winner/` | `WinnerRecord`, `WinnerService` |
+| `world/` | `ChunkGenerationProgress`, `ChunkGenerationService`, `EssentialsSpawnService`, `EventChunkGenerationListener`, `LocationQueueService`, `WorldEditManager`, `WorldKind`, `WorldManager` |
+
+Minigame plugins import from these sub-packages directly (for example `com.github.vanes430.eventcore.ui.EventTabScoreboardService`, `com.github.vanes430.eventcore.combat.EventInvulnerabilityTracker`, `com.github.vanes430.eventcore.registration.EventMinigame`), while `com.github.vanes430.eventcore.EventCore` remains the root static facade.
+
 ## Shared Services
 
 ### `WorldManager`
@@ -211,6 +232,7 @@ flowchart TD
 - `formatPlacement(int)` returns `1st`, `2nd`, `3rd`, `4th`, etc.
 - Mode is locked per minigame: `solo` for `RisingLava` / `Pacman`, `team` for `CaptureTheFlag` / `PvPBattleground`.
 - Timestamps use `yyyy-MM-dd HH:mm:ss` in the configured `time.zone`.
+- `/admineventcore winners <minigame>` lists the latest **10 matches** (chronological order, newest last) and prints a concise `winners.limited` note with `shown`/`total`/`skipped` when older matches exist in `winners.yml`.
 
 ## Supporting Services
 

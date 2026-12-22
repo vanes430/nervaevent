@@ -240,23 +240,27 @@ Killfeed text itself lives in EventCore `messages.yml`: `killfeed.player` (`<vic
 
 ## Architecture & Class Map
 
-| Class | Responsibility |
-| --- | --- |
-| `PvPBattleGroundPlugin` | Lifecycle, config/messages, EventCore hooks, world preparation, subcommand registration |
-| `PvPBattlegroundSession` | Match state machine, start/end/abort, cleanup, winner recording, firework trigger |
-| `PvPBattlegroundCombatService` | Friendly fire, damage guards, border damage, death, revive countdown, elimination, spectating |
-| `PvPBattlegroundTeamGlowService` | PacketEvents `ENTITY_METADATA` listener for teammate-only glow |
-| `BorderController` | Border shrink schedule, boss bars, countdown ticks, final border broadcast |
-| `PvPBattlegroundTeamService` / `PvPBattlegroundTeam` | Voluntary teams, auto-fill/random formation, colors, locking |
-| `PvPBattlegroundTeamCommandService` | `/event team open\|join\|leave\|list` |
-| `PvPBattlegroundSpectatorCommandService` / `SpectatorManager` | `/event spectator [join\|leave]` and Floodgate checks |
-| `PvPBattlegroundScoreboardService` | TAB/Bukkit sidebar and `pvpbattleground` team-line PlaceholderAPI expansion |
-| `PvPBattlegroundParticipantRegistry` | Participants, alive/eliminated counts, team elimination order, lobby finalization |
-| `PvPBattlegroundArenaService` | Arena world config, border steps, safe locations, spawn spreading |
-| `PvPBattlegroundAudienceService` | Sound helpers, killfeed, team elimination broadcast |
-| `PvPBattlegroundFireworkService` | Lobby firework show |
-| `PvPBattlegroundSettings` | Typed config parsing with defaults and warnings |
-| `PvPBattlegroundListener` | Bukkit event forwarding to the active session |
+All classes live under `com.github.vanes430.pvpbattleground`, grouped by category sub-package (only the entry class stays at the root):
+
+| Package | Class | Responsibility |
+| --- | --- | --- |
+| root | `PvPBattleGroundPlugin` | Lifecycle, config/messages, EventCore hooks, world preparation, subcommand registration |
+| `session/` | `PvPBattlegroundSession` | Match state machine, start/end/abort, cleanup, winner recording, firework trigger |
+| `combat/` | `PvPBattlegroundCombatService` | Thin facade over combat, revive/spectate, and damage handling (public delegates keep call sites unchanged) |
+| `combat/` | `ReviveSpectateService` | Pending auto-revive task tracking, `executeAutoRevive`, `resolveAutoReviveLocation`, teammate spectate-follow + action bar helpers |
+| `combat/` | `DamageHandler` | `handleEntityDamage`, `handleFriendlyFire`, `applyBorderDamage`, `resolveAttacker`, and `prepareAlivePlayer` |
+| `combat/` | `PvPBattlegroundTeamGlowService` | PacketEvents `ENTITY_METADATA` listener for teammate-only glow |
+| `combat/` | `PvPBattlegroundParticipantRegistry` | Participants, alive/eliminated counts, team elimination order, lobby finalization |
+| `arena/` | `BorderController` | Border shrink schedule, boss bars, countdown ticks, final border broadcast |
+| `arena/` | `PvPBattlegroundArenaService` | Arena world config, border steps, safe locations, spawn spreading |
+| `team/` | `PvPBattlegroundTeamService` / `PvPBattlegroundTeam` | Voluntary teams, auto-fill/random formation, colors, locking |
+| `team/` | `PvPBattlegroundTeamCommandService` | `/event team open\|join\|leave\|list` |
+| `spectator/` | `PvPBattlegroundSpectatorCommandService` / `SpectatorManager` | `/event spectator [join\|leave]` and Floodgate checks |
+| `ui/` | `PvPBattlegroundScoreboardService` | TAB/Bukkit sidebar and `pvpbattleground` team-line PlaceholderAPI expansion |
+| `ui/` | `PvPBattlegroundAudienceService` | Sound helpers, killfeed, team elimination broadcast |
+| `effects/` | `PvPBattlegroundFireworkService` | Lobby firework show |
+| `config/` | `PvPBattlegroundSettings` | Typed config parsing with defaults and warnings |
+| `listener/` | `PvPBattlegroundListener` | Bukkit event forwarding to the active session |
 
 ## Tips & Troubleshooting
 

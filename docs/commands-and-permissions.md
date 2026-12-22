@@ -23,7 +23,7 @@ All commands in **Nerva Event** are registered programmatically through `EventCo
 | `closependaftaran` | `/admineventcore closependaftaran` | Closes open registration | — |
 | `start` | `/admineventcore start` | Starts the event. Requires registration to be closed, registered players online, and minimum players met. Runs the minigame start handler, then the 10-second countdown (frozen at 3s until ready) | — |
 | `resetpendaftaran` | `/admineventcore resetpendaftaran` | Resets registration like a fresh restart: cancels countdown, clears active minigame/players, removes boss bars/scoreboards, and calls the minigame reset handler | — |
-| `winners` | `/admineventcore winners <minigame>` | Lists recorded winners grouped by match for the given minigame | Minigame command names: `risinglava`, `pacman`, `capturetheflag`, `pvpbattleground` |
+| `winners` | `/admineventcore winners <minigame>` | Lists recorded winners grouped by match for the given minigame, capped to the latest **10 matches** (chronological order, newest last) with a `winners.limited` note when older matches exist | Minigame command names: `risinglava`, `pacman`, `capturetheflag`, `pvpbattleground` |
 
 Usage note for `winners`: the `<minigame>` argument uses the minigame command name (`risinglava`, `pacman`, `capturetheflag`, `pvpbattleground`). Invalid usage returns `/admineventcore winners <minigame>`.
 

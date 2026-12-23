@@ -109,8 +109,8 @@ spectator:
 arena:
   center-min: 2000
   center-max: 3000
-  radius: 250
-  border-initial-size: 500
+  radius: 150
+  border-initial-size: 300
   border-final-size: 50
   border-shrink-seconds: 300
   border-steps: 30

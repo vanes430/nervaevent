@@ -63,9 +63,9 @@ game:
 arena:
   center-min: 2000
   center-max: 3000
-  radius: 300
-  border-initial-size: 600
-  border-final-size: 100
+  radius: 100
+  border-initial-size: 200
+  border-final-size: 50
   # Total durasi penyusutan border: 30 langkah yang bergantian dengan lava —
   # tiap langkah border berjarak 2×stage-seconds → 30 × 20s = 600s.
   border-shrink-seconds: 600

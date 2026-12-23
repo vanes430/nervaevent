@@ -78,7 +78,7 @@ tab:
 
 sounds:
   start: "ENTITY_PLAYER_LEVELUP"
-  pickup: "ENTITY_ITEM_PICKUP"
+  pickup: "ENTITY_EXPERIENCE_ORB_PICKUP"
   eat: "ENTITY_GENERIC_EAT"
   eliminated: "ENTITY_WITHER_HURT"
   revived: "ITEM_TOTEM_USE"

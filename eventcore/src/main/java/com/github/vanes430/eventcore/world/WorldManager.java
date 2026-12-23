@@ -12,16 +12,20 @@ import org.bukkit.GameRules;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.WorldBorder;
+import org.bukkit.WorldCreator;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.stream.Stream;
 import com.github.vanes430.eventcore.EventCore;
 import com.github.vanes430.eventcore.EventCorePlugin;
@@ -186,6 +190,119 @@ public final class WorldManager {
             lockMorningAndClearWeather(world);
             return world;
         });
+    }
+
+    /**
+     * Clone a template world folder and load the copy as a new Bukkit world.
+     *
+     * <p>The template directory is copied asynchronously into the server's
+     * world container under {@code targetWorldName}; {@code uid.dat} and
+     * {@code session.lock} are skipped so Paper generates a fresh world UID
+     * cleanly. Any stale, unloaded folder with the target name is deleted
+     * first. The copied world is then created on the main thread and locked to
+     * morning and clear weather, exactly like {@link #createWorld(String, WorldKind)}.</p>
+     *
+     * @param templateDir     existing template world directory to clone; must not be {@code null}
+     * @param targetWorldName name of the new world; must not be {@code null} or blank
+     * @return a future completing with the loaded world, or failing with
+     *         {@link IllegalArgumentException} for invalid arguments or
+     *         {@link IllegalStateException} when the world is already loaded or loading fails
+     */
+    public CompletableFuture<World> createWorldFromTemplate(final Path templateDir,
+                                                            final String targetWorldName) {
+        if (templateDir == null || !Files.exists(templateDir) || !Files.isDirectory(templateDir)) {
+            return failedFuture(new IllegalArgumentException(
+                    "templateDir must be an existing directory: " + templateDir));
+        }
+        if (targetWorldName == null || targetWorldName.isBlank()) {
+            return failedFuture(new IllegalArgumentException("targetWorldName must not be blank"));
+        }
+        if (Bukkit.getWorld(targetWorldName) != null) {
+            return failedFuture(new IllegalStateException(
+                    "World is already loaded: " + targetWorldName));
+        }
+        EventCorePlugin plugin = EventCorePlugin.getInstance();
+        if (plugin == null || !plugin.isEnabled()) {
+            return failedFuture(new IllegalStateException("EventCore is not enabled"));
+        }
+
+        Path targetDirectory = Bukkit.getWorldContainer().toPath().resolve(targetWorldName);
+        CompletableFuture<World> result = new CompletableFuture<>();
+        CompletableFuture.runAsync(() -> copyTemplateWorld(templateDir, targetDirectory))
+                .whenComplete((ignored, throwable) -> {
+                    if (throwable != null) {
+                        result.completeExceptionally(unwrap(throwable));
+                        return;
+                    }
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        try {
+                            World world = Bukkit.createWorld(new WorldCreator(targetWorldName));
+                            if (world == null) {
+                                result.completeExceptionally(new IllegalStateException(
+                                        "Failed to load world from template: " + targetWorldName));
+                                return;
+                            }
+                            lockMorningAndClearWeather(world);
+                            result.complete(world);
+                        } catch (RuntimeException exception) {
+                            result.completeExceptionally(exception);
+                        }
+                    });
+                });
+        return result;
+    }
+
+    /**
+     * Copy a template world directory into {@code targetDirectory}, removing a
+     * stale target folder first and skipping {@code uid.dat} and
+     * {@code session.lock}. Runs off the main thread.
+     */
+    private static void copyTemplateWorld(final Path templateDir, final Path targetDirectory) {
+        deleteDirectory(targetDirectory);
+        if (Files.exists(targetDirectory)) {
+            throw new UncheckedIOException(new IOException(
+                    "Failed to remove stale world folder " + targetDirectory));
+        }
+        try {
+            Files.createDirectories(targetDirectory);
+            try (Stream<Path> paths = Files.walk(templateDir)) {
+                for (Path source : paths.toList()) {
+                    Path relative = templateDir.relativize(source);
+                    if (relative.toString().isEmpty()) {
+                        continue;
+                    }
+                    String fileName = source.getFileName().toString();
+                    if (fileName.equals("uid.dat") || fileName.equals("session.lock")) {
+                        continue;
+                    }
+                    Path destination = targetDirectory.resolve(relative);
+                    if (Files.isDirectory(source)) {
+                        Files.createDirectories(destination);
+                    } else {
+                        Path parent = destination.getParent();
+                        if (parent != null) {
+                            Files.createDirectories(parent);
+                        }
+                        Files.copy(source, destination, StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+            }
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+    }
+
+    private static <T> CompletableFuture<T> failedFuture(final Throwable throwable) {
+        CompletableFuture<T> future = new CompletableFuture<>();
+        future.completeExceptionally(throwable);
+        return future;
+    }
+
+    private static Throwable unwrap(final Throwable throwable) {
+        if (throwable instanceof CompletionException && throwable.getCause() != null) {
+            return throwable.getCause();
+        }
+        return throwable;
     }
 
     /**

@@ -18,6 +18,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collection;
@@ -553,6 +554,25 @@ public final class EventCore {
                                                        final WorldKind worldKind,
                                                        final Long seed) {
         return getPlugin().getWorldManager().createWorld(worldName, worldKind, seed);
+    }
+
+    /**
+     * Clone a template world folder and load the copy as a new world.
+     *
+     * <p>The template directory is copied asynchronously into the server's world
+     * container under {@code targetWorldName}, skipping {@code uid.dat} and
+     * {@code session.lock}; the world is then loaded on the main thread and
+     * locked to morning and clear weather.</p>
+     *
+     * @param templateDir     existing template world directory to clone
+     * @param targetWorldName name of the new world
+     * @return a future completing with the loaded world, or failing with
+     *         {@link IllegalArgumentException} for invalid arguments or
+     *         {@link IllegalStateException} when the world is already loaded or loading fails
+     */
+    public static CompletableFuture<World> createWorldFromTemplate(final Path templateDir,
+                                                                   final String targetWorldName) {
+        return getPlugin().getWorldManager().createWorldFromTemplate(templateDir, targetWorldName);
     }
 
     /**

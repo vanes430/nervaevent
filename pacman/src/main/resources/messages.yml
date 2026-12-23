@@ -2,6 +2,9 @@
 # Copied to plugins/Pacman/messages.yml on first run.
 enabled: "<green>Pacman enabled."
 disabled: "<red>Pacman disabled."
+world:
+  created: "<yellow>Arena Pacman siap! Bersiaplah..."
+  template-missing: "<yellow>[Pacman] Template arena tidak ditemukan, menggunakan dunia default."
 # Registration display texts (accent: yellow).
 registration:
   open:
@@ -23,3 +26,43 @@ registration:
     started-chat: "<green><bold>EVENT %eventcore_active_event% DIMULAI!</bold></green>"
     started-title: "<green><bold>GO!"
     started-subtitle: "<yellow>%eventcore_active_event%"
+game:
+  eater-item:
+    name: "<gold><bold>Alat Pemakan</bold></gold>"
+    cant-drop: "<red>Alat Pemakan tidak bisa dijatuhkan!"
+  eat:
+    too-small: "<red>Ukuranmu terlalu kecil! Butuh minimal <yellow><ratio>x</yellow> lebih besar."
+    ate: "<green>Kamu memakan <yellow><victim></yellow>! Ukuran: <gold><size>x</gold>"
+  bossbar:
+    stats: "<yellow>Ukuran: <gold><size>x</gold> <gray>·</gray> <white>Poin: <green><points></green> <gray>·</gray> <white>Nyawa: <red><lives>/<max_lives></red>"
+  scoreboard:
+    title: "<yellow><bold>Pacman"
+    line-1: "<white>Ukuran: <gold><size>x"
+    line-2: "<white>Poin: <green><points>"
+    line-3: "<white>Nyawa: <red><lives>/<max_lives>"
+    line-4: "<white>Hidup: <yellow><alive>"
+    line-5: "<white>Peringkat: <aqua>#<rank>"
+    line-6: "<gray>%eventcore_time_wib%"
+  respawn:
+    countdown-title: "<yellow><bold>RESPAWN"
+    countdown-subtitle: "<gray>Kembali dalam <yellow><seconds></yellow> detik"
+    revived-title: "<green><bold>HIDUP KEMBALI!"
+    revived-subtitle: "<gray>Sisa nyawa: <red><lives>/<max_lives></red>"
+    revived-chat: "<green>Kamu respawn dengan ukuran 1.0x! Sisa nyawa: <yellow><lives>/<max_lives></yellow>"
+  eliminated:
+    title: "<red><bold>TERELIMINASI!</bold></red>"
+    subtitle: "<gray>Kamu telah gugur dari pertandingan</gray>"
+    chat: "<red><bold>KAMU TERELIMINASI!</bold></red>"
+    broadcast: "<red><bold>✖</bold></red> <yellow><player></yellow> <gray>telah tereliminasi!</gray>"
+  winner:
+    chat: |-
+      <gold><bold>===== PEMENANG PACMAN =====</bold></gold>
+      <yellow>Juara 1: <white><winner></white></yellow>
+      <gray>Juara 2: <white><second></white></gray>
+      <gold>Juara 3: <white><third></white></gold>
+    title: "<gold><bold>PERTANDINGAN SELESAI!"
+    subtitle: "<yellow>Juara 1: <white><winner>"
+  failed:
+    chat: "<red>Pertandingan Pacman gagal: tidak ada pemain tersisa."
+    title: "<red><bold>EVENT GAGAL"
+    subtitle: "<gray>Tidak ada pemain tersisa"

@@ -6,20 +6,15 @@ import com.github.vanes430.pacman.combat.EatCombatService;
 import com.github.vanes430.pacman.session.PacmanSession;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
-import org.bukkit.boss.BarColor;
-import org.bukkit.boss.BarStyle;
-import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Per-player right-hand scoreboard (EventTabScoreboardService + Bukkit fallback)
- * AND live per-player BossBar displaying Size, Points/Eats, and Lives/Respawns.
+ * displaying Size, Score, Lives, Alive count, Rank, and time.
  */
 public final class PacmanScoreboardService {
 
@@ -33,7 +28,6 @@ public final class PacmanScoreboardService {
 
     private final PacmanSession session;
     private final EventTabScoreboardService tabScoreboard;
-    private final Map<UUID, BossBar> bossBars = new ConcurrentHashMap<>();
     private BukkitTask refreshTask;
 
     public PacmanScoreboardService(final PacmanSession session) {
@@ -57,10 +51,6 @@ public final class PacmanScoreboardService {
             refreshTask.cancel();
             refreshTask = null;
         }
-        for (BossBar bar : bossBars.values()) {
-            bar.removeAll();
-        }
-        bossBars.clear();
         tabScoreboard.clear();
         for (Player player : session.onlineParticipants()) {
             EventCore.removeScoreboard(player);
@@ -72,15 +62,16 @@ public final class PacmanScoreboardService {
             return;
         }
         Map<String, String> placeholders = placeholdersFor(player);
-        String title = toLegacy(resolve(player, session.plugin().getMessages().getRawMessage("game.scoreboard.title"), placeholders));
-        List<String> lines = buildLegacyLines(player, placeholders);
         if (tabScoreboard.isAvailable()) {
+            // Always remove EventCore's registration scoreboard before showing the TAB game scoreboard.
+            EventCore.removeScoreboard(player);
+            String title = toLegacy(resolve(player, session.plugin().getMessages().getRawMessage("game.scoreboard.title"), placeholders));
+            List<String> lines = buildLegacyLines(player, placeholders);
             tabScoreboard.show(player, title, lines);
         } else {
             EventCore.showScoreboard(session.plugin(), player, "game.scoreboard.title",
                     SCOREBOARD_LINE_KEYS, placeholders);
         }
-        ensureBossBar(player, placeholders);
     }
 
     public void updatePlayer(final Player player) {
@@ -91,11 +82,15 @@ public final class PacmanScoreboardService {
         if (tabScoreboard.isAvailable()) {
             String title = toLegacy(resolve(player, session.plugin().getMessages().getRawMessage("game.scoreboard.title"), placeholders));
             List<String> lines = buildLegacyLines(player, placeholders);
-            tabScoreboard.update(player, title, lines);
+            if (!tabScoreboard.hasScoreboard(player.getUniqueId())) {
+                EventCore.removeScoreboard(player);
+                tabScoreboard.show(player, title, lines);
+            } else {
+                tabScoreboard.update(player, title, lines);
+            }
         } else {
-            EventCore.setScoreboardPlaceholders(player, placeholders);
+            EventCore.updateScoreboardPlaceholders(player, placeholders);
         }
-        ensureBossBar(player, placeholders);
     }
 
     public void updateAll() {
@@ -111,33 +106,8 @@ public final class PacmanScoreboardService {
         if (player == null) {
             return;
         }
-        BossBar bar = bossBars.remove(player.getUniqueId());
-        if (bar != null) {
-            bar.removeAll();
-        }
         tabScoreboard.remove(player);
         EventCore.removeScoreboard(player);
-    }
-
-    private void ensureBossBar(final Player player, final Map<String, String> placeholders) {
-        String text = resolve(player, session.plugin().getMessages().getRawMessage("game.bossbar.stats"), placeholders);
-        double size = session.sizeService().getSize(player.getUniqueId());
-        double min = session.settings().getMinSize();
-        double max = session.settings().getMaxSize();
-        double progress = max > min ? Math.max(0.0, Math.min(1.0, (size - min) / (max - min))) : 1.0;
-
-        BossBar bar = bossBars.computeIfAbsent(player.getUniqueId(), uuid -> {
-            BossBar created = Bukkit.createBossBar("", BarColor.YELLOW, BarStyle.SOLID);
-            created.addPlayer(player);
-            return created;
-        });
-        String legacy = LegacyComponentSerializer.legacySection()
-                .serialize(EventCore.parseMiniMessage(text));
-        bar.setTitle(legacy);
-        bar.setProgress(progress);
-        if (!bar.getPlayers().contains(player)) {
-            bar.addPlayer(player);
-        }
     }
 
     private List<String> buildLegacyLines(final Player player, final Map<String, String> placeholders) {

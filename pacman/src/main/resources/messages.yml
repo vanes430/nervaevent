@@ -33,8 +33,6 @@ game:
   eat:
     too-small: "<red>Ukuranmu terlalu kecil! Butuh minimal <yellow><ratio>x</yellow> lebih besar."
     ate: "<green>Kamu memakan <yellow><victim></yellow>! Ukuran: <gold><size>x</gold>"
-  bossbar:
-    stats: "<yellow>Ukuran: <gold><size>x</gold> <gray>·</gray> <white>Poin: <green><points></green> <gray>·</gray> <white>Nyawa: <red><lives>/<max_lives></red>"
   scoreboard:
     title: "<yellow><bold>Pacman"
     line-1: "<white>Ukuran: <gold><size>x"

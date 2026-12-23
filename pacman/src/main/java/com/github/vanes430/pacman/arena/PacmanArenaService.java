@@ -3,6 +3,7 @@ package com.github.vanes430.pacman.arena;
 import com.github.vanes430.eventcore.EventCore;
 import com.github.vanes430.pacman.PacmanPlugin;
 import com.github.vanes430.pacman.config.PacmanSettings;
+import org.bukkit.Difficulty;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -55,6 +56,7 @@ public final class PacmanArenaService {
                     settings.getBorderSize(),
                     settings.getBorderWarningDistance(),
                     settings.getBorderWarningTimeSeconds());
+            world.setDifficulty(Difficulty.PEACEFUL);
             return world;
         });
     }

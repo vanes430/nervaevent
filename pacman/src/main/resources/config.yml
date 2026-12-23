@@ -5,12 +5,11 @@
 minimum-players: 3
 
 world:
-  name: "pacman"
+  name: "pacman_arena"
 
 arena:
-  # Template folder copied to create a fresh arena world each match.
-  # Falls back to EventCore.createWorld(world.name, WorldKind.NORMAL) if missing.
-  template-folder: "plugins/Pacman/arena-template"
+  # Template folder copied to create a fresh arena world each match (never deleted).
+  template-folder: "pacman"
   center-x: 0.0
   center-z: 0.0
   # Static world border diameter (no shrinking).

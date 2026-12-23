@@ -93,12 +93,7 @@ public final class PacmanScoreboardService {
             List<String> lines = buildLegacyLines(player, placeholders);
             tabScoreboard.update(player, title, lines);
         } else {
-            if (!EventCore.hasScoreboard(player)) {
-                EventCore.showScoreboard(session.plugin(), player, "game.scoreboard.title",
-                        SCOREBOARD_LINE_KEYS, placeholders);
-            } else {
-                EventCore.setScoreboardPlaceholders(player, placeholders);
-            }
+            EventCore.setScoreboardPlaceholders(player, placeholders);
         }
         ensureBossBar(player, placeholders);
     }

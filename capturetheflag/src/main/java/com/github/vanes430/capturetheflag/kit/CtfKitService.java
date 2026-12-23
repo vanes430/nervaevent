@@ -66,7 +66,9 @@ public final class CtfKitService {
         inv.setItem(16, potion(Material.POTION, PotionType.STRONG_STRENGTH));
         inv.setItem(17, new ItemStack(Material.ENDER_PEARL, 16));
 
-        for (int slot = 18; slot <= 35; slot++) {
+        inv.setItem(18, new ItemStack(Material.LADDER, 64));
+
+        for (int slot = 19; slot <= 35; slot++) {
             inv.setItem(slot, potion(Material.SPLASH_POTION, PotionType.STRONG_HEALING));
         }
         player.updateInventory();

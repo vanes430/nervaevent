@@ -9,7 +9,7 @@ world:
 
 arena:
   # Template folder copied to create a fresh arena world each match (never deleted).
-  template-folder: "pacman"
+  template-folder: "plugins/Pacman/arena-template"
   center-x: 0.0
   center-z: 0.0
   # Static world border diameter (no shrinking).

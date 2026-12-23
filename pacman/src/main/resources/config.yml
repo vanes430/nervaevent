@@ -35,9 +35,9 @@ food:
   max-count: 300
   refill-interval-ticks: 40
   refill-batch: 15
-  pickup-radius: 1.6
-  mass-per-pellet: 5.0
-  points-per-pellet: 1
+  pickup-radius: 3.2
+  mass-per-pellet: 10.0
+  points-per-pellet: 10
 
 eat:
   # Attacker must be at least 20% larger than the victim (attackerSize >= victimSize * 1.20).
@@ -54,7 +54,7 @@ respawn:
 
 sprint:
   # Vanilla double-W sprint drains mass slowly while dropping a snowball behind.
-  drain-mass-per-second: 8.0
+  drain-mass-per-second: 4.0
   pellet-drop-interval-ticks: 10
 
 glow:

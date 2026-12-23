@@ -29,6 +29,7 @@ public final class FoodPelletService {
     private final PacmanSession session;
     private final Set<UUID> pellets = ConcurrentHashMap.newKeySet();
     private BukkitTask refillTask;
+    private BukkitTask pickupTask;
 
     public FoodPelletService(final PacmanSession session) {
         this.session = session;
@@ -43,12 +44,17 @@ public final class FoodPelletService {
         }
         long interval = session.settings().getFoodRefillIntervalTicks();
         refillTask = Bukkit.getScheduler().runTaskTimer(session.plugin(), this::refillBatch, interval, interval);
+        pickupTask = Bukkit.getScheduler().runTaskTimer(session.plugin(), this::scanExtendedPickup, 2L, 2L);
     }
 
     public void stop() {
         if (refillTask != null) {
             refillTask.cancel();
             refillTask = null;
+        }
+        if (pickupTask != null) {
+            pickupTask.cancel();
+            pickupTask = null;
         }
         clearAll();
     }
@@ -80,14 +86,39 @@ public final class FoodPelletService {
         if (!(event.getEntity() instanceof Player player) || !session.isRunning()) {
             return;
         }
+        consumePellet(player, event.getItem());
+    }
+
+    private void scanExtendedPickup() {
+        if (!session.isRunning()) {
+            return;
+        }
+        double radius = session.settings().getFoodPickupRadius();
+        if (radius <= 0.0) {
+            return;
+        }
+        for (Player player : session.onlineAlivePlayers()) {
+            if (player.getGameMode() != org.bukkit.GameMode.SURVIVAL) {
+                continue;
+            }
+            for (Entity nearby : player.getNearbyEntities(radius, radius, radius)) {
+                if (nearby instanceof Item item && item.isValid() && !item.isDead()
+                        && item.getPickupDelay() <= 0 && pellets.contains(item.getUniqueId())) {
+                    consumePellet(player, item);
+                }
+            }
+        }
+    }
+
+    private void consumePellet(final Player player, final Item item) {
         PacmanSession.Participant data = session.getParticipant(player.getUniqueId());
         if (data == null || data.eliminated || player.getGameMode() != org.bukkit.GameMode.SURVIVAL) {
             return;
         }
-        if (!pellets.remove(itemId)) {
+        if (!pellets.remove(item.getUniqueId())) {
             return;
         }
-        event.getItem().remove();
+        item.remove();
         session.sizeService().addMass(player, session.settings().getFoodMassPerPellet());
         int pointGain = session.settings().getFoodPointsPerPellet();
         if (pointGain > 0) {

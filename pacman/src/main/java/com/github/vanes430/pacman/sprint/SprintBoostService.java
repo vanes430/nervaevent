@@ -50,6 +50,10 @@ public final class SprintBoostService {
                 continue;
             }
             session.sizeService().setMass(player, Math.max(minMass, currentMass - drain));
+            PacmanSession.Participant data = session.getParticipant(player.getUniqueId());
+            if (data != null && data.points > 0) {
+                data.points = Math.max(0, data.points - (int) Math.round(drain));
+            }
             Vector back = player.getLocation().getDirection().setY(0.0);
             if (back.lengthSquared() > 0.001) {
                 back.normalize().multiply(-1.0);

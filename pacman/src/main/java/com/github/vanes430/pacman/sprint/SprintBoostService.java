@@ -3,6 +3,7 @@ package com.github.vanes430.pacman.sprint;
 import com.github.vanes430.pacman.session.PacmanSession;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
@@ -60,6 +61,11 @@ public final class SprintBoostService {
             }
             Location dropLoc = player.getLocation().clone().add(back);
             session.foodService().spawnPelletAt(dropLoc);
+            if (dropLoc.getWorld() != null) {
+                Location trailLoc = dropLoc.clone().add(0.0, 0.25, 0.0);
+                dropLoc.getWorld().spawnParticle(Particle.CLOUD, trailLoc, 3, 0.15, 0.05, 0.15, 0.01);
+                dropLoc.getWorld().spawnParticle(Particle.SNOWFLAKE, trailLoc, 2, 0.18, 0.08, 0.18, 0.01);
+            }
             session.uiService().updatePlayer(player);
         }
     }

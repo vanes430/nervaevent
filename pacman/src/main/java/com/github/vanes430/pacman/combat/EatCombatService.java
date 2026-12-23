@@ -7,6 +7,7 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -141,6 +142,11 @@ public final class EatCombatService {
         EventCore.playSound(attacker, session.settings().getSounds().eat(), 1.0f, 1.1f);
         EventCore.playKillEffects(deathLoc, attacker, true,
                 Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.9f, 1.3f);
+        if (deathLoc.getWorld() != null) {
+            Location burstLoc = deathLoc.clone().add(0.0, 0.8, 0.0);
+            deathLoc.getWorld().spawnParticle(Particle.CRIT, burstLoc, 14, 0.45, 0.45, 0.45, 0.15);
+            deathLoc.getWorld().spawnParticle(Particle.SNOWFLAKE, burstLoc, 12, 0.5, 0.4, 0.5, 0.05);
+        }
         EventCore.broadcastKillFeed(session.onlineParticipants(), victim.getName(), attacker, "player");
         session.plugin().getMessages().sendActionBar(attacker, "game.eat.ate",
                 Map.of("victim", victim.getName(), "size", formatSize(newSize)));

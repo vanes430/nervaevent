@@ -48,6 +48,7 @@ flowchart TD
     CH --> EC
     TAB --> EC
     PE --> PB
+    PE --> PM
     FG -. "softdepend" .-> PB
 ```
 
@@ -59,7 +60,7 @@ flowchart TD
 | `pvpbattleground` | `PvPBattleGround` | Team PvP minigame | 3-player teams, chainmail starter kit, shrinking border, 1x revive with 3s spectator countdown, PacketEvents teammate glow, Floodgate spectator support | `EventCore`, `packetevents` (`Floodgate`, `TAB` softdepend) |
 | `risinglava` | `RisingLava` | Solo survival minigame | Phase 1 gathering, Phase 2 alternating lava/border stages, 1x revive, sudden death, centralized killfeed | `EventCore` (`TAB` softdepend) |
 | `capturetheflag` | `CaptureTheFlag` | Team flag-capture minigame | Team-based objective minigame included in the suite | `EventCore` |
-| `pacman` | `Pacman` | Solo arcade minigame | Solo arcade minigame included in the suite | `EventCore` |
+| `pacman` | `Pacman` | Solo Slither.io-style minigame | Template arena (`arena-template`), `SNOWBALL` pellets (150–300), Slither.io `mass -> SCALE` curve, PDC eater stick, 2x revive, PacketEvents per-viewer RED edible glow + Top 5 glow, vanilla sprint trail, TAB scoreboard | `EventCore`, `packetevents` |
 
 ## Requirements
 
@@ -71,7 +72,7 @@ flowchart TD
   - `PlaceholderAPI` (2.11.x)
   - `Chunky` (1.4.x)
   - `TAB` (6.3.x API)
-  - `packetevents` (required by `PvPBattleground`)
+  - `packetevents` (required by `PvPBattleground` and `Pacman`)
 - **Optional**
   - `Floodgate` (soft dependency for `PvPBattleground` spectators)
   - `EssentialsX` (`plugins/Essentials/spawn.yml` is read for lobby spawn fallback when present)
@@ -117,5 +118,6 @@ It computes the next build number from existing `v<base_version>-build.*` tags, 
 | [Architecture & EventCore API](docs/architecture.md) | Shared services, static facades, lifecycle, config, and message keys |
 | [PvPBattleground Guide](docs/pvpbattleground.md) | Full gameplay, team, border, revive, glow, audio, and config guide |
 | [RisingLava Guide](docs/risinglava.md) | Full phase, lava/border, revive, killfeed, and config guide |
+| [Pacman Guide](docs/pacman.md) | Full Slither.io-style mass/scale, food pellets, eating combat, PacketEvents glow, and config guide |
 | [Commands & Permissions](docs/commands-and-permissions.md) | Every command, subcommand, usage, permission, and tab completion |
 | [Development & Release CI/CD](docs/development-and-release.md) | Local builds, Javadocs, versioning, and GitHub Actions release workflow |

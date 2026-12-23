@@ -47,7 +47,8 @@ Every module keeps its entry plugin class in the root package (`plugin.yml` `mai
 - **`eventcore/`** — root: `EventCore`, `EventCorePlugin`; sub-packages: `combat/`, `command/`, `config/`, `effects/`, `listener/`, `placeholder/`, `registration/`, `ui/`, `util/`, `winner/`, `world/`.
 - **`pvpbattleground/`** — root: `PvPBattleGroundPlugin`; sub-packages: `arena/`, `combat/` (`PvPBattlegroundCombatService`, `ReviveSpectateService`, `DamageHandler`, `PvPBattlegroundTeamGlowService`, `PvPBattlegroundParticipantRegistry`), `config/`, `effects/`, `listener/`, `session/`, `spectator/`, `team/`, `ui/`.
 - **`risinglava/`** — root: `RisingLavaPlugin`; sub-packages: `arena/`, `combat/` (`RisingLavaRespawnService`, `PlayerBuffService`, `RisingLavaHazardService`, `RisingLavaParticipantRegistry`), `config/`, `effects/`, `listener/`, `phase/`, `session/`, `ui/`.
-- **`pacman/`** and **`capturetheflag/`** — single entry plugin class in the root package, importing `EventCore` sub-packages such as `com.github.vanes430.eventcore.registration.EventMinigame` and `com.github.vanes430.eventcore.config.MessageFile`.
+- **`pacman/`** — root: `PacmanPlugin`; sub-packages: `arena/`, `combat/` (`EatCombatService`, `TopFiveGlowService`), `config/`, `food/`, `listener/`, `session/`, `size/`, `sprint/`, `ui/` (requires `EventCore` and `packetevents`).
+- **`capturetheflag/`** — single entry plugin class in the root package, importing `EventCore` sub-packages such as `com.github.vanes430.eventcore.registration.EventMinigame` and `com.github.vanes430.eventcore.config.MessageFile`.
 
 ## Multi-Module Gradle Build
 

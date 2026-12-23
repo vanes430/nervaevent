@@ -4,4 +4,4 @@ main: com.github.vanes430.pacman.PacmanPlugin
 api-version: '1.21'
 authors: [vanes430]
 description: Pacman minigame plugin.
-depend: [EventCore]
+depend: [EventCore, packetevents]

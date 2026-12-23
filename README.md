@@ -49,6 +49,7 @@ flowchart TD
     TAB --> EC
     PE --> PB
     PE --> PM
+    PE --> CTF
     FG -. "softdepend" .-> PB
 ```
 
@@ -59,7 +60,7 @@ flowchart TD
 | `eventcore` | `EventCore` | Shared core library | Event lifecycle, `WorldManager`, `RegistrationManager`, `EventEffectsService`, `EventDeathReviveService`, `EventTabBossBar`, `EventTabScoreboardService`, `WinnerService`, config parsers | `Worlds`, `FastAsyncWorldEdit`, `PlaceholderAPI`, `Chunky`, `TAB` |
 | `pvpbattleground` | `PvPBattleGround` | Team PvP minigame | 3-player teams, chainmail starter kit, shrinking border, 1x revive with 3s spectator countdown, PacketEvents teammate glow, Floodgate spectator support | `EventCore`, `packetevents` (`Floodgate`, `TAB` softdepend) |
 | `risinglava` | `RisingLava` | Solo survival minigame | Phase 1 gathering, Phase 2 alternating lava/border stages, 1x revive, sudden death, centralized killfeed | `EventCore` (`TAB` softdepend) |
-| `capturetheflag` | `CaptureTheFlag` | Team flag-capture minigame | Team-based objective minigame included in the suite | `EventCore` |
+| `capturetheflag` | `CaptureTheFlag` | Team flag-capture minigame | Teams of 3, full Diamond PvP Kit, 3 flag sessions (`3×3×4` zone) with 30-frame waving `TextDisplay` hologram, manual loot drops, 2x revive, PacketEvents teammate glow | `EventCore`, `packetevents` |
 | `pacman` | `Pacman` | Solo Slither.io-style minigame | Template arena (`arena-template`), `SNOWBALL` pellets (150–300), Slither.io `mass -> SCALE` curve, PDC eater stick, 2x revive, PacketEvents per-viewer RED edible glow + Top 5 glow, vanilla sprint trail, TAB scoreboard | `EventCore`, `packetevents` |
 
 ## Requirements
@@ -72,7 +73,7 @@ flowchart TD
   - `PlaceholderAPI` (2.11.x)
   - `Chunky` (1.4.x)
   - `TAB` (6.3.x API)
-  - `packetevents` (required by `PvPBattleground` and `Pacman`)
+  - `packetevents` (required by `PvPBattleground`, `Pacman`, and `CaptureTheFlag`)
 - **Optional**
   - `Floodgate` (soft dependency for `PvPBattleground` spectators)
   - `EssentialsX` (`plugins/Essentials/spawn.yml` is read for lobby spawn fallback when present)
@@ -119,5 +120,6 @@ It computes the next build number from existing `v<base_version>-build.*` tags, 
 | [PvPBattleground Guide](docs/pvpbattleground.md) | Full gameplay, team, border, revive, glow, audio, and config guide |
 | [RisingLava Guide](docs/risinglava.md) | Full phase, lava/border, revive, killfeed, and config guide |
 | [Pacman Guide](docs/pacman.md) | Full Slither.io-style mass/scale, food pellets, eating combat, PacketEvents glow, and config guide |
+| [Capture The Flag Guide](docs/capturetheflag.md) | Full teams-of-3, Diamond PvP Kit, 3-session flag zone, animated hologram, and config guide |
 | [Commands & Permissions](docs/commands-and-permissions.md) | Every command, subcommand, usage, permission, and tab completion |
 | [Development & Release CI/CD](docs/development-and-release.md) | Local builds, Javadocs, versioning, and GitHub Actions release workflow |

@@ -21,7 +21,7 @@ arena:
 
 flag:
   x: 0.0
-  y: 65.0
+  y: 60.0
   z: 0.0
   width: 3.0
   length: 3.0

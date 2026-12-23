@@ -168,8 +168,11 @@ public final class RisingLavaParticipantRegistry {
         if (participant == null || !participant.eliminated) {
             return;
         }
-        Location location = lastKnownLocations.getOrDefault(
-                player.getUniqueId(), fallbackArenaLocation());
+        Location saved = lastKnownLocations.get(player.getUniqueId());
+        Location location = (saved != null && saved.getWorld() != null
+                && saved.getWorld().equals(session.world()))
+                ? saved
+                : fallbackArenaLocation();
         session.plugin().getServer().getScheduler().runTask(session.plugin(), () -> {
             if (!session.isRunning() || !player.isOnline()) {
                 return;

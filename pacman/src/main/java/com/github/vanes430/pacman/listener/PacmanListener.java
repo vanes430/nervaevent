@@ -2,6 +2,8 @@ package com.github.vanes430.pacman.listener;
 
 import com.github.vanes430.pacman.PacmanPlugin;
 import com.github.vanes430.pacman.session.PacmanSession;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -89,8 +91,15 @@ public final class PacmanListener implements Listener {
     @EventHandler
     public void onPlayerJoin(final PlayerJoinEvent event) {
         PacmanSession session = plugin.getActiveSession();
-        if (session != null) {
+        if (session != null && session.isRunning()) {
             session.handleJoin(event.getPlayer());
+            return;
         }
+        Player player = event.getPlayer();
+        AttributeInstance scale = player.getAttribute(Attribute.SCALE);
+        if (scale != null && scale.getBaseValue() != 1.0) {
+            scale.setBaseValue(1.0);
+        }
+        player.setGlowing(false);
     }
 }

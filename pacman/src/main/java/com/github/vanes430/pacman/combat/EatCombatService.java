@@ -81,6 +81,14 @@ public final class EatCombatService {
         return invulnerability.isInvulnerable(player.getUniqueId());
     }
 
+    public void cancelPlayerTasks(final UUID uuid) {
+        BukkitTask task = reviveTasks.remove(uuid);
+        if (task != null) {
+            task.cancel();
+        }
+        invulnerability.clear(uuid);
+    }
+
     public void stop() {
         for (BukkitTask task : new ArrayList<>(reviveTasks.values())) {
             task.cancel();

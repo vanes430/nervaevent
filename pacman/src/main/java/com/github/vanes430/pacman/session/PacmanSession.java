@@ -134,6 +134,7 @@ public final class PacmanSession {
         if (data == null) {
             return;
         }
+        combatService.cancelPlayerTasks(player.getUniqueId());
         glowService.clearPlayer(player);
         sizeService.restoreDefaultScale(player);
         uiService.removePlayer(player);
@@ -148,8 +149,11 @@ public final class PacmanSession {
             return;
         }
         if (data.eliminated) {
+            sizeService.restoreDefaultScale(player);
+            glowService.clearPlayer(player);
             player.setGameMode(GameMode.SPECTATOR);
             player.teleportAsync(arenaService.randomSafeLocation(world));
+            uiService.showPlayer(player);
         }
     }
 

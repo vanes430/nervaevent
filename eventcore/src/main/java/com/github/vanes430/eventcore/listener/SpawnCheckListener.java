@@ -1,8 +1,11 @@
 package com.github.vanes430.eventcore.listener;
 
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -56,12 +59,28 @@ public final class SpawnCheckListener implements Listener {
                 return;
             }
             // Sudah di dunia spawn (termasuk bila EssentialsX sudah memindahkan
-            // pemain saat join) → biarkan apa adanya.
+            // pemain saat join) → biarkan apa adanya, tapi tetap bersihkan sisa state
+            // pasca-event (glow/scale/spectator non-admin).
             if (player.getWorld().equals(spawnLocation.getWorld())) {
+                resetPostEventState(player);
                 return;
             }
             player.teleport(spawnLocation);
+            resetPostEventState(player);
         }, delayTicks);
+    }
+
+    private void resetPostEventState(final Player player) {
+        if (player.isGlowing()) {
+            player.setGlowing(false);
+        }
+        AttributeInstance scale = player.getAttribute(Attribute.SCALE);
+        if (scale != null && scale.getBaseValue() != 1.0) {
+            scale.setBaseValue(1.0);
+        }
+        if (!player.hasPermission("eventcore.admin") && player.getGameMode() == GameMode.SPECTATOR) {
+            player.setGameMode(GameMode.SURVIVAL);
+        }
     }
 
     /**

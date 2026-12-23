@@ -1,25 +1,71 @@
-# CaptureTheFlag messages — MiniMessage format.
+# Capture The Flag messages — MiniMessage format.
 # Copied to plugins/CaptureTheFlag/messages.yml on first run.
 enabled: "<green>CaptureTheFlag enabled."
 disabled: "<red>CaptureTheFlag disabled."
-# Registration display texts (accent: red).
+world:
+  created: "<aqua>Arena Capture The Flag siap! Bersiaplah..."
 registration:
   open:
     chat: "<green><bold>PENDAFTARAN %eventcore_active_event% DIBUKA!</bold></green> <gray>Ketik <white>/event daftar</white> untuk mendaftar."
-    title: "<red><bold>%eventcore_active_event%"
+    title: "<aqua><bold>%eventcore_active_event%"
     subtitle: "<green>Pendaftaran dibuka — /event daftar"
-    bossbar: "<red>Pendaftaran %eventcore_active_event% dibuka — <white>/event daftar"
+    bossbar: "<aqua>Pendaftaran %eventcore_active_event% dibuka — <white>/event daftar"
   close:
     chat: "<red><bold>PENDAFTARAN %eventcore_active_event% DITUTUP!</bold></red>"
-    title: "<red><bold>%eventcore_active_event%"
+    title: "<aqua><bold>%eventcore_active_event%"
     subtitle: "<red>Pendaftaran ditutup"
   scoreboard:
-    title: "<red><bold>%eventcore_active_event%"
+    title: "<aqua><bold>%eventcore_active_event%"
     line-1: "<white>Terdaftar: <yellow>%eventcore_registered_count%"
     line-2: "<gray>Pemain: <white>%eventcore_player_name%"
   start:
-    countdown-title: "<red><bold><seconds>"
+    countdown-title: "<aqua><bold><seconds>"
     countdown-subtitle: "<white>%eventcore_active_event% dimulai dalam <yellow><seconds></yellow> detik"
     started-chat: "<green><bold>EVENT %eventcore_active_event% DIMULAI!</bold></green>"
     started-title: "<green><bold>GO!"
-    started-subtitle: "<red>%eventcore_active_event%"
+    started-subtitle: "<aqua>%eventcore_active_event%"
+game:
+  team:
+    assigned: "<aqua>Kamu masuk ke <color><bold><team></bold></color>!"
+  scoreboard:
+    title: "<aqua><bold>Capture The Flag"
+    line-1: "<white>Tim: <color><team>"
+    line-2: "<white>Nyawa: <red><lives>/<max_lives>"
+    line-3: "<white>Sesi: <yellow><session>/<max_sessions>"
+    line-4: "<white>Bendera: <flag_status>"
+    line-5: "<white>Tim Hidup: <green><teams_alive>"
+    line-6: "<gray>%eventcore_time_wib%"
+  flag:
+    countdown: "<yellow>Bendera Sesi <session> muncul dalam <white><seconds>d</white>!"
+    spawned: "<aqua><bold>⚑</bold></aqua> <yellow>Bendera <white>Sesi <session></white> telah muncul di tengah arena! Rebut selama <white><capture_seconds> detik</white>!"
+    spawned-title: "<aqua><bold>BENDERA MUNCUL!"
+    spawned-subtitle: "<yellow>Sesi <session> — tahan zona 3x3x4 selama <capture_seconds>d"
+    capturing-actionbar: "<green><team></green> <gray>merebut bendera:</gray> <yellow><progress>d / <total>d</yellow>"
+    contested-actionbar: "<red><bold>KONTESTED!</bold></red> <gray>Progress direset!</gray>"
+    captured: "<gold><bold>⚑</bold></gold> <color><bold><team></bold></color> <green>memenangkan <white>Sesi <session></white> (<rank>)!</green>"
+    captured-title: "<gold><bold>JUARA <place>!"
+    captured-subtitle: "<color><team></color> <gray>merebut bendera Sesi <session>"
+  respawn:
+    countdown-title: "<yellow><bold>RESPAWN"
+    countdown-subtitle: "<gray>Kembali dalam <yellow><seconds></yellow> detik"
+    revived-title: "<green><bold>HIDUP KEMBALI!"
+    revived-subtitle: "<gray>Sisa nyawa: <red><lives>/<max_lives></red>"
+    revived-chat: "<green>Kamu respawn dengan Diamond PvP Kit! Sisa nyawa: <yellow><lives>/<max_lives></yellow>"
+  eliminated:
+    title: "<red><bold>TERELIMINASI!</bold></red>"
+    subtitle: "<gray>Kamu telah gugur dari pertandingan</gray>"
+    chat: "<red><bold>KAMU TERELIMINASI!</bold></red>"
+    broadcast: "<red><bold>✖</bold></red> <yellow><player></yellow> <gray>(<team>) telah tereliminasi!</gray>"
+    disconnect: "<red><bold>✖</bold></red> <yellow><player></yellow> <gray>(<team>) keluar dan tereliminasi!</gray>"
+  winner:
+    chat: |-
+      <gold><bold>===== PEMENANG CAPTURE THE FLAG =====</bold></gold>
+      <yellow>Juara 1: <white><winner></white></yellow>
+      <gray>Juara 2: <white><second></white></gray>
+      <gold>Juara 3: <white><third></white></gold>
+    title: "<gold><bold>EVENT SELESAI!"
+    subtitle: "<yellow>Juara 1: <white><winner>"
+  failed:
+    chat: "<red>Pertandingan Capture The Flag gagal: tidak ada tim tersisa."
+    title: "<red><bold>EVENT GAGAL"
+    subtitle: "<gray>Tidak ada tim tersisa"

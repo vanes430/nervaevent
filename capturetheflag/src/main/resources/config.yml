@@ -1,16 +1,64 @@
-# CaptureTheFlag configuration.
+# Capture The Flag (Team of 3) configuration.
 # Copied to plugins/CaptureTheFlag/config.yml on first run.
 
-# Registration boss bar color (BossBarColor: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE).
-registration:
-  bossbar-color: "RED"
+minimum-players: 3
+team-size: 3
 
-# Sidebar scoreboard (right side).
-# EventCore standalone placeholders (no PlaceholderAPI needed):
-#   %eventcore_time_wib%    → current Asia/Jakarta time, e.g. "Sabtu, 14:05:09"
-#   %eventcore_player_name% → player name
-scoreboard:
-  title: "<red><bold>CaptureTheFlag"
-  lines:
-    - "<red>CaptureTheFlag"
-    - "<white>%eventcore_time_wib%"
+world:
+  name: "ctf_arena"
+
+arena:
+  # Template folder copied to create a fresh arena world each match (never deleted).
+  template-folder: "plugins/CaptureTheFlag/arena-template"
+  center-x: 0.0
+  center-z: 0.0
+  # Static world border diameter (no shrinking).
+  border-size: 250.0
+  border-warning-distance: 5
+  border-warning-time-seconds: 10
+  spawn-min-y: 50
+  spawn-max-y: 120
+
+flag:
+  x: 0.0
+  y: 65.0
+  z: 0.0
+  width: 3.0
+  length: 3.0
+  height: 4.0
+  capture-seconds: 15
+  sessions: 3
+  spawn-delay-seconds: 60
+
+respawn:
+  # Each player starts with 2 respawn lives (3 total chances).
+  lives: 2
+  countdown-seconds: 3
+  invulnerability-seconds: 3
+
+registration:
+  bossbar-color: "BLUE"
+
+tab:
+  enabled: true
+  scoreboard-enabled: true
+
+sounds:
+  start: "ENTITY_PLAYER_LEVELUP"
+  flag-spawn: "ENTITY_WITHER_SPAWN"
+  capture-tick: "BLOCK_NOTE_BLOCK_PLING"
+  capture-win: "UI_TOAST_CHALLENGE_COMPLETE"
+  capture-contested: "BLOCK_NOTE_BLOCK_BASS"
+  eliminated: "ENTITY_WITHER_HURT"
+  revived: "ITEM_TOTEM_USE"
+  win: "UI_TOAST_CHALLENGE_COMPLETE"
+  lose: "ENTITY_WITHER_DEATH"
+
+fireworks:
+  enabled: true
+  duration-seconds: 30
+  interval-ticks: 15
+  count-per-spawn: 2
+  radius: 6.0
+  min-power: 1
+  max-power: 2

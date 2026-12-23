@@ -66,6 +66,8 @@ public final class SpawnCheckListener implements Listener {
                 return;
             }
             player.teleport(spawnLocation);
+            player.getInventory().clear();
+            player.setItemOnCursor(null);
             resetPostEventState(player);
         }, delayTicks);
     }

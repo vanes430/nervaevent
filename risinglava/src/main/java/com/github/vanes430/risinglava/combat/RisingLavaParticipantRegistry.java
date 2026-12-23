@@ -193,6 +193,14 @@ public final class RisingLavaParticipantRegistry {
         session.scoreboardService().removeGameScoreboard(player);
         session.phaseController().removePlayerFromBossBars(player);
         Participant participant = participants.get(player.getUniqueId());
+        if (participant != null) {
+            player.getInventory().clear();
+            player.setItemOnCursor(null);
+            if (player.getGameMode() == GameMode.SPECTATOR) {
+                player.setSpectatorTarget(null);
+                player.setGameMode(GameMode.SURVIVAL);
+            }
+        }
         if (participant == null || participant.eliminated) {
             return;
         }

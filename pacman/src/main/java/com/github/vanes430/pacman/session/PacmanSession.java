@@ -138,6 +138,12 @@ public final class PacmanSession {
         glowService.clearPlayer(player);
         sizeService.restoreDefaultScale(player);
         uiService.removePlayer(player);
+        player.getInventory().clear();
+        player.setItemOnCursor(null);
+        if (player.getGameMode() == GameMode.SPECTATOR) {
+            player.setSpectatorTarget(null);
+            player.setGameMode(GameMode.SURVIVAL);
+        }
         if (!data.eliminated && isRunning()) {
             combatService.eliminatePermanently(null, data);
         }

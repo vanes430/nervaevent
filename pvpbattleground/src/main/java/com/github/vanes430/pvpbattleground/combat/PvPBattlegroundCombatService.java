@@ -245,9 +245,18 @@ public final class PvPBattlegroundCombatService {
         session.scoreboardService().removeScoreboard(player);
         session.removePlayerFromBossBar(player);
         PvPBattlegroundParticipantRegistry registry = session.registry();
+        boolean wasSpectator = registry.isSpectator(player.getUniqueId());
         registry.removeSpectator(player.getUniqueId());
         PvPBattlegroundParticipantRegistry.Participant participant =
                 registry.getParticipant(player);
+        if (participant != null || wasSpectator) {
+            player.getInventory().clear();
+            player.setItemOnCursor(null);
+            if (player.getGameMode() == GameMode.SPECTATOR) {
+                player.setSpectatorTarget(null);
+                player.setGameMode(GameMode.SURVIVAL);
+            }
+        }
         if (participant == null || participant.eliminated) {
             return;
         }

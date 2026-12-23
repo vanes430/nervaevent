@@ -236,7 +236,12 @@ public final class EatCombatService {
                             Map.of("lives", String.valueOf(remaining),
                                     "max_lives", String.valueOf(maxLives)));
                     session.uiService().updatePlayer(player);
-                    session.glowService().refresh();
+                    session.glowService().renewPlayer(player);
+                    org.bukkit.Bukkit.getScheduler().runTaskLater(session.plugin(), () -> {
+                        if (session.isRunning() && !data.eliminated && player.isOnline()) {
+                            session.glowService().renewPlayer(player);
+                        }
+                    }, 2L);
                 },
                 () -> {
                     reviveTasks.remove(uuid);

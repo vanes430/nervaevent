@@ -1,8 +1,12 @@
 package com.github.vanes430.pacman.combat;
 
 import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.event.PacketListenerAbstract;
+import com.github.retrooper.packetevents.event.PacketListenerPriority;
+import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityData;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityDataTypes;
+import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerTeams;
 import com.github.vanes430.pacman.session.PacmanSession;
@@ -39,7 +43,9 @@ public final class TopFiveGlowService {
     private final PacmanSession session;
     private final Map<UUID, Set<String>> redMembersByViewer = new ConcurrentHashMap<>();
     private final Map<UUID, Set<UUID>> glowingByViewer = new ConcurrentHashMap<>();
+    private final Map<Integer, UUID> entityIdToUuid = new ConcurrentHashMap<>();
     private final Set<UUID> teamCreatedForViewer = ConcurrentHashMap.newKeySet();
+    private PacketListenerAbstract packetListener;
     private BukkitTask task;
 
     public TopFiveGlowService(final PacmanSession session) {
@@ -47,6 +53,7 @@ public final class TopFiveGlowService {
     }
 
     public void start() {
+        registerPacketListener();
         long interval = session.settings().getGlowIntervalTicks();
         task = Bukkit.getScheduler().runTaskTimer(session.plugin(), this::refresh, interval, interval);
     }
@@ -56,7 +63,25 @@ public final class TopFiveGlowService {
             task.cancel();
             task = null;
         }
+        unregisterPacketListener();
         clearAll();
+    }
+
+    public void renewPlayer(final Player player) {
+        if (player == null) {
+            return;
+        }
+        UUID uuid = player.getUniqueId();
+        String name = player.getName();
+        glowingByViewer.remove(uuid);
+        for (Set<UUID> targets : glowingByViewer.values()) {
+            targets.remove(uuid);
+        }
+        for (Map.Entry<UUID, Set<String>> entry : redMembersByViewer.entrySet()) {
+            entry.getValue().remove(name);
+        }
+        entityIdToUuid.put(player.getEntityId(), uuid);
+        refresh();
     }
 
     public void refresh() {
@@ -66,6 +91,10 @@ public final class TopFiveGlowService {
         int topCount = session.settings().getGlowTopCount();
         double minRatio = session.settings().getEatMinSizeRatio();
         List<Player> alive = session.onlineAlivePlayers();
+        entityIdToUuid.clear();
+        for (Player p : alive) {
+            entityIdToUuid.put(p.getEntityId(), p.getUniqueId());
+        }
         alive.sort(Comparator.comparingDouble(
                 (Player p) -> session.sizeService().getSize(p.getUniqueId())).reversed());
 
@@ -200,8 +229,114 @@ public final class TopFiveGlowService {
         }
         redMembersByViewer.clear();
         glowingByViewer.clear();
+        entityIdToUuid.clear();
         for (Player player : session.onlineParticipants()) {
             player.setGlowing(false);
+        }
+    }
+
+    private void registerPacketListener() {
+        if (packetListener != null) {
+            return;
+        }
+        packetListener = new PacmanGlowPacketListener();
+        try {
+            PacketEvents.getAPI().getEventManager().registerListener(packetListener);
+        } catch (RuntimeException | LinkageError ignored) {
+            packetListener = null;
+        }
+    }
+
+    private void unregisterPacketListener() {
+        if (packetListener == null) {
+            return;
+        }
+        try {
+            PacketEvents.getAPI().getEventManager().unregisterListener(packetListener);
+        } catch (RuntimeException | LinkageError ignored) {
+            // PacketEvents already shut down.
+        }
+        packetListener = null;
+    }
+
+    private final class PacmanGlowPacketListener extends PacketListenerAbstract {
+
+        private PacmanGlowPacketListener() {
+            super(PacketListenerPriority.NORMAL);
+        }
+
+        @Override
+        public void onPacketSend(final PacketSendEvent event) {
+            if (!session.isRunning()) {
+                return;
+            }
+            if (!(event.getPlayer() instanceof Player viewer)) {
+                return;
+            }
+            UUID viewerId = viewer.getUniqueId();
+            if (event.getPacketType() == PacketType.Play.Server.TEAMS) {
+                Set<String> redMembers = redMembersByViewer.get(viewerId);
+                if (redMembers == null || redMembers.isEmpty()) {
+                    return;
+                }
+                WrapperPlayServerTeams wrapper = new WrapperPlayServerTeams(event);
+                if (RED_TEAM_NAME.equals(wrapper.getTeamName())) {
+                    return;
+                }
+                WrapperPlayServerTeams.TeamMode mode = wrapper.getTeamMode();
+                if (mode != WrapperPlayServerTeams.TeamMode.CREATE
+                        && mode != WrapperPlayServerTeams.TeamMode.ADD_ENTITIES) {
+                    return;
+                }
+                Collection<String> players = wrapper.getPlayers();
+                if (players == null || players.isEmpty()) {
+                    return;
+                }
+                List<String> filtered = new ArrayList<>();
+                boolean changed = false;
+                for (String name : players) {
+                    if (redMembers.contains(name)) {
+                        changed = true;
+                    } else {
+                        filtered.add(name);
+                    }
+                }
+                if (!changed) {
+                    return;
+                }
+                if (mode == WrapperPlayServerTeams.TeamMode.ADD_ENTITIES && filtered.isEmpty()) {
+                    event.setCancelled(true);
+                    return;
+                }
+                wrapper.setPlayers(filtered);
+                event.markForReEncode(true);
+            } else if (event.getPacketType() == PacketType.Play.Server.ENTITY_METADATA) {
+                Set<UUID> glowing = glowingByViewer.get(viewerId);
+                if (glowing == null || glowing.isEmpty()) {
+                    return;
+                }
+                WrapperPlayServerEntityMetadata wrapper = new WrapperPlayServerEntityMetadata(event);
+                UUID targetId = entityIdToUuid.get(wrapper.getEntityId());
+                if (targetId == null || !glowing.contains(targetId)) {
+                    return;
+                }
+                List<EntityData<?>> metadata = wrapper.getEntityMetadata();
+                if (metadata == null) {
+                    return;
+                }
+                for (EntityData<?> data : metadata) {
+                    if (data.getIndex() == 0 && data.getValue() instanceof Byte flags) {
+                        byte updated = (byte) (flags | ENTITY_FLAGS_GLOWING);
+                        if (updated != flags) {
+                            @SuppressWarnings("unchecked")
+                            EntityData<Byte> byteData = (EntityData<Byte>) data;
+                            byteData.setValue(updated);
+                            event.markForReEncode(true);
+                        }
+                        break;
+                    }
+                }
+            }
         }
     }
 

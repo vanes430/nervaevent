@@ -61,8 +61,8 @@ public final class PacmanScoreboardService {
             bar.removeAll();
         }
         bossBars.clear();
+        tabScoreboard.clear();
         for (Player player : session.onlineParticipants()) {
-            tabScoreboard.remove(player);
             EventCore.removeScoreboard(player);
         }
     }
@@ -72,8 +72,8 @@ public final class PacmanScoreboardService {
             return;
         }
         Map<String, String> placeholders = placeholdersFor(player);
-        String title = resolve(player, session.plugin().getMessages().getRawMessage("game.scoreboard.title"), placeholders);
-        List<String> lines = buildLines(player, placeholders);
+        String title = toLegacy(resolve(player, session.plugin().getMessages().getRawMessage("game.scoreboard.title"), placeholders));
+        List<String> lines = buildLegacyLines(player, placeholders);
         if (tabScoreboard.isAvailable()) {
             tabScoreboard.show(player, title, lines);
         } else {
@@ -88,12 +88,17 @@ public final class PacmanScoreboardService {
             return;
         }
         Map<String, String> placeholders = placeholdersFor(player);
-        List<String> lines = buildLines(player, placeholders);
         if (tabScoreboard.isAvailable()) {
-            String title = resolve(player, session.plugin().getMessages().getRawMessage("game.scoreboard.title"), placeholders);
+            String title = toLegacy(resolve(player, session.plugin().getMessages().getRawMessage("game.scoreboard.title"), placeholders));
+            List<String> lines = buildLegacyLines(player, placeholders);
             tabScoreboard.update(player, title, lines);
         } else {
-            EventCore.setScoreboardPlaceholders(player, placeholders);
+            if (!EventCore.hasScoreboard(player)) {
+                EventCore.showScoreboard(session.plugin(), player, "game.scoreboard.title",
+                        SCOREBOARD_LINE_KEYS, placeholders);
+            } else {
+                EventCore.setScoreboardPlaceholders(player, placeholders);
+            }
         }
         ensureBossBar(player, placeholders);
     }
@@ -140,15 +145,20 @@ public final class PacmanScoreboardService {
         }
     }
 
-    private List<String> buildLines(final Player player, final Map<String, String> placeholders) {
+    private List<String> buildLegacyLines(final Player player, final Map<String, String> placeholders) {
         var messages = session.plugin().getMessages();
         return List.of(
-                resolve(player, messages.getRawMessage("game.scoreboard.line-1"), placeholders),
-                resolve(player, messages.getRawMessage("game.scoreboard.line-2"), placeholders),
-                resolve(player, messages.getRawMessage("game.scoreboard.line-3"), placeholders),
-                resolve(player, messages.getRawMessage("game.scoreboard.line-4"), placeholders),
-                resolve(player, messages.getRawMessage("game.scoreboard.line-5"), placeholders),
-                resolve(player, messages.getRawMessage("game.scoreboard.line-6"), placeholders));
+                toLegacy(resolve(player, messages.getRawMessage("game.scoreboard.line-1"), placeholders)),
+                toLegacy(resolve(player, messages.getRawMessage("game.scoreboard.line-2"), placeholders)),
+                toLegacy(resolve(player, messages.getRawMessage("game.scoreboard.line-3"), placeholders)),
+                toLegacy(resolve(player, messages.getRawMessage("game.scoreboard.line-4"), placeholders)),
+                toLegacy(resolve(player, messages.getRawMessage("game.scoreboard.line-5"), placeholders)),
+                toLegacy(resolve(player, messages.getRawMessage("game.scoreboard.line-6"), placeholders)));
+    }
+
+    private static String toLegacy(final String miniMessage) {
+        return LegacyComponentSerializer.legacySection()
+                .serialize(EventCore.parseMiniMessage(miniMessage));
     }
 
     private Map<String, String> placeholdersFor(final Player player) {

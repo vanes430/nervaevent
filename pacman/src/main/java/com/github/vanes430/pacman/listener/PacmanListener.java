@@ -118,6 +118,10 @@ public final class PacmanListener implements Listener {
         if (scale != null && scale.getBaseValue() != 1.0) {
             scale.setBaseValue(1.0);
         }
+        AttributeInstance reach = player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+        if (reach != null && reach.getBaseValue() != 3.0) {
+            reach.setBaseValue(3.0);
+        }
         player.setGlowing(false);
     }
 }

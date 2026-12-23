@@ -60,6 +60,8 @@ public final class PlayerSizeService {
         return Math.max(settings.getMinSize(), Math.min(settings.getMaxSize(), raw));
     }
 
+    private static final double DEFAULT_ENTITY_INTERACTION_RANGE = 3.0;
+
     private static void applyScale(final Player player, final double scale) {
         if (player == null || !player.isOnline()) {
             return;
@@ -67,6 +69,10 @@ public final class PlayerSizeService {
         AttributeInstance attr = player.getAttribute(Attribute.SCALE);
         if (attr != null) {
             attr.setBaseValue(scale);
+        }
+        AttributeInstance reach = player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+        if (reach != null) {
+            reach.setBaseValue(DEFAULT_ENTITY_INTERACTION_RANGE * scale);
         }
     }
 }

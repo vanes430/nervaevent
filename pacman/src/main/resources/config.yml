@@ -16,6 +16,9 @@ arena:
   border-size: 250.0
   border-warning-distance: 5
   border-warning-time-seconds: 10
+  # Valid playable floor Y range for spawns, respawns, and snowball pellets.
+  spawn-min-y: 59
+  spawn-max-y: 66
 
 size:
   # Slither.io mass -> Attribute.SCALE curve:

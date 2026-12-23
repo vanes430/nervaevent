@@ -81,19 +81,76 @@ public final class PacmanArenaService {
         return EventCore.getLobbyLocation(plugin);
     }
 
+    public boolean isValidArenaSpawn(final Location location) {
+        if (location == null || location.getWorld() == null) {
+            return false;
+        }
+        int minY = settings.getSpawnMinY();
+        int maxY = settings.getSpawnMaxY();
+        int y = location.getBlockY();
+        if (y < minY || y > maxY) {
+            return false;
+        }
+        World world = location.getWorld();
+        int x = location.getBlockX();
+        int z = location.getBlockZ();
+        Block ground = world.getBlockAt(x, y - 1, z);
+        if (ground.isLiquid() || !ground.getType().isSolid()) {
+            return false;
+        }
+        Block feet = world.getBlockAt(x, y, z);
+        Block head = world.getBlockAt(x, y + 1, z);
+        return feet.isPassable() && !feet.isLiquid() && head.isPassable() && !head.isLiquid();
+    }
+
     public Location randomSafeLocation(final World world) {
-        Location queued = EventCore.pollNextQueuedLocation(LOCATION_QUEUE_KEY);
-        if (queued != null && queued.getWorld() != null
-                && queued.getWorld().getName().equals(world.getName())) {
-            return queued.clone();
+        for (int attempt = 0; attempt < 10; attempt++) {
+            Location queued = EventCore.pollNextQueuedLocation(LOCATION_QUEUE_KEY);
+            if (queued == null) {
+                break;
+            }
+            if (queued.getWorld() != null
+                    && queued.getWorld().getName().equals(world.getName())
+                    && isValidArenaSpawn(queued)) {
+                return queued.clone();
+            }
         }
         double half = Math.max(4.0, (settings.getBorderSize() / 2.0) - 4.0);
-        double x = settings.getArenaCenterX() + ThreadLocalRandom.current().nextDouble(-half, half);
-        double z = settings.getArenaCenterZ() + ThreadLocalRandom.current().nextDouble(-half, half);
-        int blockX = (int) Math.floor(x);
-        int blockZ = (int) Math.floor(z);
-        Block highest = world.getHighestBlockAt(blockX, blockZ);
-        return new Location(world, blockX + 0.5, highest.getY() + 1.0, blockZ + 0.5);
+        int minY = settings.getSpawnMinY();
+        int maxY = settings.getSpawnMaxY();
+        for (int attempt = 0; attempt < 80; attempt++) {
+            double x = settings.getArenaCenterX() + ThreadLocalRandom.current().nextDouble(-half, half);
+            double z = settings.getArenaCenterZ() + ThreadLocalRandom.current().nextDouble(-half, half);
+            int blockX = (int) Math.floor(x);
+            int blockZ = (int) Math.floor(z);
+            Location found = findSafeY(world, blockX, blockZ, minY, maxY);
+            if (found != null) {
+                return found;
+            }
+        }
+        int centerX = (int) Math.floor(settings.getArenaCenterX());
+        int centerZ = (int) Math.floor(settings.getArenaCenterZ());
+        Location centerFallback = findSafeY(world, centerX, centerZ, minY, maxY);
+        if (centerFallback != null) {
+            return centerFallback;
+        }
+        return new Location(world, centerX + 0.5, maxY, centerZ + 0.5);
+    }
+
+    private static Location findSafeY(final World world, final int x, final int z,
+                                      final int minY, final int maxY) {
+        for (int y = maxY; y >= minY; y--) {
+            Block ground = world.getBlockAt(x, y - 1, z);
+            if (ground.isLiquid() || !ground.getType().isSolid()) {
+                continue;
+            }
+            Block feet = world.getBlockAt(x, y, z);
+            Block head = world.getBlockAt(x, y + 1, z);
+            if (feet.isPassable() && !feet.isLiquid() && head.isPassable() && !head.isLiquid()) {
+                return new Location(world, x + 0.5, y, z + 0.5);
+            }
+        }
+        return null;
     }
 
     public void stopLocationQueue() {

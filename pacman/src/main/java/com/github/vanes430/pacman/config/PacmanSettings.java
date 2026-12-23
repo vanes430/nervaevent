@@ -30,6 +30,8 @@ public final class PacmanSettings {
     private final double borderSize;
     private final int borderWarningDistance;
     private final int borderWarningTimeSeconds;
+    private final int spawnMinY;
+    private final int spawnMaxY;
     private final double startMass;
     private final double minMass;
     private final double startSize;
@@ -67,6 +69,8 @@ public final class PacmanSettings {
         this.borderSize = Math.max(20.0, config.getDouble("arena.border-size", 200.0));
         this.borderWarningDistance = Math.max(0, config.getInt("arena.border-warning-distance", 5));
         this.borderWarningTimeSeconds = Math.max(0, config.getInt("arena.border-warning-time-seconds", 10));
+        this.spawnMinY = config.getInt("arena.spawn-min-y", 59);
+        this.spawnMaxY = Math.max(this.spawnMinY, config.getInt("arena.spawn-max-y", 66));
         this.startMass = Math.max(1.0, config.getDouble("size.start-mass", 100.0));
         this.minMass = Math.max(1.0, config.getDouble("size.min-mass", 60.0));
         this.startSize = Math.max(0.1, config.getDouble("size.start", 1.0));
@@ -121,6 +125,8 @@ public final class PacmanSettings {
     public double getBorderSize() { return borderSize; }
     public int getBorderWarningDistance() { return borderWarningDistance; }
     public int getBorderWarningTimeSeconds() { return borderWarningTimeSeconds; }
+    public int getSpawnMinY() { return spawnMinY; }
+    public int getSpawnMaxY() { return spawnMaxY; }
     public double getStartMass() { return startMass; }
     public double getMinMass() { return minMass; }
     public double getStartSize() { return startSize; }

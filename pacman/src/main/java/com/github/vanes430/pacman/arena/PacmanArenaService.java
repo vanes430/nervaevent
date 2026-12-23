@@ -19,6 +19,8 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 public final class PacmanArenaService {
 
+    public static final String LOCATION_QUEUE_KEY = "pacman";
+
     private final PacmanPlugin plugin;
     private final PacmanSettings settings;
 
@@ -57,6 +59,20 @@ public final class PacmanArenaService {
                     settings.getBorderWarningDistance(),
                     settings.getBorderWarningTimeSeconds());
             world.setDifficulty(Difficulty.PEACEFUL);
+            double radius = Math.max(4.0, (settings.getBorderSize() / 2.0) - 4.0);
+            int poolSize = Math.max(150, settings.getFoodMaxCount() + 50);
+            int queueMin = Math.max(20, poolSize / 3);
+            EventCore.startLocationQueue(
+                    LOCATION_QUEUE_KEY,
+                    world.getName(),
+                    settings.getArenaCenterX(),
+                    settings.getArenaCenterZ(),
+                    radius,
+                    radius,
+                    poolSize,
+                    0,
+                    queueMin,
+                    0);
             return world;
         });
     }
@@ -66,6 +82,11 @@ public final class PacmanArenaService {
     }
 
     public Location randomSafeLocation(final World world) {
+        Location queued = EventCore.pollNextQueuedLocation(LOCATION_QUEUE_KEY);
+        if (queued != null && queued.getWorld() != null
+                && queued.getWorld().getName().equals(world.getName())) {
+            return queued.clone();
+        }
         double half = Math.max(4.0, (settings.getBorderSize() / 2.0) - 4.0);
         double x = settings.getArenaCenterX() + ThreadLocalRandom.current().nextDouble(-half, half);
         double z = settings.getArenaCenterZ() + ThreadLocalRandom.current().nextDouble(-half, half);
@@ -75,7 +96,12 @@ public final class PacmanArenaService {
         return new Location(world, blockX + 0.5, highest.getY() + 1.0, blockZ + 0.5);
     }
 
+    public void stopLocationQueue() {
+        EventCore.stopLocationQueue(LOCATION_QUEUE_KEY);
+    }
+
     public void deleteArenaWorld(final String worldName) {
+        stopLocationQueue();
         EventCore.deleteWorld(worldName);
     }
 }

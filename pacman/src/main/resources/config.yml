@@ -13,7 +13,7 @@ arena:
   center-x: 0.0
   center-z: 0.0
   # Static world border diameter (no shrinking).
-  border-size: 200.0
+  border-size: 250.0
   border-warning-distance: 5
   border-warning-time-seconds: 10
 

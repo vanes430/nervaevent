@@ -52,6 +52,9 @@ public final class PacmanPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         abortSession();
+        if (arenaService != null) {
+            arenaService.stopLocationQueue();
+        }
         if (messages != null) {
             messages.logInfo("disabled");
         }

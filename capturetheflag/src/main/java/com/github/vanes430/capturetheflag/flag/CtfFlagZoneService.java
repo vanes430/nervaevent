@@ -4,13 +4,16 @@ import com.github.vanes430.capturetheflag.session.CtfSession;
 import com.github.vanes430.capturetheflag.team.CtfTeamService;
 import com.github.vanes430.eventcore.EventCore;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashSet;
@@ -29,16 +32,21 @@ import java.util.Set;
 public final class CtfFlagZoneService {
 
     private static final long TICK_INTERVAL = 5L; // 0.25s
+    private static final int FRAME_COUNT = 30;
+    private static final String[] FLAG_FRAMES = generateFlagFrames();
 
     private final CtfSession session;
     private int currentSession = 1;
     private int delayRemainingSeconds;
     private boolean flagSpawned;
+    private boolean contested;
     private CtfTeamService.CtfTeam capturingTeam;
     private double captureProgressSeconds;
     private int tickCounter;
+    private int animationFrame;
     private BukkitTask task;
     private Block markerBlock;
+    private TextDisplay hologram;
 
     public CtfFlagZoneService(final CtfSession session) {
         this.session = session;
@@ -103,12 +111,20 @@ public final class CtfFlagZoneService {
 
         renderZoneParticles();
         evaluateCaptureZone();
+        long animStepTicks = Math.max(1L, session.settings().getFlagAnimationIntervalTicks() / TICK_INTERVAL);
+        boolean advanceFrame = (tickCounter % animStepTicks == 0);
+        if (advanceFrame) {
+            animationFrame = (animationFrame + 1) % FRAME_COUNT;
+        }
+        updateHologram();
     }
 
     private void spawnFlag() {
         flagSpawned = true;
+        contested = false;
         capturingTeam = null;
         captureProgressSeconds = 0.0;
+        animationFrame = 0;
         World world = session.world();
         if (world != null) {
             int fx = (int) Math.floor(session.settings().getFlagX());
@@ -116,6 +132,7 @@ public final class CtfFlagZoneService {
             int fz = (int) Math.floor(session.settings().getFlagZ());
             markerBlock = world.getBlockAt(fx, fy, fz);
             markerBlock.setType(Material.WHITE_BANNER, false);
+            spawnHologram(world);
         }
         String sessionStr = String.valueOf(currentSession);
         String capStr = String.valueOf(session.settings().getFlagCaptureSeconds());
@@ -130,12 +147,100 @@ public final class CtfFlagZoneService {
     }
 
     private void clearFlagMarker() {
+        if (hologram != null) {
+            if (hologram.isValid()) {
+                hologram.remove();
+            }
+            hologram = null;
+        }
         if (markerBlock != null) {
             if (markerBlock.getType() == Material.WHITE_BANNER) {
                 markerBlock.setType(Material.AIR, false);
             }
             markerBlock = null;
         }
+    }
+
+    private void spawnHologram(final World world) {
+        if (hologram != null && hologram.isValid()) {
+            hologram.remove();
+        }
+        double hx = session.settings().getFlagX() + 0.5;
+        double hy = session.settings().getFlagY() + session.settings().getFlagHeight() + 0.8;
+        double hz = session.settings().getFlagZ() + 0.5;
+        Location loc = new Location(world, hx, hy, hz);
+        hologram = world.spawn(loc, TextDisplay.class, display -> {
+            display.setBillboard(Display.Billboard.CENTER);
+            display.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
+            display.setShadowed(true);
+            display.setSeeThrough(false);
+            display.setPersistent(false);
+            display.text(EventCore.parseMiniMessage(buildHologramText()));
+        });
+    }
+
+    private void updateHologram() {
+        if (hologram == null || !hologram.isValid()) {
+            return;
+        }
+        hologram.text(EventCore.parseMiniMessage(buildHologramText()));
+    }
+
+    private String buildHologramText() {
+        String clothColor;
+        String statusLine;
+        int total = session.settings().getFlagCaptureSeconds();
+        if (contested) {
+            clothColor = "<red>";
+            statusLine = "<red><bold>✖ CONTESTED!</bold></red>";
+        } else if (capturingTeam != null && captureProgressSeconds > 0.0) {
+            clothColor = capturingTeam.colorTag;
+            int filled = (int) Math.min(15, Math.round((captureProgressSeconds / total) * 15.0));
+            String bar = "█".repeat(filled) + "░".repeat(15 - filled);
+            statusLine = "<gray>[" + clothColor + bar + "<gray>] <yellow>"
+                    + format1(Math.min(total, captureProgressSeconds)) + "s / " + total + "s";
+        } else {
+            clothColor = "<white>";
+            statusLine = "<gray>(Kosong)";
+        }
+
+        String rawFrame = FLAG_FRAMES[animationFrame];
+        StringBuilder colored = new StringBuilder();
+        for (String line : rawFrame.split("\n")) {
+            colored.append("<gray>║</gray>").append(clothColor).append(line.substring(1)).append("</").append(clothColor.substring(1)).append("\n");
+        }
+        colored.append("<aqua><bold>⚑ SESI ").append(currentSession).append("/")
+                .append(session.settings().getFlagSessions()).append("</bold></aqua>\n");
+        colored.append(statusLine);
+        return colored.toString();
+    }
+
+    private static String[] generateFlagFrames() {
+        String[] frames = new String[FRAME_COUNT];
+        int width = 10;
+        int height = 5;
+        for (int f = 0; f < FRAME_COUNT; f++) {
+            double phase = (2.0 * Math.PI * f) / FRAME_COUNT;
+            StringBuilder sb = new StringBuilder();
+            for (int row = 0; row < height; row++) {
+                sb.append('║');
+                for (int col = 0; col < width; col++) {
+                    double wave = Math.sin(phase - col * 0.55 + row * 0.25);
+                    if (row == 0) {
+                        sb.append(wave > 0.25 ? '▄' : '█');
+                    } else if (row == height - 1) {
+                        sb.append(wave < -0.25 ? '▀' : '█');
+                    } else {
+                        sb.append(wave > 0.55 ? '▀' : (wave < -0.55 ? '▄' : '█'));
+                    }
+                }
+                if (row < height - 1) {
+                    sb.append('\n');
+                }
+            }
+            frames[f] = sb.toString();
+        }
+        return frames;
     }
 
     private void evaluateCaptureZone() {
@@ -166,12 +271,14 @@ public final class CtfFlagZoneService {
         }
 
         if (teamsInside.isEmpty()) {
+            contested = false;
             capturingTeam = null;
             captureProgressSeconds = 0.0;
             return;
         }
 
         if (teamsInside.size() >= 2) {
+            contested = true;
             capturingTeam = null;
             captureProgressSeconds = 0.0;
             for (Player p : playersInside) {
@@ -181,6 +288,7 @@ public final class CtfFlagZoneService {
             return;
         }
 
+        contested = false;
         CtfTeamService.CtfTeam soleTeam = teamsInside.iterator().next();
         if (capturingTeam != soleTeam) {
             capturingTeam = soleTeam;

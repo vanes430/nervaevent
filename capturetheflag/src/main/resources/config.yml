@@ -29,6 +29,7 @@ flag:
   capture-seconds: 15
   sessions: 3
   spawn-delay-seconds: 60
+  animation-interval-ticks: 40
 
 respawn:
   # Each player starts with 2 respawn lives (3 total chances).

@@ -44,6 +44,7 @@ public final class CtfSettings {
     private final int flagCaptureSeconds;
     private final int flagSessions;
     private final int flagSpawnDelaySeconds;
+    private final long flagAnimationIntervalTicks;
     private final int respawnLives;
     private final int respawnCountdownSeconds;
     private final int respawnInvulnerabilitySeconds;
@@ -74,6 +75,7 @@ public final class CtfSettings {
         this.flagCaptureSeconds = Math.max(1, config.getInt("flag.capture-seconds", 15));
         this.flagSessions = Math.max(1, config.getInt("flag.sessions", 3));
         this.flagSpawnDelaySeconds = Math.max(1, config.getInt("flag.spawn-delay-seconds", 60));
+        this.flagAnimationIntervalTicks = Math.max(5L, config.getLong("flag.animation-interval-ticks", 40L));
         this.respawnLives = Math.max(0, config.getInt("respawn.lives", 2));
         this.respawnCountdownSeconds = Math.max(1, config.getInt("respawn.countdown-seconds", 3));
         this.respawnInvulnerabilitySeconds = Math.max(0, config.getInt("respawn.invulnerability-seconds", 3));
@@ -116,6 +118,7 @@ public final class CtfSettings {
     public int getFlagCaptureSeconds() { return flagCaptureSeconds; }
     public int getFlagSessions() { return flagSessions; }
     public int getFlagSpawnDelaySeconds() { return flagSpawnDelaySeconds; }
+    public long getFlagAnimationIntervalTicks() { return flagAnimationIntervalTicks; }
     public int getRespawnLives() { return respawnLives; }
     public int getRespawnCountdownSeconds() { return respawnCountdownSeconds; }
     public int getRespawnInvulnerabilitySeconds() { return respawnInvulnerabilitySeconds; }

@@ -76,6 +76,12 @@ public final class PvPBattlegroundAudienceService {
                 victimName, killer, causeKey);
     }
 
+    public void broadcastPlayerEliminated(final String playerName, final PvPBattlegroundTeam team) {
+        session.plugin().getMessages().broadcast("game.eliminated.player-broadcast", Map.of(
+                "player", playerName,
+                "team", team.getName()));
+    }
+
     public void broadcastTeamEliminated(final PvPBattlegroundTeam team, final int teamsLeft) {
         session.plugin().getMessages().broadcast("game.eliminated.team-broadcast", Map.of(
                 "team", team.getName(),

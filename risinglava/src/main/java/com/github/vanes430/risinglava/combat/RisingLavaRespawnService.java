@@ -310,6 +310,8 @@ public final class RisingLavaRespawnService {
             player.setGameMode(GameMode.SPECTATOR);
             player.removePotionEffect(PotionEffectType.HASTE);
             session.plugin().getMessages().sendMessage(player, "game.eliminated.chat");
+            EventCore.showTitle(session.plugin(), player,
+                    "game.eliminated.title", "game.eliminated.subtitle");
         } else if (cause != RisingLavaParticipantRegistry.EliminationCause.OTHER) {
             Location knownLocation = session.registry().getLastKnownLocation(participant.uuid);
             if (knownLocation != null) {

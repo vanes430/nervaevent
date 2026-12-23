@@ -105,6 +105,9 @@ game:
     usage: "<yellow>Gunakan <white>/event spectator</white> atau <white>/event spectator leave</white>."
   eliminated:
     chat: "<red><bold>KAMU TERELIMINASI!</bold></red>"
+    title: "<red><bold>TERELIMINASI!</bold></red>"
+    subtitle: "<gray>Kamu telah gugur dari pertandingan</gray>"
+    player-broadcast: "<red><bold>✖</bold></red> <yellow><player></yellow> <gray>(Tim <team>) telah tereliminasi!</gray>"
     team-broadcast: "<red>Tim <white><team></white> <red>gugur!</red> <gray>Tim tersisa: <yellow><teams_left></yellow>"
   winner:
     chat: |-

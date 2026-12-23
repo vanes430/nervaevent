@@ -75,6 +75,8 @@ game:
   eliminated:
     chat: "<red><bold>KAMU TERELIMINASI!</bold></red>"
     broadcast: "<gray>Pemain <red><player></red> <gray>tereliminasi!"
+    title: "<red><bold>TERELIMINASI!</bold></red>"
+    subtitle: "<gray>Kamu telah gugur dari pertandingan</gray>"
   damage-number:
     lava: "<red>-<damage>"
     border: "<yellow>-<damage>"

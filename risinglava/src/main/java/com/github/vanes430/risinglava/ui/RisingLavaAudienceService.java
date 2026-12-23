@@ -42,28 +42,25 @@ public final class RisingLavaAudienceService {
                               final String killerName,
                               final boolean killFeedAlreadyBroadcast) {
         if (session.settings().getEffects().killfeed()) {
-            if (killFeedAlreadyBroadcast) {
-                if (cause == RisingLavaParticipantRegistry.EliminationCause.PLAYER
-                        || cause == RisingLavaParticipantRegistry.EliminationCause.LAVA
-                        || cause == RisingLavaParticipantRegistry.EliminationCause.BORDER) {
-                    return;
-                }
+            if (killFeedAlreadyBroadcast
+                    && (cause == RisingLavaParticipantRegistry.EliminationCause.PLAYER
+                    || cause == RisingLavaParticipantRegistry.EliminationCause.LAVA
+                    || cause == RisingLavaParticipantRegistry.EliminationCause.BORDER)) {
+                // Kill feed was already sent when the death was recorded; keep going
+                // so the permanent-elimination notice still reaches chat below.
             } else if (cause == RisingLavaParticipantRegistry.EliminationCause.PLAYER
                     && killerName != null) {
                 Player killer = Bukkit.getPlayerExact(killerName);
                 if (killer != null) {
                     EventCore.broadcastKillFeed(session.registry().onlineParticipants(),
                             participant.name, killer, "player");
-                    return;
                 }
             } else if (cause == RisingLavaParticipantRegistry.EliminationCause.LAVA) {
                 EventCore.broadcastKillFeed(session.registry().onlineParticipants(),
                         participant.name, null, "lava");
-                return;
             } else if (cause == RisingLavaParticipantRegistry.EliminationCause.BORDER) {
                 EventCore.broadcastKillFeed(session.registry().onlineParticipants(),
                         participant.name, null, "border");
-                return;
             }
         }
         session.plugin().getMessages().broadcast(

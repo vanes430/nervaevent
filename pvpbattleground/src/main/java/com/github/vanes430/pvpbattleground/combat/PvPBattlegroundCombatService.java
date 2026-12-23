@@ -5,6 +5,7 @@ import com.github.vanes430.eventcore.combat.EventInvulnerabilityTracker;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -361,21 +362,27 @@ public final class PvPBattlegroundCombatService {
         damageHandler.clearPlayer(participant.uuid);
         invulnerabilityTracker.clear(participant.uuid);
         reviveSpectateService.clearSpectate(participant.uuid, player);
+        boolean teamStillAlive = registry.teamAliveCount(participant.team) > 0
+                || reviveSpectateService.hasPendingAutoRevive(participant.team);
         if (player != null && player.isOnline()) {
             session.teamGlowService().clearPlayerGlow(player);
             player.setGameMode(GameMode.SPECTATOR);
             player.setSpectatorTarget(null);
             player.setFireTicks(0);
             session.plugin().getMessages().sendMessage(player, "game.eliminated.chat");
+            EventCore.showTitle(session.plugin(), player,
+                    "game.eliminated.title", "game.eliminated.subtitle");
+            session.audienceService().playSoundToPlayer(player,
+                    Sound.ENTITY_WITHER_HURT, 0.7f, 0.9f);
         }
-        if (registry.teamAliveCount(participant.team) == 0
-                && !reviveSpectateService.hasPendingAutoRevive(participant.team)) {
+        if (!teamStillAlive) {
             eliminateTeam(participant.team);
             return;
         }
         if (player != null && player.isOnline()) {
             reviveSpectateService.beginSpectating(player, participant);
         }
+        session.audienceService().broadcastPlayerEliminated(participant.name, participant.team);
         session.scoreboardService().updateScoreboards();
         session.scheduleEndCheck();
     }

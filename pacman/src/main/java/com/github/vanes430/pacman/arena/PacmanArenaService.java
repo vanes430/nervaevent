@@ -1,7 +1,6 @@
 package com.github.vanes430.pacman.arena;
 
 import com.github.vanes430.eventcore.EventCore;
-import com.github.vanes430.eventcore.world.WorldKind;
 import com.github.vanes430.pacman.PacmanPlugin;
 import com.github.vanes430.pacman.config.PacmanSettings;
 import org.bukkit.Location;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Arena world lifecycle (template cloning with normal-world fallback),
+ * Arena world lifecycle (template cloning required, no normal-world fallback),
  * static border setup, and safe random spawn picking.
  */
 public final class PacmanArenaService {
@@ -27,18 +26,28 @@ public final class PacmanArenaService {
         this.settings = settings;
     }
 
+    public Path getTemplatePath() {
+        return settings.getTemplateFolder();
+    }
+
+    public boolean hasValidTemplate() {
+        Path templateFolder = settings.getTemplateFolder();
+        return templateFolder != null
+                && Files.isDirectory(templateFolder)
+                && Files.isRegularFile(templateFolder.resolve("level.dat"));
+    }
+
     public CompletableFuture<World> prepareWorld() {
         String worldName = settings.getWorldName();
         Path templateFolder = settings.getTemplateFolder();
-        CompletableFuture<World> future;
-        if (Files.isDirectory(templateFolder)) {
-            future = EventCore.createWorldFromTemplate(templateFolder, worldName);
-        } else {
-            plugin.getLogger().warning("Arena template folder not found at "
-                    + templateFolder + " — falling back to NORMAL world.");
-            future = EventCore.createWorld(worldName, WorldKind.NORMAL);
+        if (!hasValidTemplate()) {
+            CompletableFuture<World> failed = new CompletableFuture<>();
+            failed.completeExceptionally(new IllegalStateException(
+                    "Template arena Pacman tidak ditemukan di " + templateFolder
+                            + " (level.dat tidak ada)."));
+            return failed;
         }
-        return future.thenApply(world -> {
+        return EventCore.createWorldFromTemplate(templateFolder, worldName).thenApply(world -> {
             EventCore.configureArenaWorld(
                     world,
                     (int) Math.floor(settings.getArenaCenterX()),

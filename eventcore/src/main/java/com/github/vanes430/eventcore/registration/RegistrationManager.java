@@ -15,6 +15,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 import com.github.vanes430.eventcore.ui.BossBarColor;
 import com.github.vanes430.eventcore.EventCore;
 import com.github.vanes430.eventcore.EventCorePlugin;
@@ -66,6 +68,8 @@ public final class RegistrationManager {
             new EnumMap<>(EventMinigame.class);
     private final Map<EventMinigame, EventResetHandler> resetHandlers =
             new EnumMap<>(EventMinigame.class);
+    private final Map<EventMinigame, Supplier<String>> openValidators =
+            new ConcurrentHashMap<>();
     private EventMinigame activeMinigame;
     private boolean open;
     private boolean starting;
@@ -190,6 +194,43 @@ public final class RegistrationManager {
             return;
         }
         startedHandlers.put(minigame, handler);
+    }
+
+    /**
+     * Register (or clear with null) the minigame's open validator. The
+     * validator runs before registration opens and returns {@code null} when
+     * the minigame may open, or an error message when it must not.
+     */
+    public void setOpenValidator(final EventMinigame minigame, final Supplier<String> validator) {
+        if (minigame == null) {
+            throw new IllegalArgumentException("minigame must not be null");
+        }
+        if (validator == null) {
+            openValidators.remove(minigame);
+            return;
+        }
+        openValidators.put(minigame, validator);
+    }
+
+    /**
+     * Validate whether the minigame's registration may open.
+     *
+     * @return null when no validator is registered or it reports no error,
+     *         otherwise the error message to show to the admin
+     */
+    public String validateOpen(final EventMinigame minigame) {
+        if (minigame == null) {
+            return null;
+        }
+        Supplier<String> validator = openValidators.get(minigame);
+        if (validator == null) {
+            return null;
+        }
+        String message = validator.get();
+        if (message == null || message.isBlank()) {
+            return null;
+        }
+        return message;
     }
 
     /**

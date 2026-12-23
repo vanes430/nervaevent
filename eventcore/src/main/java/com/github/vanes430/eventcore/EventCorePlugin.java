@@ -259,6 +259,13 @@ public final class EventCorePlugin extends JavaPlugin {
                         context.sendMessage("registration.minigame-missing", "event", minigame.getDisplayName());
                         return;
                     }
+                    String openError = registrationManager.validateOpen(minigame);
+                    if (openError != null) {
+                        String safeError = EventCore.escapeMiniMessage(openError);
+                        context.getSender().sendMessage(
+                                EventCore.parseMiniMessage("<red>" + safeError + "</red>"));
+                        return;
+                    }
                     if (!registrationManager.openRegistration(minigame)) {
                         context.sendMessage("registration.already-open");
                         return;

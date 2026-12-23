@@ -1042,6 +1042,21 @@ public final class EventCore {
     }
 
     /**
+     * Register (or clear with null) the minigame's open validator. The
+     * validator runs before {@code /admineventcore openpendaftaran} opens
+     * registration; returning a non-blank message blocks opening and shows
+     * that message to the sender.
+     *
+     * @param minigame  minigame whose open validator is registered
+     * @param validator validator returning null/blank when opening is allowed,
+     *                  or the error message when it must be blocked
+     */
+    public static void registerOpenValidator(final EventMinigame minigame,
+                                             final Supplier<String> validator) {
+        getPlugin().getRegistrationManager().setOpenValidator(minigame, validator);
+    }
+
+    /**
      * Reset registration like a freshly restarted server: cancels any running
      * countdown, invokes the active minigame's reset hook, clears the active
      * minigame and registered players, closes registration, removes the boss

@@ -34,6 +34,11 @@ public final class PacmanPlugin extends JavaPlugin {
         arenaService = new PacmanArenaService(this, settings);
 
         EventCore.setMinimumPlayers(EventMinigame.PACMAN, settings.getMinimumPlayers());
+        EventCore.registerOpenValidator(EventMinigame.PACMAN, () ->
+                arenaService.hasValidTemplate()
+                        ? null
+                        : "Template arena Pacman tidak ditemukan di "
+                                + arenaService.getTemplatePath() + " (level.dat tidak ada).");
         EventCore.setStartHandler(EventMinigame.PACMAN, this::prepareArenaWorld);
         EventCore.setCountdownReadyCheck(EventMinigame.PACMAN, () -> preparedWorld != null);
         EventCore.setStartedHandler(EventMinigame.PACMAN, this::startSession);

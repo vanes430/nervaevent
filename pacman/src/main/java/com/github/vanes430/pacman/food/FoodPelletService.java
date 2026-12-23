@@ -9,6 +9,8 @@ import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -20,14 +22,13 @@ import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Spawns collectible {@link Material#SNOWBALL} food pellets across the arena
- * floor (150–300 stocked with periodic refill) and handles proximity pickup.
+ * floor (150–300 stocked with periodic refill) and handles vanilla item pickup.
  */
 public final class FoodPelletService {
 
     private final PacmanSession session;
     private final Set<UUID> pellets = ConcurrentHashMap.newKeySet();
     private BukkitTask refillTask;
-    private BukkitTask pickupTask;
 
     public FoodPelletService(final PacmanSession session) {
         this.session = session;
@@ -42,7 +43,6 @@ public final class FoodPelletService {
         }
         long interval = session.settings().getFoodRefillIntervalTicks();
         refillTask = Bukkit.getScheduler().runTaskTimer(session.plugin(), this::refillBatch, interval, interval);
-        pickupTask = Bukkit.getScheduler().runTaskTimer(session.plugin(), this::checkPickups, 4L, 4L);
     }
 
     public void stop() {
@@ -50,14 +50,14 @@ public final class FoodPelletService {
             refillTask.cancel();
             refillTask = null;
         }
-        if (pickupTask != null) {
-            pickupTask.cancel();
-            pickupTask = null;
-        }
         clearAll();
     }
 
     public void spawnPelletAt(final Location location) {
+        spawnPelletAt(location, 10);
+    }
+
+    public void spawnPelletAt(final Location location, final int pickupDelayTicks) {
         if (location == null || location.getWorld() == null) {
             return;
         }
@@ -65,10 +65,43 @@ public final class FoodPelletService {
             return;
         }
         Item item = location.getWorld().dropItem(location, new ItemStack(Material.SNOWBALL, 1));
-        item.setPickupDelay(Integer.MAX_VALUE);
+        item.setPickupDelay(Math.max(0, pickupDelayTicks));
         item.setUnlimitedLifetime(true);
         item.setGlowing(true);
         pellets.add(item.getUniqueId());
+    }
+
+    public void handlePickup(final EntityPickupItemEvent event) {
+        UUID itemId = event.getItem().getUniqueId();
+        if (!pellets.contains(itemId)) {
+            return;
+        }
+        event.setCancelled(true);
+        if (!(event.getEntity() instanceof Player player) || !session.isRunning()) {
+            return;
+        }
+        PacmanSession.Participant data = session.getParticipant(player.getUniqueId());
+        if (data == null || data.eliminated || player.getGameMode() != org.bukkit.GameMode.SURVIVAL) {
+            return;
+        }
+        if (!pellets.remove(itemId)) {
+            return;
+        }
+        event.getItem().remove();
+        session.sizeService().addMass(player, session.settings().getFoodMassPerPellet());
+        int pointGain = session.settings().getFoodPointsPerPellet();
+        if (pointGain > 0) {
+            data.points += pointGain;
+        }
+        EventCore.playSound(player, session.settings().getSounds().pickup(), 0.7f, 1.3f);
+        session.uiService().updatePlayer(player);
+    }
+
+    public void handleItemMerge(final ItemMergeEvent event) {
+        if (pellets.contains(event.getEntity().getUniqueId())
+                || pellets.contains(event.getTarget().getUniqueId())) {
+            event.setCancelled(true);
+        }
     }
 
     public void scatterPelletsAround(final Location center, final int count) {
@@ -79,7 +112,7 @@ public final class FoodPelletService {
         for (int i = 0; i < count; i++) {
             double dx = rng.nextDouble(-2.5, 2.5);
             double dz = rng.nextDouble(-2.5, 2.5);
-            spawnPelletAt(center.clone().add(dx, 0.2, dz));
+            spawnPelletAt(center.clone().add(dx, 0.2, dz), 10);
         }
     }
 
@@ -97,48 +130,18 @@ public final class FoodPelletService {
         if (!session.isRunning()) {
             return;
         }
+        Iterator<UUID> iterator = pellets.iterator();
+        while (iterator.hasNext()) {
+            Entity entity = Bukkit.getEntity(iterator.next());
+            if (entity == null || !entity.isValid() || entity.isDead()) {
+                iterator.remove();
+            }
+        }
         World world = session.world();
         int batch = session.settings().getFoodRefillBatch();
         int max = session.settings().getFoodMaxCount();
         for (int i = 0; i < batch && pellets.size() < max; i++) {
-            spawnPelletAt(session.arenaService().randomSafeLocation(world));
-        }
-    }
-
-    private void checkPickups() {
-        if (!session.isRunning() || pellets.isEmpty()) {
-            return;
-        }
-        double radius = session.settings().getFoodPickupRadius();
-        double radiusSq = radius * radius;
-        double massGain = session.settings().getFoodMassPerPellet();
-        int pointGain = session.settings().getFoodPointsPerPellet();
-        Iterator<UUID> iterator = pellets.iterator();
-        while (iterator.hasNext()) {
-            UUID id = iterator.next();
-            Entity entity = Bukkit.getEntity(id);
-            if (entity == null || !entity.isValid() || entity.isDead()) {
-                iterator.remove();
-                continue;
-            }
-            Location pelletLoc = entity.getLocation();
-            for (Player player : session.onlineAlivePlayers()) {
-                if (!player.getWorld().equals(pelletLoc.getWorld())) {
-                    continue;
-                }
-                if (player.getLocation().distanceSquared(pelletLoc) <= radiusSq) {
-                    entity.remove();
-                    iterator.remove();
-                    session.sizeService().addMass(player, massGain);
-                    PacmanSession.Participant data = session.getParticipant(player.getUniqueId());
-                    if (data != null && pointGain > 0) {
-                        data.points += pointGain;
-                    }
-                    EventCore.playSound(player, session.settings().getSounds().pickup(), 0.7f, 1.3f);
-                    session.uiService().updatePlayer(player);
-                    break;
-                }
-            }
+            spawnPelletAt(session.arenaService().randomSafeLocation(world), 10);
         }
     }
 }

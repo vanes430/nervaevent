@@ -10,6 +10,8 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
@@ -40,6 +42,22 @@ public final class PacmanListener implements Listener {
         PacmanSession session = plugin.getActiveSession();
         if (session != null && session.isRunning()) {
             session.combatService().handleEntityDamage(event);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onEntityPickupItem(final EntityPickupItemEvent event) {
+        PacmanSession session = plugin.getActiveSession();
+        if (session != null && session.isRunning()) {
+            session.foodService().handlePickup(event);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onItemMerge(final ItemMergeEvent event) {
+        PacmanSession session = plugin.getActiveSession();
+        if (session != null && session.isRunning()) {
+            session.foodService().handleItemMerge(event);
         }
     }
 

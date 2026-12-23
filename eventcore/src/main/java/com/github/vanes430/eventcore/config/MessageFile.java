@@ -72,7 +72,15 @@ public final class MessageFile {
         return messageFile;
     }
 
-    /** Reload the message file from disk, with bundled defaults as in-memory fallback. */
+    /**
+     * Reload the message file from disk, with bundled defaults as in-memory
+     * fallback.
+     * <p>
+     * Leaf keys present in the bundled default resource but missing on disk are
+     * copied into the on-disk file (existing customized values are never
+     * overwritten); the file is saved back only when at least one key was
+     * added.
+     */
     public void reload() {
         yamlConfiguration = YamlConfiguration.loadConfiguration(messageFile);
         try (InputStream stream = ownerPlugin.getResource(fileName)) {
@@ -81,9 +89,37 @@ public final class MessageFile {
             }
             YamlConfiguration defaults = YamlConfiguration.loadConfiguration(
                     new InputStreamReader(stream, StandardCharsets.UTF_8));
+            mergeMissingDefaults(defaults);
             yamlConfiguration.setDefaults(defaults);
         } catch (IOException exception) {
             eventCorePlugin.getLogger().warning("Failed to load bundled defaults for "
+                    + fileName + " (" + ownerPlugin.getName() + "): " + exception.getMessage());
+        }
+    }
+
+    /**
+     * Copy leaf keys from {@code defaults} that are absent from the loaded
+     * configuration, saving the file when anything was added.
+     */
+    private void mergeMissingDefaults(final YamlConfiguration defaults) {
+        boolean added = false;
+        for (String key : defaults.getKeys(true)) {
+            if (defaults.isConfigurationSection(key)) {
+                continue;
+            }
+            if (yamlConfiguration.contains(key)) {
+                continue;
+            }
+            yamlConfiguration.set(key, defaults.get(key));
+            added = true;
+        }
+        if (!added) {
+            return;
+        }
+        try {
+            yamlConfiguration.save(messageFile);
+        } catch (IOException exception) {
+            eventCorePlugin.getLogger().warning("Failed to save merged defaults for "
                     + fileName + " (" + ownerPlugin.getName() + "): " + exception.getMessage());
         }
     }

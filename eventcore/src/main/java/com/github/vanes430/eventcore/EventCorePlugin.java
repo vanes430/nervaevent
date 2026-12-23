@@ -45,7 +45,7 @@ import com.github.vanes430.eventcore.ui.ScoreboardManager;
 import com.github.vanes430.eventcore.listener.SpawnCheckListener;
 import com.github.vanes430.eventcore.util.TimeService;
 import com.github.vanes430.eventcore.ui.TitleManager;
-import com.github.vanes430.eventcore.winner.WinnerRecord;
+import com.github.vanes430.eventcore.winner.WinnerDisplayService;
 import com.github.vanes430.eventcore.winner.WinnerService;
 import com.github.vanes430.eventcore.world.WorldEditManager;
 import com.github.vanes430.eventcore.world.WorldManager;
@@ -79,6 +79,7 @@ public final class EventCorePlugin extends JavaPlugin {
     private ChunkGenerationService chunkGenerationService;
     private LocationQueueService locationQueueService;
     private WinnerService winnerService;
+    private WinnerDisplayService winnerDisplayService;
     private EssentialsSpawnService essentialsSpawnService;
     private EventEffectsService eventEffectsService;
     private EventFireworkService eventFireworkService;
@@ -124,6 +125,7 @@ public final class EventCorePlugin extends JavaPlugin {
         this.chunkGenerationService = new ChunkGenerationService(this);
         this.locationQueueService = new LocationQueueService(this);
         this.winnerService = new WinnerService(this);
+        this.winnerDisplayService = new WinnerDisplayService(this, winnerService);
         getServer().getPluginManager().registerEvents(
                 new EventCorePlayerListener(registrationManager), this);
         getServer().getPluginManager().registerEvents(
@@ -220,6 +222,7 @@ public final class EventCorePlugin extends JavaPlugin {
         this.chunkGenerationService = null;
         this.locationQueueService = null;
         this.winnerService = null;
+        this.winnerDisplayService = null;
         this.essentialsSpawnService = null;
         this.eventEffectsService = null;
         this.eventFireworkService = null;
@@ -305,8 +308,8 @@ public final class EventCorePlugin extends JavaPlugin {
         }));
         adminSubcommands.put("winners", EventSubcommand.of(
                 null,
-                (context, arguments) -> sendWinnerList(context, arguments),
-                this::suggestWinnerMinigames));
+                winnerDisplayService::sendWinnerList,
+                winnerDisplayService::suggestWinnerMinigames));
         EventCore.registerCommand(this, "admineventcore", "EventCore admin command",
                 List.of(), "eventcore.admin", adminSubcommands);
 
@@ -326,124 +329,6 @@ public final class EventCorePlugin extends JavaPlugin {
         eventSubcommands.put("help", EventSubcommand.of(helpCommandService::execute));
         EventCore.registerCommand(this, "event", "EventCore player command",
                 List.of(), null, eventSubcommands);
-    }
-
-    /** Batas jumlah pertandingan terbaru yang ditampilkan oleh /admineventcore winners. */
-    private static final int WINNERS_RECENT_MATCH_LIMIT = 10;
-
-    /** Tampilkan pemenang untuk satu minigame, dikelompokkan per pertandingan (maksimal 10 pertandingan terbaru). */
-    private void sendWinnerList(final EventCommandContext context,
-                                final CommandArguments arguments) {
-        String[] args = arguments.getRawArguments();
-        if (args.length != 1 || args[0].isBlank()) {
-            context.sendMessage("winners.usage");
-            return;
-        }
-
-        EventMinigame minigame = EventMinigame.fromCommandName(args[0]);
-        if (minigame == null) {
-            context.sendMessage("winners.unknown-minigame", "input", args[0]);
-            return;
-        }
-        String minigameFilter = minigame.getCommandName();
-
-        List<WinnerRecord> winners = new ArrayList<>();
-        for (WinnerRecord winner : winnerService.getWinners()) {
-            if (winner.minigame().equalsIgnoreCase(minigameFilter)) {
-                winners.add(winner);
-            }
-        }
-        if (winners.isEmpty()) {
-            context.sendMessage("winners.no-match");
-            return;
-        }
-
-        Map<String, List<WinnerRecord>> matchGroups = new LinkedHashMap<>();
-        for (WinnerRecord winner : winners) {
-            String groupKey = winner.matchId() + "\u0000"
-                    + winner.minigame().toLowerCase(Locale.ROOT) + "\u0000" + winner.mode();
-            matchGroups.computeIfAbsent(groupKey, ignored -> new ArrayList<>()).add(winner);
-        }
-        List<List<WinnerRecord>> allMatches = new ArrayList<>(matchGroups.values());
-        int totalMatches = allMatches.size();
-        int shownMatches = Math.min(totalMatches, WINNERS_RECENT_MATCH_LIMIT);
-        int skippedMatches = totalMatches - shownMatches;
-        List<List<WinnerRecord>> recentMatches = allMatches.subList(skippedMatches, totalMatches);
-
-        context.sendMessage("winners.header", "count", String.valueOf(winners.size()));
-        if (skippedMatches > 0) {
-            Map<String, String> limitPlaceholders = new LinkedHashMap<>();
-            limitPlaceholders.put("shown", String.valueOf(shownMatches));
-            limitPlaceholders.put("total", String.valueOf(totalMatches));
-            limitPlaceholders.put("skipped", String.valueOf(skippedMatches));
-            sendWinnerMessage(context.getSender(), "winners.limited", limitPlaceholders);
-        }
-        for (List<WinnerRecord> match : recentMatches) {
-            sendMatchHeader(context.getSender(), match.get(0));
-            for (WinnerRecord winner : match) {
-                sendWinnerEntry(context.getSender(), winner);
-            }
-        }
-        context.sendMessage("winners.footer");
-    }
-
-    /** Suggest only the required minigame argument; no suggestions after it. */
-    private List<String> suggestWinnerMinigames(final EventCommandContext context,
-                                                final String[] args) {
-        if (args.length > 1) {
-            return List.of();
-        }
-
-        String prefix = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
-        List<String> suggestions = new ArrayList<>();
-        for (EventMinigame minigame : EventMinigame.values()) {
-            if (minigame.getCommandName().startsWith(prefix)) {
-                suggestions.add(minigame.getCommandName());
-            }
-        }
-        return suggestions;
-    }
-
-    /** Kirim header pertandingan: minigame, mode, matchId, dan timestamp. */
-    private void sendMatchHeader(final CommandSender sender, final WinnerRecord winner) {
-        Map<String, String> placeholders = new LinkedHashMap<>();
-        placeholders.put("minigame", minigameDisplayName(winner.minigame()));
-        placeholders.put("mode", winner.mode().toUpperCase(Locale.ROOT));
-        placeholders.put("match", winner.matchId());
-        placeholders.put("timestamp", winner.timestamp());
-        sendWinnerMessage(sender, "winners.match-header", placeholders);
-    }
-
-    /** Kirim satu baris pemenang, termasuk nama tim untuk mode team. */
-    private void sendWinnerEntry(final CommandSender sender, final WinnerRecord winner) {
-        Map<String, String> placeholders = new LinkedHashMap<>();
-        placeholders.put("player", winner.playerName());
-        placeholders.put("minigame", minigameDisplayName(winner.minigame()));
-        placeholders.put("placement", winner.placement());
-        placeholders.put("timestamp", winner.timestamp());
-        placeholders.put("team", winner.teamName());
-        String messageKey = "team".equals(winner.mode())
-                ? "winners.team-entry" : "winners.entry";
-        sendWinnerMessage(sender, messageKey, placeholders);
-    }
-
-    private String minigameDisplayName(final String minigame) {
-        EventMinigame eventMinigame = EventMinigame.fromCommandName(minigame);
-        return eventMinigame == null ? minigame : eventMinigame.getDisplayName();
-    }
-
-    /** Kirim pesan dengan placeholder yang sama untuk pemain dan console. */
-    private void sendWinnerMessage(final CommandSender sender,
-                                   final String key,
-                                   final Map<String, String> placeholders) {
-        if (sender instanceof Player player) {
-            messages.sendMessage(player, key, placeholders);
-            return;
-        }
-        TagResolver[] resolvers = placeholders.entrySet().stream()
-                .map(entry -> Placeholder.unparsed(entry.getKey(), entry.getValue()))
-                .toArray(TagResolver[]::new);
-        sender.sendMessage(EventCore.parseMiniMessage(messages.getRawMessage(key), resolvers));
     }
 
     /** Register an extra subcommand under {@code /event} (e.g. {@code team}). */
